@@ -6,6 +6,8 @@ Owner: Coordinator.
 
 Build a responsive forecast prototype from the approved reference direction: location search and confirmation, available upcoming nights, numerical cloud cover and temperature, observing-location time, explicit astronomical darkness, lunar conditions, and understandable viewing-window highlights.
 
+Lead the forecast view with the "Best Time to Stargaze" recommendation, followed by the seven-night forecast grid underneath, as approved in [Design](DESIGN.md#forecast-presentation).
+
 Start by verifying provider contracts and opening the reference UI in a browser. Scaffold React/TypeScript/Vite, then implement the normalized forecast and astronomy modules with focused tests before connecting the grid. Finish with desktop and narrow browser acceptance, build checks, and commit/push.
 
 This milestone is the next proposed implementation task. The current authorization establishes project setup and guides; no application build is claimed here.

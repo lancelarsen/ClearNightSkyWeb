@@ -10,6 +10,8 @@ Observed source patterns include a deep navy background (#0a0e1a in the mobile a
 
 ## Forecast Presentation
 
+On November 30, 2026, Lance chose to lead with a "Best Time to Stargaze" recommendation and show the seven-night forecast grid underneath. Use this order for the forecast view while retaining the reference styling and state behavior.
+
 Start with cloud-cover bands 0-10% Excellent, >10-25% Good, >25-50% Fair, and >50-100% Poor. Pair color with numbers and text. Unknown data has a separate neutral state. Keep temperature separate from cloud-cover color.
 
 Make moon conditions, darkness boundaries, location, local time zone, available forecast horizon, and update age understandable. Highlight favorable hours without implying guaranteed observing quality.
