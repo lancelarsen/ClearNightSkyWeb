@@ -26,12 +26,16 @@ Make moon conditions, darkness boundaries, location, local time zone, available 
 
 When no continuous window qualifies, use "No Good Nights Forecast" exactly. Show shorter or less-clear alternatives only with clear labels explaining why they do not qualify. Distinguish that state from incomplete data, provider errors, and no astronomical darkness, and keep the available grid useful.
 
-## Next Design Step
+## Approved Visual Direction
 
-Generate eight phone-first UI concepts for Lance to compare. Each should reflect the confirmed audience, hierarchy, inline details, favorites, location controls, and two themes while respecting the reference language. Selection is pending. Concepts are design proposals, not implemented or browser-verified application screens. "What's Visible Tonight" content belongs to a later milestone.
+On December 1, 2026, Lance selected concept 5, **Moonlit Horizon**, from the eight delivered phone-first concepts. Use the [selected concept](docs/design/moonlit-horizon-concept.png) as the visual direction: a restrained mountain silhouette and starry-sky header, cool silver typography, dark slate forecast surfaces, expandable night rows, and a matching red-light mode. Keep the recommendation prominent above other good nights and the seven-night grid. The landscape supports the forecast rather than competing with it.
+
+The concept's sample dates, viewing windows, weather values, and astronomy details are illustrative, not binding forecast logic or verified astronomical results. Preserve the confirmed product requirements when translating the image into components. The seven other concepts remain historical exploration, not competing specifications. "What's Visible Tonight" content belongs to a later milestone.
+
+Concept selection approves visual direction only. It does not authorize application implementation or establish browser, accessibility, or functional acceptance.
 
 ## Acceptance
 
 Before implementation, run or open the reference web page and inspect it at desktop and narrow widths. Reuse matching controls, spacing, typography, and state behavior. Preserve usable touch targets, keyboard navigation, focus visibility, contrast, and readable horizontal grid scrolling. Verify at representative desktop and narrow widths, including 320px where feasible. Record the compared page and screenshots or observations.
 
-No UI was built or visually accepted during setup. Designer owns choosing the exact reference composition before the first UI change. A browser comparison is required for material UI changes.
+Moonlit Horizon is the approved visual direction; no application UI has been built or accepted in a browser. Designer owns translating the selected composition into responsive components while checking the predecessor references. A browser comparison is required for material UI changes.

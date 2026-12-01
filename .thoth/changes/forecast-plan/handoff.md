@@ -12,7 +12,7 @@ See [Project](../../../PROJECT.md#starting-scope), [Design](../../../DESIGN.md#f
 
 ## Plan Readiness
 
-The next authorized work is eight phone-first generated UI concepts for Lance to compare. Visual selection is pending. The [implementation plan](plan.md) records later technical slices and acceptance; concept generation and interview completion do not authorize application implementation or create a native goal.
+Eight phone-first UI concepts were delivered, and Lance selected concept 5, Moonlit Horizon. The [approved direction](../../../DESIGN.md#approved-visual-direction) uses a mountain-and-stars header, cool silver/slate palette, expandable night rows, and red-light mode. The [implementation plan](plan.md) records later technical slices and acceptance; concept generation, interview completion, and visual selection do not authorize application implementation or create a native goal.
 
 Researcher previously completed the bounded source/policy review and three read-only place lookups; see [API](../../../API.md#geocoding-and-astronomy). Browser behavior, identification, caching, and live adapter integration remain unverified. Architect will resolve direct browser versus minimal server adapters and explicit ranking defaults before dependent implementation. Hosting remains deferred until before deployment.
 
@@ -28,4 +28,4 @@ PROJECT.md was intentionally updated to reflect the interview, so the setup memo
 
 ## UI Concepts Delivered
 
-Eight generated phone-first design boards were delivered in this chat on December 1, each with a regular dark theme and red-light preview: 1 Quiet Observatory, 2 Midnight Atlas, 3 Aurora Glass, 4 Field Instrument, 5 Moonlit Horizon, 6 Night Journal, 7 Clear Signal, and 8 After Dark. Designer supplied the art directions; Coordinator generated the images. They use illustrative data and are exploratory visual references, not functional screens or verified forecast results. The image files remain in the host's generated-image storage for brainstorming. Lance's selection is pending; record it before implementation. Browser and accessibility acceptance have not occurred.
+Eight generated phone-first design boards were delivered in this chat on December 1, each with a regular dark theme and red-light preview: 1 Quiet Observatory, 2 Midnight Atlas, 3 Aurora Glass, 4 Field Instrument, 5 Moonlit Horizon, 6 Night Journal, 7 Clear Signal, and 8 After Dark. Designer supplied the art directions; Coordinator generated the images. They use illustrative data and are exploratory visual references, not functional screens or verified forecast results. The full set remains in the host's generated-image storage for brainstorming. Lance selected **5 Moonlit Horizon**; its approved reference is retained at [Moonlit Horizon](../../../docs/design/moonlit-horizon-concept.png). Its sample data and astronomy details remain illustrative. Browser and accessibility acceptance have not occurred.

@@ -2,13 +2,13 @@
 
 Owner: Coordinator.
 
-## Next Design Step
+## Approved Design
 
-The December 1 product interview is complete. Generate eight phone-first UI concepts for Lance to compare, then wait for his selection. No application implementation is authorized by the interview or concept request. See [Design](DESIGN.md#next-design-step).
+The December 1 product interview and eight-concept comparison are complete. Lance selected concept 5, Moonlit Horizon, as the [approved visual direction](DESIGN.md#approved-visual-direction). The next implementation step, once execution is authorized, is to translate that direction into responsive components while inspecting the predecessor references. The interview and visual selection do not authorize application implementation.
 
 ## First Milestone
 
-After concept selection and execution authorization, build a responsive, free, non-commercial US app for casual stargazers and telescope users. Use NWS weather, Open-Meteo city/state or ZIP lookup, and "Use My Location". Include multiple on-device favorites without accounts, a regular dark-sky theme, and red-light night mode.
+After execution authorization, build a responsive, free, non-commercial US app for casual stargazers and telescope users. Use NWS weather, Open-Meteo city/state or ZIP lookup, and "Use My Location". Include multiple on-device favorites without accounts, a regular dark-sky theme, and red-light night mode.
 
 Lead with the "Best Time to Stargaze" hero, followed by other good nights and the seven-night grid with inline hourly expansion. Consider all overnight hours, including after midnight. Require two continuous hours for qualifying recommendations. Rank by clarity and darkness, keep clear bright-moon nights eligible, and distinguish darker windows for faint objects. Temperature and wind are comfort information only. Use "No Good Nights Forecast" with clearly labeled shorter or less-clear alternatives when nothing qualifies.
 
