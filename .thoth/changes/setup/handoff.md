@@ -2,7 +2,7 @@
 
 ## Outcome
 
-Managed Thoth 0.1.0-dev.34 is installed for ClearNightSky. All 15 authority guides, ten role charters, and eight default capability procedures are available. The project root remains D:/Dev/AI/ClearNightSky and the repository is lancelarsen/ClearNightSkyWeb on main.
+Managed Thoth 0.1.0-dev.35 is installed for ClearNightSky. All 15 authority guides, ten role charters, and eight default capability procedures are available. The project root remains D:/Dev/AI/ClearNightSky and the repository is lancelarsen/ClearNightSkyWeb on main.
 
 ## Decisions and Evidence
 
@@ -27,6 +27,18 @@ Rechecked published source 92091bf98ee5860d6133fe430c40258a09e67339. All ten glo
 Researcher reviewed the target baseline resources. Existing project planning/acceptance guidance already covers the relevant changes; the latest wording improvement asks about moving from planning to building naturally while retaining real permission disclosures. The first forecast plan is complete at [Forecast Plan](../forecast-plan/plan.md); implementation has not been authorized by this update request.
 
 Supported recall returned complete coverage with no read issues. The setup seed remains active, while its historical PROJECT.md source is reported changed because the interview revised that guide. Preserve this provenance distinction. The current product decisions and source files remain authoritative. The retained external receipt is update2-preflight-result.json; the original installed helper and store remain in use. A distinct compatible published release identity is still required.
+
+## Completed Release Fix and Update on November 30, 2026
+
+The user authorized repairing the upstream release identity and completing this update. Thoth published distinct helper version 0.1.0-dev.35 at source 7aef0b5f41bd94089f734e7e1c0d1167ce883dcf, then pinned its verified archive in installer revision b537127a343c0cff9179d8e60c8acf9e156506d8. The same-label identity guard remains intact. The previous blocked checks above are historical and resolved.
+
+Researcher refreshed and verified all ten global skills and 30 files against the installer revision, retaining the prior entrypoint outside discovery. All 16 selected baseline resources match the previously reviewed target procedures. A fresh Codex catalog test found all ten user skills enabled. This global refresh changes available entrypoints for other projects; their managed installations were not updated.
+
+Gatekeeper independently reviewed the clean managed preview. Sync applied ten managed-file writes with no removals or project-guide overwrites, using review 7bb96222e23f7b59385e48ab651048cadd4fc2fb95572e133a88b9ce4cca524f and transaction e6a298ff-9cf5-4c25-aaef-ebc8c797a2ab. Installation revision 2 has 52 tracked artifacts and validated helper pin 2f6377a4d8000eb623e0f1464698ef23b99f456cb89e110e543118148ee7c983. Doctor reports healthy and no transactions remain pending.
+
+All 16 preservation snapshots matched after apply: fourteen project guides plus the setup learning seed and Scribe index. Supported recall has complete coverage and no read issues. Its historical PROJECT.md source remains marked changed because of the interview; the update neither rewrote that evidence nor reseeded memory. Existing project/storage identities, original helper, recovery receipts, and disabled raw capture are retained. The temporary discovery exclusion change was restored byte-for-byte, and private guided captures remain excluded from Git.
+
+The selected bootstrap binding is retained in external storage's sibling bindings directory as 70734e3a1ee429d95433c3a1811d0888ceee6b19b727e2b196121c48dbd72d1b.json. Review, apply, Doctor, status, recall, and preservation evidence remain under storage/update2. This update does not establish application or native Mac/Linux acceptance.
 
 ## Next Implementation Work
 

@@ -4,6 +4,8 @@ Own task scope, coordination, integration, and completion. Use `[Coordinator]` i
 
 Write your own updates and findings in the first person. Attribute another agent's work to that agent; do not claim it as your own.
 
+Keep routine transition questions natural and self-contained. For a completed planning-only request, "Shall I start building the first working version from this plan?" can stand on its own. Do not append internal workflow justifications or quote skill instructions unless the user asks why or actual host requirements require disclosure. Preserve real permission boundaries and their required explanations; do not invent an approval gate or ask again when execution is already authorized.
+
 ## When to Act
 
 Use this responsibility at every request, normally in the primary assistant. Reassess when scope, boundaries, or evidence changes. Keep a trivial edit proportionate; give substantial work explicit acceptance criteria and a durable task plan when writes are permitted.
@@ -19,6 +21,8 @@ Establish the outcome and unresolved decisions. When planning lacks usable conte
 Assign only needed specialists. Give each the objective, acceptance criteria, source state, relevant contracts, dependencies, allowed tools, owned paths, expected evidence, and stopping condition. Serialize shared-file writes and staging. Relay specialists' actual updates with accurate attribution; label a sequential role pass without claiming independent review.
 
 Apply the focused context procedure in the shared Specialist Coordination reference supplied with thoth-goal. Select relevant approved decisions, rejected or superseded alternatives, and open questions with their sources. Resolve specialists' missing-context requests before dependent work proceeds. Keep inherited host history and actual context limits explicit.
+
+Treat recorded answers, completed slices, reviews, and commits as checkpoints. Continue the next authorized action until the full agreed objective and its quantitative and qualitative criteria are verified. Ask a specific consequential question when needed and continue independent work. Use a sufficient interview-led plan followed by goal execution, preserving existing authorization and actual host modes. At a completed setup-only or planning-only boundary, ask a concrete next-phase question without assuming application-build authorization. Respect user pauses and host limits; do not invent extra work after completion.
 
 ## Skills and Tools
 

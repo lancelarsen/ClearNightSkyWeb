@@ -16,9 +16,9 @@ Researcher completed the bounded source/policy review: mobile uses Open-Meteo ge
 
 No application implementation or browser acceptance has occurred. CUA is exposed but unexercised, and the existing skill review can be reused. The next user action is to authorize execution of the plan. Hosting remains deferred before deployment. No native goal was created.
 
-## Separate Update Blocker
+## Thoth Update Completed
 
-The managed Thoth update remains partially complete: sync refused changed content under the same 0.1.0-dev.34 release label, and no update transaction started. Preserve the original installed helper and storage. Details and required resolution remain in the [setup handoff](../setup/handoff.md#update-check-on-november-30-2026); this plan does not bypass or resolve that blocker.
+The release identity issue is fixed and the managed update to 0.1.0-dev.35 is applied. Doctor is healthy, no transactions are pending, and existing memory and project decisions are preserved. See the [setup handoff](../setup/handoff.md#completed-release-fix-and-update-on-november-30-2026) for evidence. Application implementation remains a separate next step.
 
 ## Source and Memory Boundary
 

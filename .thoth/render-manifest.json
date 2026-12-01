@@ -5,8 +5,8 @@
   "projectRoot": "D:\\Dev\\AI\\ClearNightSky",
   "package": {
     "name": "thoth-workspace",
-    "version": "0.1.0-dev.34",
-    "bundleDigest": "855adac3489a16d42f792ef2761606a1512749a9b5c2941b9c07dcb8ff56de0b"
+    "version": "0.1.0-dev.35",
+    "bundleDigest": "8f0ac6ac73b0f6e93db3a1b35040b5bc6b3f4bc6b97c607e8253fcdaea822c72"
   },
   "host": {
     "conflictingRoleNames": [],
@@ -22,105 +22,105 @@
   },
   "authorities": [
     {
-      "choice": "create",
+      "choice": "reuse",
       "decisionKey": "authority-agents",
       "owner": "coordinator",
       "path": "AGENTS.md",
       "topic": "agents"
     },
     {
-      "choice": "create",
+      "choice": "reuse",
       "decisionKey": "authority-architecture",
       "owner": "architect",
       "path": "ARCHITECTURE.md",
       "topic": "architecture"
     },
     {
-      "choice": "create",
+      "choice": "reuse",
       "decisionKey": "authority-design",
       "owner": "designer",
       "path": "DESIGN.md",
       "topic": "design"
     },
     {
-      "choice": "create",
+      "choice": "reuse",
       "decisionKey": "authority-conventions",
       "owner": "architect",
       "path": "CONVENTIONS.md",
       "topic": "conventions"
     },
     {
-      "choice": "create",
+      "choice": "reuse",
       "decisionKey": "authority-development",
       "owner": "developer",
       "path": "DEVELOPMENT.md",
       "topic": "development"
     },
     {
-      "choice": "create",
+      "choice": "reuse",
       "decisionKey": "authority-testing",
       "owner": "qa",
       "path": "TESTING.md",
       "topic": "testing"
     },
     {
-      "choice": "create",
+      "choice": "reuse",
       "decisionKey": "authority-workflow",
       "owner": "coordinator",
       "path": "WORKFLOW.md",
       "topic": "workflow"
     },
     {
-      "choice": "create",
+      "choice": "reuse",
       "decisionKey": "authority-project",
       "owner": "coordinator",
       "path": "PROJECT.md",
       "topic": "project"
     },
     {
-      "choice": "create",
+      "choice": "reuse",
       "decisionKey": "authority-codemap",
       "owner": "documentation",
       "path": "CODEMAP.md",
       "topic": "codemap"
     },
     {
-      "choice": "create",
+      "choice": "reuse",
       "decisionKey": "authority-api",
       "owner": "architect",
       "path": "API.md",
       "topic": "api"
     },
     {
-      "choice": "create",
+      "choice": "reuse",
       "decisionKey": "authority-learnings",
       "owner": "scribe",
       "path": "LEARNINGS.md",
       "topic": "learnings"
     },
     {
-      "choice": "create",
+      "choice": "reuse",
       "decisionKey": "authority-roadmap",
       "owner": "coordinator",
       "path": "ROADMAP.md",
       "topic": "roadmap"
     },
     {
-      "choice": "create",
+      "choice": "reuse",
       "decisionKey": "authority-data",
       "owner": "architect",
       "path": "DATA.md",
       "topic": "data"
     },
     {
-      "choice": "create",
+      "choice": "reuse",
       "decisionKey": "authority-security-model",
       "owner": "security",
       "path": "SECURITY_MODEL.md",
       "topic": "security-model"
     },
     {
-      "choice": "create",
+      "choice": "reuse",
       "decisionKey": "authority-operations",
       "owner": "gatekeeper",
       "path": "OPERATIONS.md",
@@ -437,7 +437,7 @@
           "resources": [
             {
               "path": "skills/thoth-goal/SKILL.md",
-              "sha256": "fd8b64799b2cec5d8c8817e33d40a79dee6f1e6411a0bb1559e5d742d46ce7e6"
+              "sha256": "a287828c31437da456d40c584c302d179a0011ae72cb741edd66ad20f5c13328"
             },
             {
               "path": "skills/thoth-goal/references/context-continuity.md",
@@ -445,10 +445,10 @@
             },
             {
               "path": "skills/thoth-plan/SKILL.md",
-              "sha256": "aa0866aef43d5796277932ce12bc04b36179c6d41d3c2a319378e62257f7401e"
+              "sha256": "72a67077d8b91ac8d9738c9ce41238de528a9c16455aa685845cf53dc5198609"
             }
           ],
-          "sourceDigest": "799ac9507c44e496b0d565177a80f90fb9bd72ac3241716031b45be391a552a9"
+          "sourceDigest": "deccb3742ae1423e2fffe83c824318ccfa9eaf7b49455752dc6048f615fc25a7"
         }
       },
       {
@@ -459,7 +459,7 @@
           "resources": [
             {
               "path": "skills/thoth-discover/SKILL.md",
-              "sha256": "aae3666782d8361e607842206f4bd68f2d7c6f2e8b734c6d55a1fb22d8386360"
+              "sha256": "16fa3115200eece9de364f6a044955efb41dab91231d82f0b66490bebcd14791"
             },
             {
               "path": "skills/thoth-discover/references/default-skills.md",
@@ -474,7 +474,7 @@
               "sha256": "cad24cf59f843e22e01d9e5c822fb4cdf4120a5b15ff14ff15bf1a98c33bbc77"
             }
           ],
-          "sourceDigest": "9dd55dce2cc78ad591054306a1c1ba49ac7fb3d9a987547924b3df43857747dc"
+          "sourceDigest": "038a67b8995d058c18f93eca86f878a21f6332f4d19d204560c91b8c9826be7e"
         }
       },
       {
@@ -485,14 +485,14 @@
           "resources": [
             {
               "path": "skills/thoth-goal/SKILL.md",
-              "sha256": "fd8b64799b2cec5d8c8817e33d40a79dee6f1e6411a0bb1559e5d742d46ce7e6"
+              "sha256": "a287828c31437da456d40c584c302d179a0011ae72cb741edd66ad20f5c13328"
             },
             {
               "path": "skills/thoth-goal/references/systematic-debugging.md",
               "sha256": "9d4cd3b6009860959159a0bc7a919e01dac55dcd6795529a14ab23f344d12e5a"
             }
           ],
-          "sourceDigest": "3faa57c6a790a5eb1f8b97dc338bc3c37d2ba864e52eb525cd476e078c9b2415"
+          "sourceDigest": "75532f636656c5499f0fe37fd70f30c3321442846e34dd0ac9866d6b99361787"
         }
       },
       {
@@ -521,14 +521,14 @@
           "resources": [
             {
               "path": "skills/thoth-discover/SKILL.md",
-              "sha256": "aae3666782d8361e607842206f4bd68f2d7c6f2e8b734c6d55a1fb22d8386360"
+              "sha256": "16fa3115200eece9de364f6a044955efb41dab91231d82f0b66490bebcd14791"
             },
             {
               "path": "skills/thoth-discover/references/source-backed-research.md",
               "sha256": "dcc82ff133f52b34af0c4fa6fad71d28c11fbd0e327483ac20798a1d1ae0e943"
             }
           ],
-          "sourceDigest": "23da3eee7d06d087ed4e73b0b47b3ad8ba5858a3730e30eb3836fc7ee4645b42"
+          "sourceDigest": "0b9b3e41135420c5c3abeeaaf55a324a2d6de0ea5ec85cc14b9239943a7b068b"
         }
       },
       {
@@ -539,7 +539,7 @@
           "resources": [
             {
               "path": "skills/thoth-goal/SKILL.md",
-              "sha256": "fd8b64799b2cec5d8c8817e33d40a79dee6f1e6411a0bb1559e5d742d46ce7e6"
+              "sha256": "a287828c31437da456d40c584c302d179a0011ae72cb741edd66ad20f5c13328"
             },
             {
               "path": "skills/thoth-goal/references/context-continuity.md",
@@ -558,7 +558,7 @@
               "sha256": "38590a87b462b40e00d7075f2cce0eaa36039edfaa61bd062f30f9f668b6b5a7"
             }
           ],
-          "sourceDigest": "80180a5f061399e403849a2144e8b5a030b940719ed673b30cccbcf2be66e9c5"
+          "sourceDigest": "c49e7e6314fd0c7218be72ee933b226834ee99f295b77e410ad97401aa0bed5b"
         }
       },
       {
@@ -569,7 +569,7 @@
           "resources": [
             {
               "path": "skills/thoth-goal/SKILL.md",
-              "sha256": "fd8b64799b2cec5d8c8817e33d40a79dee6f1e6411a0bb1559e5d742d46ce7e6"
+              "sha256": "a287828c31437da456d40c584c302d179a0011ae72cb741edd66ad20f5c13328"
             },
             {
               "path": "skills/thoth-review/SKILL.md",
@@ -580,7 +580,7 @@
               "sha256": "2ceb9c6335a7693074fc364118fc43b307227f91f5ad465ef078ed1558721176"
             }
           ],
-          "sourceDigest": "c4ba842f2f5b90c9a9fdda5e539074301cd93f649aaadf8eb3530bff6254cb13"
+          "sourceDigest": "a28a6a927643d1d6c2f2b4b66960754b1ba8495c60e617e1f544c35df5c793b1"
         }
       }
     ],
@@ -659,7 +659,7 @@
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth/SKILL.md",
-      "sha256": "3f69dbc5ea1b6ff41088b30069e1a85b816a7f78bf1b9a392bdf8f38987b7cee"
+      "sha256": "a58cd058eb28a3a98dd70459b1969b8cae740353b9c3c2007b421a2932536318"
     },
     {
       "path": ".agents/skills/thoth/references/detach.md",
@@ -673,7 +673,7 @@
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-discover/SKILL.md",
-      "sha256": "aae3666782d8361e607842206f4bd68f2d7c6f2e8b734c6d55a1fb22d8386360"
+      "sha256": "16fa3115200eece9de364f6a044955efb41dab91231d82f0b66490bebcd14791"
     },
     {
       "path": ".agents/skills/thoth-discover/references/discovery-workflow.md",
@@ -701,14 +701,14 @@
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-plan/SKILL.md",
-      "sha256": "aa0866aef43d5796277932ce12bc04b36179c6d41d3c2a319378e62257f7401e"
+      "sha256": "72a67077d8b91ac8d9738c9ce41238de528a9c16455aa685845cf53dc5198609"
     },
     {
       "path": ".agents/skills/thoth-goal/SKILL.md",
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-goal/SKILL.md",
-      "sha256": "fd8b64799b2cec5d8c8817e33d40a79dee6f1e6411a0bb1559e5d742d46ce7e6"
+      "sha256": "a287828c31437da456d40c584c302d179a0011ae72cb741edd66ad20f5c13328"
     },
     {
       "path": ".agents/skills/thoth-goal/references/context-continuity.md",
@@ -799,14 +799,14 @@
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-sync/SKILL.md",
-      "sha256": "7e5127d15b6b47398c01883ccd98a809cc5fca9818ac4db22fded171b4244fd0"
+      "sha256": "64abb953d41b6b281e6237183ab5105656f557ba593a67d26a1bfd78ab01b2b6"
     },
     {
       "path": ".agents/skills/thoth-sync/references/update-workflow.md",
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-sync/references/update-workflow.md",
-      "sha256": "6a4fc9f8aacca87f1250daebfb850bad530e87b59da799d1abbc02e5c0c1ac00"
+      "sha256": "9027e8b33c62646d3b1fc7a5b5f7314110695a609d1bbc27bc716534d1fb5f06"
     },
     {
       "path": ".agents/skills/thoth-humanize/SKILL.md",
@@ -827,7 +827,7 @@
       "ownership": "managed",
       "kind": "agent",
       "source": "agents/coordinator/ROLE.md",
-      "sha256": "a33f3862f742270d3a6183865b40c249a660ed74d8376e564a4c0c61c7a32df6"
+      "sha256": "b6c5730108104c7ad0533de405537bb4bd533a5a051d7d3f74f588206cd3c035"
     },
     {
       "path": ".thoth/agents/architect/ROLE.md",
@@ -893,124 +893,26 @@
       "sha256": "f8757aca34f2f2ebf0231e3bfc1d7733d9111a8594a7fcb2b5d3308fad75ee5a"
     },
     {
-      "path": "ARCHITECTURE.md",
-      "ownership": "project",
-      "kind": "document",
-      "source": null,
-      "sha256": "26e39d8fd9f83a9aabfaaa4eedc8dd286b34cc24b60546eecbb283d7a55e3463"
-    },
-    {
-      "path": "DESIGN.md",
-      "ownership": "project",
-      "kind": "document",
-      "source": null,
-      "sha256": "bf6758449efaf7b166b731f74a0bd2614a966c57ba44055cf9a79697ff1695bb"
-    },
-    {
-      "path": "CONVENTIONS.md",
-      "ownership": "project",
-      "kind": "document",
-      "source": null,
-      "sha256": "855d445348e30696225ee55e7bcd15b1e2d5a0dcdce043b245cfcee38e567fc0"
-    },
-    {
-      "path": "DEVELOPMENT.md",
-      "ownership": "project",
-      "kind": "document",
-      "source": null,
-      "sha256": "9f2e301cd8cc915a1c38a7736142727ce62aaa1387a9f032acad48211e380767"
-    },
-    {
-      "path": "TESTING.md",
-      "ownership": "project",
-      "kind": "document",
-      "source": null,
-      "sha256": "48e757c7131ed91f68ebb8148564e9bde1efe2f3df75442688119d815af6bf52"
-    },
-    {
-      "path": "WORKFLOW.md",
-      "ownership": "project",
-      "kind": "document",
-      "source": null,
-      "sha256": "2eda09e6d56c88c73146575fc7569fb00d7ace2a919208ff7197cd00ea7ade1a"
-    },
-    {
-      "path": "PROJECT.md",
-      "ownership": "project",
-      "kind": "document",
-      "source": null,
-      "sha256": "130f876948db61ca22f06b8660171ca4dbd4bab4a753147c4419bfe8681fa4e1"
-    },
-    {
-      "path": "CODEMAP.md",
-      "ownership": "project",
-      "kind": "document",
-      "source": null,
-      "sha256": "3f441d5893596f1d5dea946c46c725e4eab41917d90e8dee217e099fe00fc202"
-    },
-    {
-      "path": "API.md",
-      "ownership": "project",
-      "kind": "document",
-      "source": null,
-      "sha256": "9268cbe4535b4c6df8f99e6bdfebefa0346e5d1c89aa7803dd0e4e63be57afaa"
-    },
-    {
-      "path": "LEARNINGS.md",
-      "ownership": "project",
-      "kind": "document",
-      "source": null,
-      "sha256": "e5c47f9206cfd05e855a1ada8683b0014c287562ffc0f22a62ed54545932a32d"
-    },
-    {
-      "path": "ROADMAP.md",
-      "ownership": "project",
-      "kind": "document",
-      "source": null,
-      "sha256": "66d114ca024f68b6f14346c6fbf40e38ca8caed3b8ff79c82fd7937a4bb4a089"
-    },
-    {
-      "path": "DATA.md",
-      "ownership": "project",
-      "kind": "document",
-      "source": null,
-      "sha256": "09a0cb44c72ef3d009f928eaadee098b3bdf85212d93f4138e56994c793a777b"
-    },
-    {
-      "path": "SECURITY_MODEL.md",
-      "ownership": "project",
-      "kind": "document",
-      "source": null,
-      "sha256": "e8b340b376cbee40fa7980ba94ca3cde04272a8763becad9df1c0f03e4a02049"
-    },
-    {
-      "path": "OPERATIONS.md",
-      "ownership": "project",
-      "kind": "document",
-      "source": null,
-      "sha256": "1093df7fa393aac280ce8e7a56e2ffcd238ed1e3a512f17fd2903bcb7db5c6a6"
-    },
-    {
       "path": ".thoth/helper-pin.json",
       "ownership": "managed",
       "kind": "record",
       "source": null,
-      "sha256": "d44b3f55d8e4603345e2d9c8804e709876509d8678285e95312dd61ef1451b0c"
+      "sha256": "067db4a11b8e090870f3da1bc9a496b794e8542bd530201376a9063a718bdf14"
     }
   ],
   "routing": {
     "path": "AGENTS.md",
     "incomingSha256": "9b72e66086f9013f41c7559858043baa4cbd42227d597a9f766c490279707011",
-    "projectSeedSha256": "ed7cb2857cebcf1196c6431a600644746c533c98e899b458c64628be9745ac40"
+    "projectSeedSha256": null
   },
   "manifestPath": ".thoth/render-manifest.json",
   "helperBinding": {
     "status": "proposed",
     "path": ".thoth/helper-pin.json",
-    "pinDigest": "39947411aa84fc6d38f18036cabc7461481d0ab41614b8798257f10406a83491"
+    "pinDigest": "2f6377a4d8000eb623e0f1464698ef23b99f456cb89e110e543118148ee7c983"
   },
   "hostActivation": "not-run",
   "capture": "not-configured",
   "applied": false,
-  "configurationDigest": "0ccbc8f18febf411fbcc0a623fd45eefbb097c66d7d7591783f2aa79afc06f54"
+  "configurationDigest": "59334002a97df1b8716c161db39b3dbe09730655fc4f54cb1a507dc0ee34a587"
 }

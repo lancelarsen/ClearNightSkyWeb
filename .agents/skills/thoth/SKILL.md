@@ -15,6 +15,10 @@ Inspect the selected project, applicable instructions, relevant authorities, and
 
 Distinguish a first setup, work in an existing project, diagnosis, and an update. Repeated invocation continues from actual state; it does not restart setup or reset project learning. Preserve current authorization and host permissions. Do not request confirmation again for an already authorized action or for loading an internal prerequisite. Ask only for consequential missing information or authority that the task actually lacks.
 
+## Update With One Request
+
+`$thoth update` requests the complete [Thoth update workflow](../thoth-sync/references/update-workflow.md#complete-update-request) for the selected project. Recognize plain-language equivalents such as "Thoth update" or "#thoth update" when their intent is clear; the hash spelling is text, not a registered native Codex command. Do not require the user to enumerate helpers, skills, agents, project guides, or memory checks. A request to check or preview updates remains read-only.
+
 ## Select the Procedure
 
 Load the relevant adjacent source and its needed references when available. If a required source or capability is absent, state the gap and continue useful work within the available scope.
@@ -42,6 +46,10 @@ Sync, learning, and recall have scoped procedures; check the selected helper's a
 For prose work, consult the installed baseline selection in .thoth/render-manifest.json and use its writing provider when actually available. Preserve project voice, facts, exact-text requests, and formatting rules. A configured name does not establish availability; do not install or replace a provider merely to answer a writing request. The fallback and a reused provider are alternatives, not two writing passes to run for every task.
 
 ## Keep Native Planning and Goals
+
+Use the default sequence of a sufficient `/plan` followed by `/goal` execution. The plan should establish the objective, boundaries, next steps, and both quantitative and qualitative acceptance through a focused interview. Read [planning readiness and transition](../thoth-plan/SKILL.md#know-when-the-plan-is-sufficient) and [objective continuation](../thoth-goal/SKILL.md#continue-until-the-agreed-objective-is-done). Use actual host controls only when available and authorized; do not imply that prose switches native modes.
+
+After each answer or completed checkpoint, continue the next authorized action or ask the consequential question that blocks it. A saved decision, updated guide, review result, or commit is not a reason to stop. Reuse an existing sufficient plan and execution authorization. A setup-only request ends when setup is verified; ask whether to plan the first working version rather than treating setup permission as permission to build the application.
 
 For a planning request or native `/plan`, use the adjacent planning skill within the host's actual mode restrictions. Planning does not authorize implementation or start a goal. A skill source or generated route does not prove automatic native invocation.
 

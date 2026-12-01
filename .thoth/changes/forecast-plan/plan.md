@@ -49,4 +49,4 @@ The existing Researcher skill review is sufficient for these capabilities. Reuse
 
 The remaining adapter, exact dependency, and astronomy-library choices are technical work with named owners, not reasons to restart the product interview. Verify astronomical calculations with independent known cases. Gatekeeper and Lance choose hosting, deployment authority, and rollback before deployment.
 
-The separate managed Thoth update remains blocked by conflicting content under the same published release label; see the [setup handoff](../setup/handoff.md#update-check-on-november-30-2026). Preserve the existing installation and storage. That update has not been applied by this plan.
+The separate Thoth release identity issue is resolved and the managed update to 0.1.0-dev.35 is verified; see the [setup handoff](../setup/handoff.md#completed-release-fix-and-update-on-november-30-2026). Existing project decisions, memory, and storage are preserved. This does not start application implementation.
