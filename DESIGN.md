@@ -6,7 +6,7 @@ Owner: Designer.
 
 Use the mobile React app's location search and forecast page as the closest web reference, with the original Vite forecast grid for detailed night rows and cloud-cover legend. The desktop app is a secondary reference for the dark palette and dense forecast presentation. See [References](REFERENCES.md).
 
-Observed source patterns include a deep navy background (#0a0e1a in the mobile and desktop sources), slate text and borders, a centered content area, compact location controls, clear loading and retry states, and night rows with hourly cells. The original web source uses green, yellow, orange, and red cloud-cover bands. These source observations have not yet been visually verified in a browser.
+Observed source patterns include a deep navy background (#0a0e1a in the mobile and desktop sources), slate text and borders, a centered content area, compact location controls, clear loading and retry states, and night rows with hourly cells. The original web source uses green, yellow, orange, and red cloud-cover bands. The mobile reference was inspected in Chrome at narrow and desktop widths using an isolated local build. The original web reference was inspected from an isolated copy of its existing build; forecast retrieval failed there, so its loaded grid remains a source reference. Evidence is recorded in the [design review](.thoth/changes/forecast-plan/design-review.md).
 
 ## Forecast Presentation
 
@@ -28,7 +28,7 @@ When no continuous window qualifies, use "No Good Nights Forecast" exactly. Show
 
 ## Approved Visual Direction
 
-On December 1, 2026, Lance selected concept 5, **Moonlit Horizon**, from the eight delivered phone-first concepts. Use the [selected concept](docs/design/moonlit-horizon-concept.png) as the visual direction: a restrained mountain silhouette and starry-sky header, cool silver typography, dark slate forecast surfaces, expandable night rows, and a matching red-light mode. Keep the recommendation prominent above other good nights and the seven-night grid. The landscape supports the forecast rather than competing with it.
+On December 1, 2026, Lance selected concept 5, **Moonlit Horizon**, from the eight delivered phone-first concepts. Use the [selected concept](docs/design/moonlit-horizon-concept.png) as the visual direction: a prominent starry mountain landscape behind the recommendation, cool silver typography, dark slate forecast surfaces, expandable night rows, and a matching red-light mode. Keep the recommendation prominent above other good nights and the seven-night grid. The landscape supports the forecast rather than competing with it.
 
 The concept's sample dates, viewing windows, weather values, and astronomy details are illustrative, not binding forecast logic or verified astronomical results. Preserve the confirmed product requirements when translating the image into components. The seven other concepts remain historical exploration, not competing specifications. "What's Visible Tonight" content belongs to a later milestone.
 
@@ -38,4 +38,12 @@ Concept selection approves visual direction only. It does not authorize applicat
 
 Before implementation, run or open the reference web page and inspect it at desktop and narrow widths. Reuse matching controls, spacing, typography, and state behavior. Preserve usable touch targets, keyboard navigation, focus visibility, contrast, and readable horizontal grid scrolling. Verify at representative desktop and narrow widths, including 320px where feasible. Record the compared page and screenshots or observations.
 
-Moonlit Horizon is the approved visual direction; no application UI has been built or accepted in a browser. Designer owns translating the selected composition into responsive components while checking the predecessor references. A browser comparison is required for material UI changes.
+Moonlit Horizon is the approved visual direction. The application now implements its silver outlined location and search controls, star brand, open mountain hero, separate Other Good Nights card, compact forecast rows, green Best panel, blue Good panels, and inline hourly cells. Keep the generated landscape decorative; it does not depict the selected location or actual astronomical conditions. Do not insert the concept's illustrative full Moon as a forecast fact.
+
+## Reference Fidelity Review
+
+On December 1, 2026, Designer compared the revised local application at `http://127.0.0.1:5174/` with the [approved concept](docs/design/moonlit-horizon-concept.png). Chrome checks covered 320px, 390px, and 1440px viewports, including the loaded Madison forecast, expanded hourly cells, and red mode at 320px. Document scroll width matched client width at 305px, 375px, and 1425px respectively; the difference from the requested viewport is the browser scrollbar. Hourly cells scroll inside their own region.
+
+The revision uses the [generated landscape](public/moonlit-horizon.png), larger silver typography, slate gradient controls, a separate favorite star, compact condition labels, and hourly weather cells before supporting explanations. Cloud-condition labels summarize available nighttime intervals by duration. After-midnight recommendations retain their actual calendar date, and incomplete forecast details remain available when a row is expanded.
+
+The inspected live Madison forecast had one qualifying night, so Other Good Nights and the blue Good panel were verified in source rather than observed with that live data. The app retains search submission, Use My Location, timezone notes, explanatory text, and provider attribution that the concept omits. These additions support the confirmed product requirements. This review is visual evidence, not a claim that every functional state or physical device was tested.

@@ -25,7 +25,7 @@ The runtime is verified locally. The milestone handoff records acceptance and Gi
 | Decision | Owner | Revisit Trigger |
 |---|---|---|
 | Ranking defaults | Architect and QA | Revisit when fixtures or usability expose poor recommendations |
-| Hosting and deployment authority | Gatekeeper and Lance | Before first deployment |
+| Public hosting | Gatekeeper | Codex Sites and clearnightsky.ailabs.com are authorized; maintain deployment and DNS evidence |
 | Coverage beyond the US | Coordinator and Lance | Only if a later product request expands the US-only scope |
 | Accounts, notifications, and later astronomy content | Coordinator and Lance | When prioritizing follow-up features |
 | Raw conversation retention | Scribe and Lance | Before enabling any raw capture |

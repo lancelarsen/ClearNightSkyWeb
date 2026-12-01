@@ -38,10 +38,15 @@ Owner: Documentation.
 | src/domain/types.ts | Shared forecast contracts |
 | src/services/providers.ts | Open-Meteo lookup and local NWS API client |
 | src/services/storage.ts | On-device favorites and theme preferences |
-| server/api.ts | Restricted NWS proxy, identification, cache, and response limits |
+| server/nws.ts | Shared Web API NWS handler, identification, cache, and response limits |
+| server/api.ts | Local Node HTTP wrapper for the shared NWS handler |
+| server/worker.ts | Sites Worker routes and embedded text/binary asset serving |
 | server/index.ts | Loopback API entry point |
 | src/**/*.test.ts and src/App.test.tsx | Domain, provider, storage, and component fixtures |
-| server/api.test.ts | API route and server behavior checks |
+| server/api.test.ts and server/worker.test.ts | Node/Worker routes, resource bounds, caching, and asset checks |
+| scripts/build-worker.mjs | Bundle the Vite client and NWS handler into the Sites Worker |
+| .openai/hosting.json | Stable Sites project identity |
+| public/moonlit-horizon.png | Generated decorative night-sky and mountain background |
 | package.json and package-lock.json | Runtime requirements, scripts, and pinned dependencies |
 | vite.config.ts | React, local API proxy, and Vitest configuration |
 

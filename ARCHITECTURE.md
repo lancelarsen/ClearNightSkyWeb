@@ -4,7 +4,7 @@ Owner: Architect.
 
 ## Starting Approach
 
-The application uses React, TypeScript, and Vite, with versions pinned in package.json and the lockfile. The browser owns presentation, normalized forecast calculations, and device preferences. A minimal same-origin Node service identifies NWS requests because browsers do not reliably retain a custom User-Agent header. Open-Meteo place search remains a direct browser request. See [API](API.md) for the verified provider contract and caching limits.
+The application uses React, TypeScript, and Vite, with versions pinned in package.json and the lockfile. The browser owns presentation, normalized forecast calculations, and device preferences. A minimal same-origin service identifies NWS requests because browsers do not reliably retain a custom User-Agent header. Its Web Request/Response handler runs through a Node wrapper locally and a Cloudflare Worker in Codex Sites. Open-Meteo place search remains a direct browser request. See [API](API.md) for the verified provider contract and caching limits.
 
 Separate presentation components, forecast and geocoding adapters, astronomy calculations, interval normalization, and viewing-window selection. Pure calculations should accept explicit coordinates, instants, and time zone context. Keep provider payloads out of presentation components.
 
@@ -16,7 +16,15 @@ Use absolute instants internally and the observing location's IANA time zone for
 
 Represent no astronomical darkness, continuous darkness, and unavailable calculations separately. Do not relabel nautical or civil twilight as astronomical darkness. Unknown forecast values are not clear skies.
 
-The NWS proxy is the only server boundary; it does not add accounts or a database. Security reviews its fixed upstream destinations, input bounds, request identification, and errors before acceptance. No public hosting or deployment is implied by the local implementation.
+The NWS proxy is the only server boundary; it does not add accounts or a database. Security reviews its fixed upstream destinations, input bounds, request identification, and errors before acceptance. The user has authorized public Codex Sites hosting and the clearnightsky.ailabs.com domain. Implementation and successful deployment remain separate evidence; the deployment handoff records actual publication state.
+
+## Hosting Adapter
+
+server/nws.ts exports createNwsHandler, a factory with independent bounded cache and pending-request state, using only Web APIs. server/api.ts adapts local Node HTTP requests to that handler. server/worker.ts exports createWorker, which combines the same NWS routes with a build-time map of exact asset paths, raw text or explicitly base64-encoded binary bodies, and content types. It does not import Node APIs or require a runtime filesystem, secret, database, or asset binding.
+
+The Sites build embeds the existing Vite HTML, JavaScript, CSS, SVG, and image outputs into a Worker ES module at dist/server/index.js. It default-exports an object with fetch, matching the [Cloudflare Worker handler contract](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/). Unknown asset paths return 404; hashed Vite assets are immutable, while the HTML entry revalidates. HEAD serves asset headers without a body. This preserves the approved client design and calculations rather than migrating frameworks.
+
+The [Worker memory limit](https://developers.cloudflare.com/workers/platform/limits/) is 128 MB per isolate. The adapter therefore limits distinct pending upstream requests to four and cached response text to a conservative 12 MB estimate, with a separate 128-entry limit. Cache and concurrency state are per handler/isolate, not globally coordinated. A new deployment or isolate may start cold; these limits are not application-wide rate quotas.
 
 ## Domain Implementation
 

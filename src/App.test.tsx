@@ -38,6 +38,25 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.resetAllMocks(); });
 
 describe('Location and Forecast Interactions', () => {
+  it('weights night conditions by known duration and keeps missing data unknown', async () => {
+    const result = outlook('less-clear');
+    const row = result.nights[0].rows[0];
+    result.nights[0].rows = [
+      { ...row, cloudCover: 0, end: row.start + 3600000 },
+      { ...row, cloudCover: 100, start: row.start + 3600000, end: row.start + 36000000 },
+      { ...row, cloudCover: null, start: row.start + 36000000, end: row.start + 72000000 },
+    ];
+    result.nights[1].rows = [{ ...result.nights[1].rows[0], cloudCover: null }];
+    result.nights[1].coverage = 'missing';
+    vi.mocked(buildForecast).mockReturnValue(result);
+    render(<App />); await choose();
+    await screen.findByRole('heading', { name: 'No Good Nights Forecast' });
+    const cloudy = screen.getByRole('button', { name: /Tue, Dec 1/ });
+    expect(cloudy.textContent).toContain('Cloudy');
+    expect(cloudy.textContent).not.toMatch(/Partly Cloudy|Mostly Cloudy/);
+    expect(screen.getByRole('button', { name: /Wed, Dec 2/ }).textContent).toContain('Not Available');
+  });
+
   it('distinguishes the evening date from an after-midnight viewing window', async () => {
     const result = outlook();
     // 08:00 UTC is 2 AM on December 2 in the observing location,

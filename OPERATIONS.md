@@ -4,11 +4,11 @@ Owner: Gatekeeper.
 
 ## Current Status
 
-There is no deployed ClearNightSky application from this project and no hosting target has been selected. A Git push publishes repository changes, not an application release.
+Lance authorized public Codex Sites hosting without sign-in, the clearnightsky.ailabs.com domain, and publication after each verified application update. The existing Site ID is appgprj_6b0f2ff610ac8191889c30874fe38c56 in .openai/hosting.json. At this readiness review, deployment and DNS attachment remain pending; the deployment handoff must record actual returned status before claiming either is live. A Git push alone does not publish the application.
 
 ## Local Runtime
 
-Use Node 24 and the commands in [Development](DEVELOPMENT.md#local-commands). `npm run dev` starts both the loopback NWS adapter and Vite; stopping that command stops both child processes. The adapter normally listens at 127.0.0.1:3001. Vite prints its actual URL and may choose another port when 5173 is occupied. This implementation session uses 5174. A production web build contains only the browser bundle; preview still needs the API adapter running and does not establish a deployment package.
+Use Node 24 and the commands in [Development](DEVELOPMENT.md#local-commands). `npm run dev` starts both the loopback NWS adapter and Vite; stopping that command stops both child processes. The adapter normally listens at 127.0.0.1:3001. Vite prints its actual URL and may choose another port when 5173 is occupied. This implementation session uses 5174. `npm run build` now produces the browser assets and the self-contained Worker. Vite preview still needs the local API adapter and does not exercise the Worker deployment.
 
 The adapter holds only bounded in-memory request/cache state. Restarting it drops that cache and pending requests without changing browser favorites or preferences. Browser preferences belong to the exact origin, including its port, so changing the Vite port can appear to lose saved locations. Clear Saved Locations removes recent and favorite locations through the app; clearing browser site data also removes display preferences. Do not erase site data as a routine provider-error fix.
 
@@ -20,10 +20,18 @@ If the web app loads but every NWS request fails, check the API terminal and por
 
 For a local code regression, retain any unrelated changes, inspect the diff, and restore or revert only the identified app change before rerunning the relevant checks. Reinstall with `npm ci` when dependency state differs from the lockfile, using the supported Node version. Restart the app and repeat the local smoke check. These recovery steps are documented procedures, not an exercised rollback or availability guarantee.
 
-## Before First Release
+## Hosted Runtime and Publication
 
-Gatekeeper and Lance select hosting, domain, deployment authority, and rollback procedure. Confirm the production build, browser checks, provider terms and attribution, location privacy behavior, caching/freshness, failure handling, and any service limits. Record the deployed revision and a verified smoke test.
+The Sites deployment uses dist/server/index.js, a Worker ES module that serves embedded client assets and the same-origin NWS adapter. It has no persistent server data or secrets. Each handler/isolate allows four distinct pending NWS requests, a 3 MB upstream response, a 12-second timeout per attempt, and one retry for HTTP 429 or 5xx. Cached text is bounded to an estimated 12 MB and 128 entries. These limits are not global traffic quotas, and a new isolate may start with an empty cache. See [API](API.md#same-origin-nws-adapter).
+
+After the final source checks pass, the Coordinator follows the Sites source/package helper, saves the exact resulting artifact and source revision, and deploys it to the existing public Site. Record the commit, saved version, deployment ID, returned URL, and final status in the task handoff. Preserve the same Site identity and audience on future updates. Keep credentials in session memory and stdin. Documentation-only changes need no publication; application updates follow the standing [publication policy](WORKFLOW.md#publish-verified-updates).
+
+Confirm the deployed URL loads and that a city or ZIP lookup and NWS forecast work through the hosted same-origin API. Confirm TLS, expected response content types, no-store errors, nosniff, and the built asset paths. Attach the custom domain through the supported Sites flow and apply only the DNS records it returns, preserving unrelated records. Do not guess a CNAME or report the custom domain live before its status and HTTPS response are verified.
+
+## Hosted Recovery and Limits
+
+For an unsuccessful deployment, preserve the returned version/deployment identifiers and inspect the terminal result before retrying. Do not create a replacement Site to bypass a failed publication. For a verified runtime regression, use the supported Sites deployment workflow to redeploy the last known-good saved version and matching artifact, then repeat the live smoke checks. Record the previous and replacement versions. No hosted rollback has yet been exercised, and no previous live version is available before the first successful deployment.
 
 Keep provider issue time and local fetch time distinct. Surface stale or incomplete forecasts without portraying them as current. Design retry and cancellation to avoid request storms.
 
-The NWS adapter is now a backend boundary, so select operational ownership, incident response, health signals, request limits, and log retention before a public release. It has no persistent server data to back up. Reassess backup and restore needs if persistent server storage is later added. Confirm production TLS, same-origin routing, security headers, and provider identification rather than exposing the development server. See [Security Model](SECURITY_MODEL.md#review-evidence-and-limits) for the limits of the local review.
+Coordinator owns delivery and Gatekeeper reviews operational failures under the project workflow; this does not establish unattended monitoring or an availability guarantee. The application adds no request logging or analytics. Sites platform logging and platform-wide quotas are controlled by the hosting service; no particular retention window or extra allowance was verified by this code review. Reassess rate controls if observed traffic causes upstream throttling or service abuse. Browser preferences remain local to each exact origin, so local, Sites, and custom-domain favorites do not automatically migrate. Reassess backup and restore needs if persistent server storage is added. See [Security Model](SECURITY_MODEL.md#review-evidence-and-limits).

@@ -31,3 +31,13 @@ Test the reference-default cloud-cover thresholds at 0, 10, 25, 50, and 100, int
 Test forecast intervals with hours, days, mixed durations, gaps, overlaps, offsets, and invalid input. Validate temperature units before conversion. Preserve actual forecast horizon and upstream issue time separately from fetch time.
 
 Use deterministic fixtures for regression tests and a separately reported live provider smoke test. Confirm astronomical calculations against independently sourced known cases before relying on them.
+
+## Worker Verification
+
+On December 1, QA built the Sites Worker with Node 24 and directly exercised the generated `dist/server/index.js` fetch handler. The root page and its referenced JavaScript and CSS returned 200 with their expected content types. Hashed assets carried immutable cache headers; HEAD returned no body. Missing assets returned 404, unsupported methods returned 405, and invalid coordinates or arbitrary proxy routes returned 400. API errors carried `Cache-Control: no-store`.
+
+The embedded `moonlit-horizon.png` response matched the source image byte-for-byte: 2,342,612 bytes, SHA-256 `74d527001035333928018d54689d2599971a128991e022658db16b7e6b8bef61`. Through that built Worker, live NWS requests for Madison returned point metadata with `America/Chicago` and grid MKX 38,64, followed by 93 cloud-cover intervals.
+
+After Designer froze the visual revision, QA reran lint, type checking, all 67 tests across six files, and the combined Vite/Worker build successfully under Node 24. The component suite includes unequal-duration cloud conditions with missing rows, verifying that missing data is not treated as clear. A second smoke check against the final built Worker confirmed its root page, referenced assets, exact PNG bytes, and live NWS point/grid responses.
+
+These checks exercised the local built Worker. They do not establish a published deployment, custom-domain readiness, or hosted browser acceptance. Record hosted verification separately.

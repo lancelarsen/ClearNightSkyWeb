@@ -4,7 +4,13 @@ Owner: Coordinator.
 
 ## Commit and Push
 
-Lance selected Commit and Push on November 30, 2026. After each turn that completes verified project changes, commit and push those changes to origin/main at https://github.com/lancelarsen/ClearNightSkyWeb.git. Include only intended files, preserve unrelated unfinished work, and report verification or push failures. Discussion-only turns require no commit. Never commit secrets or private history. Follow branch protections and pull-request requirements if introduced. Pushing does not authorize merging, releasing, or deploying.
+Lance selected Commit and Push on November 30, 2026. After each turn that completes verified project changes, commit and push those changes to origin/main at https://github.com/lancelarsen/ClearNightSkyWeb.git. Include only intended files, preserve unrelated unfinished work, and report verification or push failures. Discussion-only turns require no commit. Never commit secrets or private history. Follow branch protections and pull-request requirements if introduced. Pushing does not authorize merging. Application publication follows the explicit Sites authorization below.
+
+## Publish Verified Updates
+
+On December 1, 2026, Lance authorized publishing ClearNightSky to Codex Sites, connecting clearnightsky.ailabs.com, and publishing after every subsequent verified app update. He explicitly selected public access without sign-in. Reuse the Site project ID in .openai/hosting.json and preserve the custom-domain binding. After relevant tests and build pass, commit the intended changes, push to origin/main and the Site source repository through the Sites workflow, save the matching build, and deploy it. Verify the returned deployment result and a live forecast smoke check for runtime changes. Report publishing failures instead of claiming an update is live. Documentation-only changes that do not alter the deployed app need no redeployment. This is a delivery policy, not a scheduled background task.
+
+Use the installed Sites skill and its supported source/package helper. Keep source credentials in session memory and stdin only. Retain the exact version/deployment identifiers for retries and rollback; do not create a replacement Site. See [Operations](OPERATIONS.md) for the hosted runtime and recovery procedure.
 
 ## Work and Review
 

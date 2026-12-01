@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, Cloud, Compass, Heart, LoaderCircle, LocateFixed, MapPin, Moon, RefreshCw, Search, Sparkles, Star, Thermometer, Trash2, Wind, X } from 'lucide-react';
+import { CalendarDays, ChevronDown, Cloud, Compass, Heart, LoaderCircle, LocateFixed, MapPin, Moon, RefreshCw, Search, Sparkles, Star, Thermometer, Trash2, Wind, X } from 'lucide-react';
 import type { Forecast, Location, Night, ViewingWindow } from './domain/types';
 import { buildForecast } from './domain/recommendations';
 import { localDate } from './domain/time';
@@ -23,13 +23,27 @@ function NightCard({ night, zone, best, expanded, onToggle }: { night: Night; zo
   const clouds = good?.meanCloudCover;
   const rows = night.rows.filter(row => row.isDark);
   const alternative = night.alternatives[0];
+  const knownRows = rows.filter(row => row.cloudCover !== null);
+  const knownDuration = knownRows.reduce((sum, row) => sum + row.end - row.start, 0);
+  const meanClouds = clouds ?? (knownDuration ? knownRows.reduce((sum, row) => sum + row.cloudCover! * (row.end - row.start), 0) / knownDuration : null);
+  const condition = night.darkness === 'none' ? 'No Dark Hours' : meanClouds === null ? 'Not Available' : meanClouds <= 25 ? 'Mostly Clear' : meanClouds <= 50 ? 'Partly Cloudy' : meanClouds <= 85 ? 'Mostly Cloudy' : 'Cloudy';
   return <article className={`night-card ${good ? 'is-good' : ''} ${best ? 'is-best' : ''}`}>
     <button className="night-summary" onClick={onToggle} aria-expanded={expanded} aria-controls={`night-${night.date}`}>
-      <span className="night-date"><Moon size={19} aria-hidden="true" /><strong>{day(night, zone)}</strong>{good && <span className={`badge ${best ? 'best' : ''}`}>{best ? 'Best' : 'Good'}</span>}</span>
+      <span className="night-date">{meanClouds !== null && meanClouds <= 25 ? <Moon size={21} aria-hidden="true" /> : <Cloud size={21} aria-hidden="true" />}<strong>{day(night, zone)}</strong>{good && <span className={`badge ${best ? 'best' : ''}`}>{best ? 'Best' : 'Good'}</span>}</span>
+      {!good && <span className="night-condition">{condition}</span>}
       <span className="night-window">{good ? windowText(good, zone) : night.darkness === 'none' ? 'No Dark Hours' : unknown ? 'Not Yet Available' : 'No Good Window'}</span>
       <ChevronDown size={18} className={`chevron ${expanded ? 'open' : ''}`} aria-hidden="true" />
     </button>
     {expanded && <div className="night-details" id={`night-${night.date}`}>
+      {rows.length > 0 && <div className="hourly-scroll" role="region" aria-label={`Hourly conditions for ${day(night, zone)}`} tabIndex={0}>
+        <div className="hourly-grid">{rows.map(row => <div className={`hour ${row.cloudCover !== null && row.cloudCover <= 25 ? 'clear' : ''}`} key={row.start}>
+          <strong><Moon size={15} /> {time(row.start, zone)}</strong>
+          <span className="cloud-value"><Cloud size={20} />{row.cloudCover === null ? 'Unknown' : `${Math.round(row.cloudCover)}%`}<small>clouds</small></span>
+          <span aria-label={`Temperature ${temp(row.temperatureC)} Fahrenheit`}><Thermometer size={13} /> {temp(row.temperatureC)}</span>
+          <span><Wind size={13} /> {wind(row.windSpeedKmh)}</span>
+          {row.isDarker && <span className="dark-hour">Darker</span>}
+        </div>)}</div>
+      </div>}
       <div className="night-explanation">
         <p>{good ? <><strong>{duration(good.durationMinutes)} of clear skies.</strong> {Math.round(clouds!)}% average cloud cover.</> : night.darkness === 'none' ? 'The Sun does not reach astronomical darkness during this night.' : unknown ? 'NWS forecast coverage is not available for this night yet. Check again closer to the date.' : 'No clear-sky window lasts at least two continuous hours.'}</p>
         {night.coverage === 'partial' && <p className="coverage-note">Partial forecast: only available hours are shown. Gaps are not treated as clear skies.</p>}
@@ -38,16 +52,6 @@ function NightCard({ night, zone, best, expanded, onToggle }: { night: Night; zo
       {night.windows.length > 1 && <div className="window-list"><strong>More Good Windows</strong>{night.windows.filter(w => w !== good).map(w => <span key={w.start}>{windowText(w, zone)}</span>)}</div>}
       {night.darkerWindows.length > 0 && <div className="darker-note"><Sparkles size={16} /><span><strong>Darker Hours</strong> {night.darkerWindows.map(w => windowText(w, zone)).join(' · ')}<small>Better for faint stars and deep-sky objects</small></span></div>}
       {!good && alternative && <div className="alternative-note"><strong>{alternative.kind === 'shorter' ? 'Shorter Clear Window' : 'Less-Clear Alternative'}</strong><span>{windowText(alternative, zone)} · {duration(alternative.durationMinutes)} · {Math.round(alternative.meanCloudCover)}% clouds</span><small>Below our good-night criteria</small></div>}
-      {rows.length > 0 && <div className="hourly-scroll" role="region" aria-label={`Hourly conditions for ${day(night, zone)}`} tabIndex={0}>
-        <div className="hourly-grid">{rows.map(row => <div className={`hour ${row.cloudCover !== null && row.cloudCover <= 25 ? 'clear' : ''}`} key={row.start}>
-          <strong>{time(row.start, zone)}</strong>
-          {row.cloudCover !== null && row.cloudCover <= 25 ? <Moon size={22} /> : <Cloud size={22} />}
-          <span className="cloud-value">{row.cloudCover === null ? 'Unknown' : `${Math.round(row.cloudCover)}%`}<small>clouds</small></span>
-          <span aria-label={`Temperature ${temp(row.temperatureC)} Fahrenheit`}><Thermometer size={13} /> {temp(row.temperatureC)}</span>
-          <span><Wind size={13} /> {wind(row.windSpeedKmh)}</span>
-          {row.isDarker && <span className="dark-hour">Darker</span>}
-        </div>)}</div>
-      </div>}
     </div>}
   </article>;
 }
@@ -142,13 +146,13 @@ export default function App() {
 
   return <div className="app-shell">
     <header className="app-header">
-      <a href="#" className="brand" aria-label="ClearNightSky Home"><Sparkles size={27} strokeWidth={1.4} /><span>Clear<span className="brand-soft">Night</span>Sky</span></a>
+      <a href="#" className="brand" aria-label="ClearNightSky Home"><svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true"><path d="M16 0 19 13 32 18 19 21 16 36 13 21 0 18 13 13Z" fill="currentColor" /></svg><span>ClearNightSky</span></a>
       <button className="mode-toggle" aria-pressed={preferences.redMode} onClick={() => setPreferences(current => ({ ...current, redMode: !current.redMode }))}><Moon size={15} /><span>Red Mode</span><span className="switch" aria-hidden="true" /></button>
     </header>
 
     <main>
       <section className="location-panel" aria-label="Choose an observing location">
-        <div className="location-current"><MapPin size={18} /><span>{activeLocation?.name ?? 'Find Your Clear Night'}</span>{location && <button className={`icon-button favorite-toggle ${isFavorite ? 'saved' : ''}`} aria-label={isFavorite ? 'Remove current location from favorites' : 'Save current location to favorites'} aria-pressed={isFavorite} onClick={toggleFavorite}><Star size={20} fill={isFavorite ? 'currentColor' : 'none'} /></button>}</div>
+        <div className="location-current"><div className="selected-location"><MapPin size={18} /><span>{activeLocation?.name ?? 'Find Your Clear Night'}</span></div>{location && <button className={`icon-button favorite-toggle ${isFavorite ? 'saved' : ''}`} aria-label={isFavorite ? 'Remove current location from favorites' : 'Save current location to favorites'} aria-pressed={isFavorite} onClick={toggleFavorite}><Star size={20} fill={isFavorite ? 'currentColor' : 'none'} /></button>}</div>
         <form className="search-form" onSubmit={search}>
           <label className="search-field"><Search size={18} /><span className="sr-only">City, State or ZIP</span><input value={query} onChange={event => setQuery(event.target.value)} placeholder="City, State or ZIP" autoComplete="off" maxLength={100} />{query && <button type="button" className="clear-search" aria-label="Clear search" onClick={() => { setQuery(''); setCandidates([]); setSearched(false); setSearchError(''); searchRequest.current?.abort(); setSearching(false); }}><X size={16} /></button>}</label>
           <button className="search-submit" disabled={searching} type="submit">{searching ? <LoaderCircle size={18} className="spin" /> : 'Search'}</button>
@@ -169,15 +173,17 @@ export default function App() {
 
       {outlook && forecast && <>
         <section className={`recommendation hero-landscape ${!best ? 'no-good' : ''}`} aria-labelledby="recommendation-title">
-          <div className="recommendation-topline"><span className="eyebrow"><Sparkles size={15} /> Your Stargazing Outlook</span><button className="hero-refresh icon-button" aria-label="Refresh forecast" onClick={() => setRefresh(value => value + 1)} disabled={loading}><RefreshCw size={17} className={loading ? 'spin' : ''} /></button></div>
+          <div className="recommendation-topline"><button className="hero-refresh icon-button" aria-label="Refresh forecast" onClick={() => setRefresh(value => value + 1)} disabled={loading}><RefreshCw size={17} className={loading ? 'spin' : ''} /></button></div>
           <h1 id="recommendation-title" ref={headingRef}>{best ? 'Best Time to Stargaze' : 'No Good Nights Forecast'}</h1>
           {best && bestNight ? <><p className="best-date">{day(bestNight, zone, true)}</p><p className="best-time">{windowText(best, zone, false)}</p>{localDate(best.start, zone) !== best.nightDate && <p className="window-day-note">{new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: 'short', month: 'short', day: 'numeric' }).format(best.start)} · After Midnight</p>}{localDate(best.start, zone) === best.nightDate && localDate(best.end, zone) !== best.nightDate && <p className="window-day-note">Continues Into the Next Morning</p>}<div className="good-reason"><span className="status-dot" />Clear Skies · {duration(best.durationMinutes)}<span className="reason-clouds"> · {Math.round(best.meanCloudCover)}% Clouds</span></div>{darker ? <div className="dark-pill"><Moon size={17} /><span>Darker Hours: {windowText(darker, zone)}</span></div> : <p className="hero-note">Clear skies for general stargazing. Darker hours have stricter cloud and moonlight criteria.</p>}</> : <><p className="no-good-message">No clear-sky window lasts two continuous hours in the available forecast.</p>{outlook.alternatives.length ? <div className="hero-alternative"><span className="eyebrow">Best Available Alternative</span><strong>{outlook.alternatives[0].kind === 'shorter' ? 'Shorter Clear Window' : 'Less-Clear Window'}</strong><span>{day(outlook.nights.find(n => n.date === outlook.alternatives[0].nightDate)!, zone)} · {windowText(outlook.alternatives[0], zone)}</span><small>{duration(outlook.alternatives[0].durationMinutes)} · {Math.round(outlook.alternatives[0].meanCloudCover)}% clouds · Below good-night criteria</small></div> : <p className="hero-note">Keep an eye on the forecast—conditions and available coverage can change.</p>}</>}
-          {otherGood.length > 0 && <div className="other-good"><span className="other-label"><Star size={17} /> Other Good Nights</span><div>{otherGood.map(night => <button key={night.date} onClick={() => { setExpanded(night.date); document.getElementById(`row-${night.date}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}><strong>{day(night, zone)}</strong><span>{windowText(night.bestWindow!, zone)}</span><ChevronDown size={15} /></button>)}</div></div>}
+
           <span className="location-time">All times in {zone.replaceAll('_', ' ')}</span>
         </section>
 
+          {otherGood.length > 0 && <div className="other-good"><span className="other-label"><CalendarDays size={22} /> Other Good Nights</span><div>{otherGood.map(night => <button key={night.date} onClick={() => { setExpanded(night.date); document.getElementById(`row-${night.date}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}><strong>{day(night, zone)}</strong><span>{windowText(night.bestWindow!, zone)}</span><ChevronDown size={15} /></button>)}</div></div>}
+
         <section className="forecast-section" aria-labelledby="forecast-title">
-          <div className="section-heading"><div><h2 id="forecast-title">Seven-Night Forecast</h2><p>Tap a night to explore its viewing hours.</p></div><span className="night-count">7 Nights</span></div>
+          <div className="section-heading"><div><h2 id="forecast-title"><CalendarDays size={22} /> Seven-Night Forecast</h2><p>Tap a night to explore its viewing hours.</p></div><span className="night-count">7 Nights</span></div>
           {(stale || forecastError) && <p className="stale-note" role="status">This forecast may be out of date. Refresh before heading out.</p>}
           <div className="forecast-list">{outlook.nights.map(night => <div key={night.date} id={`row-${night.date}`}><NightCard night={night} zone={zone} best={night.date === bestNight?.date} expanded={expanded === night.date || (expanded === null && night.date === bestNight?.date)} onToggle={() => setExpanded(current => current === night.date || (current === null && night.date === bestNight?.date) ? '' : night.date)} /></div>)}</div>
           <div className="forecast-legend"><span><i className="legend-good" /> Good: clear skies for 2+ hours</span><span><Moon size={12} /> Darker: better for faint objects</span></div>
