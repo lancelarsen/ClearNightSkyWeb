@@ -6,15 +6,19 @@ The current interview is planning-only. Lance chose US-only coverage with NWS as
 
 See [Project](../../../PROJECT.md#starting-scope), [Design](../../../DESIGN.md#forecast-presentation), [Roadmap](../../../ROADMAP.md#first-milestone), and [Testing](../../../TESTING.md#acceptance-criteria).
 
-## Open Work
+## Plan Readiness
 
-Architect and Lance must settle the ranking formula and comparable-condition rules before recommendation implementation. Keep the reference defaults of cloud cover <=10% for Excellent and the existing darker-window heuristic distinct from user-approved numerical thresholds.
+Lance confirmed the initial app is free and non-commercial. Open-Meteo city/state and ZIP geocoding is selected from the mobile predecessor, with NWS as the sole weather provider. The [implementation plan](plan.md) is sufficient to begin its first technical slice once execution is authorized. No further product question is required for that slice.
 
-Architect and Researcher must review the previous lookup and current geocoder policy before selecting the provider. Nominatim is observed in the original web reference. NWS-only weather does not constitute approval of Nominatim or any other named geocoder.
+The plan selects reversible defaults: general candidates at cloud cover <=25% during actual astronomical darkness, at least 60 continuous minutes, with missing data breaking continuity. Rank by lower duration-weighted mean cloud cover, then longer duration, then earlier start. Separate darker tags retain <=10% cloud and favorable lunar conditions. These are implementation defaults, not user-approved numerical thresholds.
 
-Researcher completed that bounded source/policy review: mobile uses Open-Meteo geocoding with NWS weather, and three read-only city/state or ZIP lookups succeeded. See [API](../../../API.md#geocoding-and-astronomy) for current contracts and limits. The next interview question is whether the initial app will be non-commercial or include ads, subscriptions, or other commercial use; that affects eligibility for the free geocoding endpoint. No browser acceptance is implied.
+Researcher completed the bounded source/policy review: mobile uses Open-Meteo geocoding with NWS weather, and three read-only city/state or ZIP lookups succeeded. See [API](../../../API.md#geocoding-and-astronomy) for current contracts and limits. The confirmed non-commercial scope resolves the eligibility question. Browser behavior, identification, caching, and live adapter integration still require technical verification; Architect will resolve direct browser versus minimal server adapters in the first slice.
 
-Continue the interview or independent research until an implementable plan and concrete quantitative and qualitative checks are ready. No application implementation or browser acceptance has occurred in this consolidation.
+No application implementation or browser acceptance has occurred. CUA is exposed but unexercised, and the existing skill review can be reused. The next user action is to authorize execution of the plan. Hosting remains deferred before deployment. No native goal was created.
+
+## Separate Update Blocker
+
+The managed Thoth update remains partially complete: sync refused changed content under the same 0.1.0-dev.34 release label, and no update transaction started. Preserve the original installed helper and storage. Details and required resolution remain in the [setup handoff](../setup/handoff.md#update-check-on-november-30-2026); this plan does not bypass or resolve that blocker.
 
 ## Source and Memory Boundary
 

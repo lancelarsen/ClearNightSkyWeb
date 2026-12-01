@@ -16,11 +16,13 @@ Select the primary recommendation across all seven nights with available data, a
 
 Retain the reference-derived cloud-cover bands 0-10% Excellent, >10-25% Good, >25-50% Fair, and >50-100% Poor as defaults, not newly approved user thresholds. Pair color with numbers and text. Unknown data has a separate neutral state. Keep temperature separate from cloud-cover color. Use the initial darker-window heuristic in [Project](PROJECT.md#starting-scope) without treating it as the rule for all general stargazing.
 
-Recommended windows must cover at least one continuous hour; longer windows rank higher when conditions are comparable. The exact score and meaning of comparable conditions remain open. Do not imply that a ranking formula has been approved or implemented.
+Recommended windows must cover at least one continuous hour within actual astronomical darkness. The [plan's reversible ranking default](.thoth/changes/forecast-plan/plan.md#recommendation-defaults) uses cloud cover <=25% for general candidates, then lower mean cloud cover, longer duration, and earlier start, with separate darker-window tags. Missing data breaks continuity. This is a proposed implementation rule, not user-approved numerical scoring or implemented behavior.
 
-Keep the initial location UI focused on lookup and confirmation for US locations, with no manual latitude/longitude fields. Investigate the prior lookup before choosing its replacement or reuse. Nominatim is an observed reference provider whose current policy review and final selection are pending.
+Keep the initial location UI focused on Open-Meteo city/state and ZIP lookup, candidate selection, and confirmation for US locations, with no manual latitude/longitude fields. The initial free non-commercial scope supports the selected mobile predecessor approach; [API](API.md#geocoding-and-astronomy) retains provider constraints and technical verification gaps.
 
 Make moon conditions, darkness boundaries, location, local time zone, available forecast horizon, and update age understandable. Highlight favorable hours without implying guaranteed observing quality.
+
+When no continuous window qualifies, say that no recommended window is available and leave the grid useful for inspection. Distinguish no qualifying night, incomplete forecast coverage, missing data, and no astronomical darkness. Do not invent a recommendation to fill the leading section.
 
 ## Acceptance
 
