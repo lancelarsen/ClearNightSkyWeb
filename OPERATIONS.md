@@ -4,7 +4,7 @@ Owner: Gatekeeper.
 
 ## Current Status
 
-Lance authorized public Codex Sites hosting without sign-in, the clearnightsky.ailabs.com domain, and publication after each verified application update. The existing Site ID is appgprj_6b0f2ff610ac8191889c30874fe38c56 in .openai/hosting.json. At this readiness review, deployment and DNS attachment remain pending; the deployment handoff must record actual returned status before claiming either is live. A Git push alone does not publish the application.
+ClearNightSky is public without sign-in at [clearnightsky.ailabs.com](https://clearnightsky.ailabs.com) and [its Sites address](https://clearnightsky.lancel2.chatgpt.site). On December 1, 2026, Sites version 2 deployed successfully, custom-domain and SSL status were active, and the live seven-night NWS forecast worked at both addresses. The [publication handoff](.thoth/changes/sites-publication/handoff.md) records identifiers and evidence. The existing Site ID is appgprj_6b0f2ff610ac8191889c30874fe38c56 in .openai/hosting.json. Lance authorized publication after each verified application update; a Git push alone does not publish the application.
 
 ## Local Runtime
 
@@ -30,7 +30,7 @@ Confirm the deployed URL loads and that a city or ZIP lookup and NWS forecast wo
 
 ## Hosted Recovery and Limits
 
-For an unsuccessful deployment, preserve the returned version/deployment identifiers and inspect the terminal result before retrying. Do not create a replacement Site to bypass a failed publication. For a verified runtime regression, use the supported Sites deployment workflow to redeploy the last known-good saved version and matching artifact, then repeat the live smoke checks. Record the previous and replacement versions. No hosted rollback has yet been exercised, and no previous live version is available before the first successful deployment.
+For an unsuccessful deployment, preserve the returned version/deployment identifiers and inspect the terminal result before retrying. Do not create a replacement Site to bypass a failed publication. For a verified runtime regression, use the supported Sites deployment workflow to redeploy the last known-good saved version and matching artifact, then repeat the live smoke checks. Record the previous and replacement versions. Version 2 is the first version with a passing hosted forecast check; version 1 had a Worker redirect compatibility defect and must not be used as a known-good forecast release. No hosted rollback has yet been exercised.
 
 Keep provider issue time and local fetch time distinct. Surface stale or incomplete forecasts without portraying them as current. Design retry and cancellation to avoid request storms.
 
