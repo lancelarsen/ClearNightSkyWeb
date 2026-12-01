@@ -12,7 +12,7 @@ Owner: Documentation.
 | ARCHITECTURE.md | Starting architecture and correctness boundaries |
 | DESIGN.md | UI references and visual acceptance |
 | CONVENTIONS.md | Coding and writing conventions |
-| DEVELOPMENT.md | Runtime setup status and future commands |
+| DEVELOPMENT.md | Runtime selection and local commands |
 | TESTING.md | Verification requirements |
 | WORKFLOW.md | Coordination and commit/push policy |
 | API.md | External service contracts |
@@ -24,4 +24,25 @@ Owner: Documentation.
 | .agents/skills/ | Managed project skill files when installed |
 | .thoth/ | Managed metadata, charters, and excluded local state |
 
-No application source tree exists yet. Developer and Documentation must update this map with actual paths after scaffolding. Reference repositories are cataloged in [References](REFERENCES.md), not copied into this project.
+## Application Files
+
+| Path | Purpose |
+|---|---|
+| src/App.tsx | Location, favorites, recommendations, night rows, and application states |
+| src/styles.css | Moonlit Horizon styling and red-light mode |
+| src/main.tsx | React entry point |
+| src/domain/recommendations.ts | Window eligibility, ranking, alternatives, and seven-night outlook |
+| src/domain/astronomy.ts | Astronomy Engine darkness and lunar calculations |
+| src/domain/intervals.ts | Forecast interval normalization |
+| src/domain/time.ts | Observing dates and location-time-zone boundaries |
+| src/domain/types.ts | Shared forecast contracts |
+| src/services/providers.ts | Open-Meteo lookup and local NWS API client |
+| src/services/storage.ts | On-device favorites and theme preferences |
+| server/api.ts | Restricted NWS proxy, identification, cache, and response limits |
+| server/index.ts | Loopback API entry point |
+| src/**/*.test.ts and src/App.test.tsx | Domain, provider, storage, and component fixtures |
+| server/api.test.ts | API route and server behavior checks |
+| package.json and package-lock.json | Runtime requirements, scripts, and pinned dependencies |
+| vite.config.ts | React, local API proxy, and Vitest configuration |
+
+ Reference repositories are cataloged in [References](REFERENCES.md), not copied into this project.

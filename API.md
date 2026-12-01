@@ -8,7 +8,7 @@ Lance selected US-only coverage with the National Weather Service as the sole we
 
 The reference implementations use https://api.weather.gov. Resolve point metadata from /points/{latitude},{longitude}, then follow the returned forecastGridData URL for skyCover and temperature time series. Hourly summaries may supplement this data; do not infer cloud-cover percentages from short forecast prose.
 
-This records inspected reference behavior, not a current live API acceptance result. Before implementation, Researcher must verify official NWS documentation, identification/header policy, browser access, coverage, units, update semantics, retry behavior, and rate guidance. Architect owns the resulting adapter contract.
+On December 1, 2026, live Madison point and grid requests succeeded. The grid returned percent cloud cover, Celsius temperature, kilometers-per-hour wind, and a horizon using a days-and-hours ISO duration. NWS merges consecutive equal values; preserve intervals, nulls, and provider issue time separately from fetch time. See the [official grid contract](https://weather-gov.github.io/api/gridpoints).
 
 ## Geocoding and Astronomy
 
@@ -18,12 +18,29 @@ Research on November 30, 2026 verified the mobile service's Open-Meteo lookup an
 
 The [public Nominatim policy](https://operations.osmfoundation.org/policies/nominatim/) requires informed developer selection, application-wide request limits, identification, attribution, and no API-backed autocomplete. Do not silently use it as a fallback.
 
-During the first technical slice, verify browser access and required provider identification, attribution, caching, request limits, and retry behavior. Architect will choose direct browser adapters or a minimal server adapter from that evidence. Cancel superseded searches and reuse valid cached results to avoid duplicate requests. Record cache lifetimes and identification configuration before live integration; a browser header assumption from an old implementation is not proof of compliance. See the [forecast plan](.thoth/changes/forecast-plan/plan.md#implementation-slices).
+The selected transport is direct Open-Meteo geocoding and a minimal same-origin NWS server adapter. December 1 probes for Austin, TX; Springfield, IL; and 53703 returned matching US candidates, cross-origin permission, and 24-hour caching. The current geocoding API supports comma-separated state names or abbreviations; retain candidate selection because prefix matching can also return parks and airports. The browser caches up to 50 searches for 24 hours and accepts cancellation signals. Search submission is explicit, without autocomplete or automatic retries.
 
-The original web project uses SunCalc. Verify the selected library version and its time/date semantics before reuse; compare calculations with independent cases. No external astronomy service is required by the current setup.
+Display linked attribution to Open-Meteo and GeoNames separately from NWS. Open-Meteo's free terms require non-commercial use and CC BY 4.0 attribution, with fewer than 600 calls per minute, 5,000 per hour, and 10,000 per day. Limits apply by application and IP. Browser end-to-end verification remains distinct from these command-line probes.
+
+## Same-Origin NWS Adapter
+
+`src/services/providers.ts` exports `searchLocations`, `resolveCoordinates`, `fetchForecast`, and `normalizeForecast`. NWS point metadata supplies the authoritative time zone. Browser location uses "Near" the returned NWS city because it describes a nearby place, not an exact address.
+
+The server sends `ClearNightSky/0.1 (https://github.com/lancelarsen/ClearNightSkyWeb)` as its User-Agent. [NWS requires application identification](https://www.weather.gov/documentation/services-web-api); [Chrome drops custom User-Agent headers from fetch](https://developer.mozilla.org/en-US/docs/Glossary/Forbidden_request_header). Both live NWS responses allowed cross-origin reads, but CORS permission alone does not meet identification requirements. The repository URL provides a real application contact route.
+
+| GET Route | Validated Input | Response |
+|---|---|---|
+| `/api/nws/points` | Finite `lat` and `lon` within geographic bounds | NWS point GeoJSON |
+| `/api/nws/grid` | Three uppercase letters for `office`; integers 0 to 999 for `x` and `y` | NWS grid GeoJSON |
+
+URLs are constructed under `api.weather.gov`; callers cannot select arbitrary URLs or headers. Redirects are rejected. Each attempt has a 12-second timeout and a 3 MB response limit. HTTP 429 and 5xx receive at most one retry after one second. At most 16 distinct upstream requests run simultaneously; identical requests share work. The 128-entry cache uses at most 24 hours for points and 15 minutes for grid data, honoring shorter upstream max-age values. Observed headers were 24 hours and about 19 minutes respectively, not fixed provider promises. NWS does not publish a numerical rate allowance.
+
+The local server binds loopback port 3001, with Vite proxying `/api`. Production needs a same-origin server or reverse proxy during a separately authorized deployment; static-only hosting cannot provide this adapter. No provider credentials are required. Do not add query logging for precise locations.
+
+The original web project uses SunCalc. The current application dependency is Astronomy Engine; domain calculations must be checked against independent astronomical cases. No external astronomy service is required.
 
 ## Error and Compatibility Rules
 
 Validate coordinates and provider shapes. Use bounded retry/backoff for transient failures, cancellation for superseded searches, and explicit errors for unsupported coverage. Preserve missing values and forecast horizon. Do not invent data after the provider's last interval.
 
-No public application API exists. Architect must define versioning and compatibility before external consumers or a server API are introduced.
+These routes are internal application adapters, not a supported public API for external consumers. Define versioning and compatibility before adding external consumers.

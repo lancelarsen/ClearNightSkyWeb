@@ -6,6 +6,7 @@ dist/
 !.env.example
 playwright-report/
 test-results/
+*.tsbuildinfo
 .thoth/guided-*.json
 .thoth/memory/index-state/
 .thoth/memory/operations/
