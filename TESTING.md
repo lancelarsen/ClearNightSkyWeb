@@ -14,13 +14,17 @@ Define both quantitative and qualitative acceptance in each substantive plan bef
 
 For the first forecast milestone, quantitative checks include displaying seven nights when fixture data covers them, identifying a partial horizon when it does not, applying the documented cloud and lunar thresholds, and keeping missing data out of recommendations. Use deterministic domain fixtures and browser assertions against known data.
 
+Use fixtures with opportunities on multiple nights to verify selection across the full available seven-night range and highlighting of every other good night. Test windows shorter than, exactly, and longer than one continuous hour, including gaps that break continuity. Under equal conditions, verify that a longer qualifying window ranks higher. Add unequal-condition ranking fixtures only after the formula and comparable-condition rules are settled.
+
+Verify US-only coverage handling and that all forecast weather data comes from NWS. Check that location lookup has no manual latitude/longitude fields in the initial UI. Geocoder contract and policy checks remain pending until the provider review is complete; Nominatim's use in a reference is not acceptance evidence for this app.
+
 Qualitative review must confirm that "Best Time to Stargaze" is easy to find above the seven-night grid, its recommendation is understandable, and errors explain the next action. Designer and QA should assess these examples against [Design](DESIGN.md#forecast-presentation) and the selected reference at desktop and narrow widths, recording observations and required corrections. A passing build or commit cannot replace that review.
 
 ## Domain Cases
 
 Verify night grouping across midnight and daylight-saving changes, an observing time zone different from the browser, missing time-zone metadata, polar/no-darkness conditions, moon always above or below horizon, and rise/set events spanning dates.
 
-Test cloud-cover thresholds at 0, 10, 25, 50, and 100, intermediate fractional values, nulls, and invalid values. Favorable hours require clear sky AND favorable lunar conditions. Missing data must not qualify.
+Test the reference-default cloud-cover thresholds at 0, 10, 25, 50, and 100, intermediate fractional values, nulls, and invalid values. The initial darker-window heuristic requires cloud cover <=10% AND (moon below the horizon OR illumination <25%). A clear night with a bright moon must remain a general stargazing opportunity, even when it fails the darker-window rule. Verify that the UI distinguishes these uses. Missing data must not qualify, and these defaults must not be described as newly approved user thresholds.
 
 Test forecast intervals with hours, days, mixed durations, gaps, overlaps, offsets, and invalid input. Validate temperature units before conversion. Preserve actual forecast horizon and upstream issue time separately from fetch time.
 

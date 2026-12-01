@@ -10,12 +10,16 @@ The working project is D:/Dev/AI/ClearNightSky. Its repository is [ClearNightSky
 
 ## Starting Scope
 
-The setup default is a responsive web app, initially using US NWS coverage, following the two web references. Start with location search and confirmation, a seven-night view limited to available forecast data, hourly cloud cover and temperature, astronomical darkness, lunar information, viewing-window highlights, refresh, and freshness indicators. These are reference-derived starting requirements, not claims of implemented features.
+Lance chose US-only coverage with NWS as the sole weather provider. The responsive web app leads with a "Best Time to Stargaze" recommendation selected across the upcoming seven nights, with the forecast grid underneath and every other good night highlighted. Limit results to available forecast data. Include location search and confirmation, hourly cloud cover and temperature, astronomical darkness, lunar information, refresh, and freshness indicators. These are planned requirements, not implemented features.
 
-Use cloud cover <=10% AND (moon below the horizon OR illumination <25%) as the initial clear, moon-favorable highlight rule. Explain this as a planning heuristic, not a guarantee of seeing, transparency, or safety. Keep unsupported or missing conditions explicit.
+Clear nights are good for general stargazing; distinguish darker windows as best for faint objects. Retain cloud cover <=10% as the reference-derived Excellent default, and cloud cover <=10% AND (moon below the horizon OR illumination <25%) as the initial darker-window heuristic. These numerical thresholds are defaults from the references, not newly approved user thresholds. A bright moon alone must not exclude an otherwise clear night from general stargazing.
+
+Recommended windows must last at least one continuous hour. Rank longer windows higher when conditions are comparable. The exact ranking formula and definition of comparable conditions remain open. Explain recommendations as planning heuristics, not guarantees of seeing, transparency, or safety. Keep unsupported or missing conditions explicit.
+
+The initial UI has no manual latitude/longitude entry. Investigate and reuse the previous location lookup where suitable. Nominatim is observed in the original web reference, but current policy review and final geocoder selection remain pending. Choosing NWS as the sole weather provider does not approve a named geocoder.
 
 ## Boundaries and Open Decisions
 
-There is no application runtime yet. This setup establishes guides and Thoth coordination. Before broader coverage, Architect and Lance must select and assess a global forecast provider. Before release, Gatekeeper and Lance must select hosting and deployment policy. Saved locations, accounts, notifications, light pollution, seeing/transparency, and astronomy events remain future scope owned by Coordinator and Lance.
+There is no application runtime yet. Current work consolidates the interview and plan. Architect, Researcher, and Lance must resolve the ranking and geocoder questions before dependent implementation. Coverage beyond the US is outside the initial scope and requires a new product decision. Before release, Gatekeeper and Lance must select hosting and deployment policy. Saved locations, accounts, notifications, light pollution, seeing/transparency, and astronomy events remain future scope owned by Coordinator and Lance.
 
 See [Roadmap](ROADMAP.md) for the first implementation milestone and [Architecture](ARCHITECTURE.md) for defaults.
