@@ -28,9 +28,25 @@ it('routes NWS through the shared handler without credentials or arbitrary upstr
   expect((await app.fetch(request())).status).toBe(200)
   expect(upstream.mock.calls[0][0]).toBe('https://api.weather.gov/gridpoints/MKX/1,1')
   expect(upstream.mock.calls[0][1].headers['User-Agent']).toContain('ClearNightSky')
-  expect(upstream.mock.calls[0][1].redirect).toBe('error')
+  expect(upstream.mock.calls[0][1].redirect).toBe('manual')
   expect((await app.fetch(new Request('https://clearnightsky.test/api/proxy?url=https://evil.test'))).status).toBe(400)
   expect(upstream).toHaveBeenCalledTimes(1)
+})
+
+it('works with legacy Worker redirect modes while refusing to follow upstream redirects', async () => {
+  const upstream = vi.fn().mockImplementation((_url: string, options: RequestInit) => {
+    if (options.redirect === 'error') throw new TypeError('Unsupported redirect mode')
+    return Promise.resolve(payload())
+  })
+  vi.stubGlobal('fetch', upstream)
+  const handler = createNwsHandler()
+  expect((await handler(request())).status).toBe(200)
+  upstream.mockImplementation(() => Promise.resolve(new Response('', { status: 302, headers: { Location: 'https://untrusted.example/private' } })))
+  const redirected = await handler(request(2))
+  expect(redirected.status).toBe(502)
+  expect(upstream).toHaveBeenCalledTimes(2)
+  expect(upstream.mock.calls.every(call => call[0].startsWith('https://api.weather.gov/'))).toBe(true)
+  expect(await redirected.text()).not.toContain('untrusted.example')
 })
 
 it('serves embedded binary bytes exactly and skips decoding on HEAD', async () => {

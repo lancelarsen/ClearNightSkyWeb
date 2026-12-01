@@ -41,3 +41,9 @@ The embedded `moonlit-horizon.png` response matched the source image byte-for-by
 After Designer froze the visual revision, QA reran lint, type checking, all 67 tests across six files, and the combined Vite/Worker build successfully under Node 24. The component suite includes unequal-duration cloud conditions with missing rows, verifying that missing data is not treated as clear. A second smoke check against the final built Worker confirmed its root page, referenced assets, exact PNG bytes, and live NWS point/grid responses.
 
 These checks exercised the local built Worker. They do not establish a published deployment, custom-domain readiness, or hosted browser acceptance. Record hosted verification separately.
+
+## Hosted Compatibility Regression
+
+The first hosted version returned 502 for NWS requests despite the earlier local smoke passing. Architect changed upstream fetch from `redirect: 'error'` to `redirect: 'manual'` for compatibility with the hosted Worker runtime. The existing non-success response handling still rejects redirects without following them.
+
+QA independently reviewed the bounded change against the API contract, then reran lint, type checking, all 68 tests across six files, and the combined Vite/Worker build successfully under Node 24. The new regression simulates a runtime rejecting `redirect: 'error'`, verifies successful fetching with the supported mode, and checks that a 302 response causes no follow-up request or redirect-target disclosure. These checks do not prove that the republished version resolves the hosted failure; a live forecast check after deployment remains required.

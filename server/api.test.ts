@@ -21,7 +21,7 @@ it('sends identifying headers and coalesces cached requests', async () => {
     expect((await nativeFetch(`${base}/api/nws/grid?office=MKX&x=12&y=13`)).status).toBe(200)
     expect(upstream).toHaveBeenCalledTimes(1)
     expect(upstream.mock.calls[0][1].headers['User-Agent']).toContain('ClearNightSky')
-    expect(upstream.mock.calls[0][1].redirect).toBe('error')
+    expect(upstream.mock.calls[0][1].redirect).toBe('manual')
     expect((await nativeFetch(`${base}/api/nws/points?lat=1&lon=1`, { method: 'POST' })).status).toBe(405)
   } finally { await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve())) }
 })

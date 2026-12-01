@@ -24,7 +24,9 @@ class ProviderError extends Error { constructor(message: string, public status: 
 
 async function download(url: string, ttl: number): Promise<Entry> {
   for (let attempt = 0; attempt < 2; attempt++) {
-    const response = await fetch(url, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/geo+json' }, signal: AbortSignal.timeout(12_000), redirect: 'error' })
+    // Older Worker compatibility dates reject redirect:'error' before sending.
+    // Manual mode never follows; the non-OK branch below rejects every redirect.
+    const response = await fetch(url, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/geo+json' }, signal: AbortSignal.timeout(12_000), redirect: 'manual' })
     if ((response.status === 429 || response.status >= 500) && attempt === 0) {
       await response.body?.cancel()
       await new Promise(resolve => setTimeout(resolve, 1000))
