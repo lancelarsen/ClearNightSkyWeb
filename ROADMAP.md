@@ -8,6 +8,8 @@ Build a responsive forecast prototype from the approved reference direction: loc
 
 Lead the forecast view with the "Best Time to Stargaze" recommendation, followed by the seven-night forecast grid underneath, as approved in [Design](DESIGN.md#forecast-presentation).
 
+Before implementation, complete the focused interview and plan under [Workflow](WORKFLOW.md#planning-and-execution), resolving consequential prerequisites and defining the milestone's [quantitative and qualitative acceptance](TESTING.md#acceptance-criteria). Once execution is authorized, carry that milestone through its remaining steps and checks; saving answers or committing a slice is a checkpoint, not completion.
+
 Start by verifying provider contracts and opening the reference UI in a browser. Scaffold React/TypeScript/Vite, then implement the normalized forecast and astronomy modules with focused tests before connecting the grid. Finish with desktop and narrow browser acceptance, build checks, and commit/push.
 
 This milestone is the next proposed implementation task. The current authorization establishes project setup and guides; no application build is claimed here.

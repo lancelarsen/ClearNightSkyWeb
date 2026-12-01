@@ -22,6 +22,8 @@ Use the available global lance-writing skill at C:/Users/lance/.codex/skills/lan
 
 Thoth owns coordination, planning, execution, review, and curated learning. Historical Spec Kit files are reference material, not an active competing workflow. Use $thoth-plan for planning, $thoth-goal for authorized implementation, and $thoth-review for review. Keep native host plan and goal limits. Use relevant delegated specialists with their installed charters; do not dispatch every role on every task.
 
+Follow [Workflow](WORKFLOW.md#planning-and-execution) until the plan is implementable and, when execution is already authorized, continue through checkpoints to the full agreed outcome. Include quantitative and qualitative acceptance with concrete checks from [Testing](TESTING.md#acceptance-criteria). A planning-only request does not authorize implementation.
+
 Coordinator integrates; Architect owns contracts; Designer owns UI; Developer implements; QA verifies; Researcher investigates; Documentation maintains guides; Security owns trust boundaries; Gatekeeper owns release readiness; Scribe owns decision history. Maintain substantive handoffs under `.thoth/changes/<task-id>/handoff.md`.
 
 <!-- thoth:routing:start -->
