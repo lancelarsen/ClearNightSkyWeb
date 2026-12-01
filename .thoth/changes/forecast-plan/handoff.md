@@ -2,19 +2,21 @@
 
 ## Confirmed Interview Direction
 
-The current interview is planning-only. Lance chose US-only coverage with NWS as the sole weather provider; a "Best Time to Stargaze" recommendation across seven nights above the grid; and highlights for every other good night. Clear nights serve general stargazing, with darker windows distinguished as best for faint objects. Recommended windows must last at least one continuous hour, and longer windows rank higher when conditions are comparable. The initial UI excludes manual latitude/longitude entry and should investigate and reuse the prior location lookup where suitable.
+The December 1 product interview is complete. Lance chose a phone-first app for casual stargazers and telescope users, with a "Best Time to Stargaze" hero, other good nights, and a seven-night grid with inline hourly expansion. Highlight every good night and consider all overnight hours, including after midnight. Two continuous hours now supersedes the earlier one-hour minimum.
+
+Rank clarity and darkness; temperature and wind are comfort information only. Clear bright-moon nights remain good for general viewing, with separate darker-window tags for faint objects. When no night qualifies, use "No Good Nights Forecast" and clearly label available shorter or less-clear alternatives. Few-clouds thresholds and numerical ranking weights remain unapproved technical defaults.
+
+The initial app is free, non-commercial, and US-only. Use NWS as the sole weather provider, Open-Meteo city/state or ZIP lookup, and "Use My Location" without manual coordinate inputs. Include multiple on-device favorites without accounts, a regular dark-sky theme, and red-light night mode. "What's Visible Tonight" with Moon, planets, and events is explicitly later.
 
 See [Project](../../../PROJECT.md#starting-scope), [Design](../../../DESIGN.md#forecast-presentation), [Roadmap](../../../ROADMAP.md#first-milestone), and [Testing](../../../TESTING.md#acceptance-criteria).
 
 ## Plan Readiness
 
-Lance confirmed the initial app is free and non-commercial. Open-Meteo city/state and ZIP geocoding is selected from the mobile predecessor, with NWS as the sole weather provider. The [implementation plan](plan.md) is sufficient to begin its first technical slice once execution is authorized. No further product question is required for that slice.
+The next authorized work is eight phone-first generated UI concepts for Lance to compare. Visual selection is pending. The [implementation plan](plan.md) records later technical slices and acceptance; concept generation and interview completion do not authorize application implementation or create a native goal.
 
-The plan selects reversible defaults: general candidates at cloud cover <=25% during actual astronomical darkness, at least 60 continuous minutes, with missing data breaking continuity. Rank by lower duration-weighted mean cloud cover, then longer duration, then earlier start. Separate darker tags retain <=10% cloud and favorable lunar conditions. These are implementation defaults, not user-approved numerical thresholds.
+Researcher previously completed the bounded source/policy review and three read-only place lookups; see [API](../../../API.md#geocoding-and-astronomy). Browser behavior, identification, caching, and live adapter integration remain unverified. Architect will resolve direct browser versus minimal server adapters and explicit ranking defaults before dependent implementation. Hosting remains deferred until before deployment.
 
-Researcher completed the bounded source/policy review: mobile uses Open-Meteo geocoding with NWS weather, and three read-only city/state or ZIP lookups succeeded. See [API](../../../API.md#geocoding-and-astronomy) for current contracts and limits. The confirmed non-commercial scope resolves the eligibility question. Browser behavior, identification, caching, and live adapter integration still require technical verification; Architect will resolve direct browser versus minimal server adapters in the first slice.
-
-No application implementation or browser acceptance has occurred. CUA is exposed but unexercised, and the existing skill review can be reused. The next user action is to authorize execution of the plan. Hosting remains deferred before deployment. No native goal was created.
+No application implementation or browser acceptance has occurred. CUA is exposed but unexercised, and the existing skill review can be reused. Generated concepts are design artifacts, not evidence of a working application.
 
 ## Thoth Update Completed
 
@@ -23,3 +25,7 @@ The release identity issue is fixed and the managed update to 0.1.0-dev.35 is ap
 ## Source and Memory Boundary
 
 PROJECT.md was intentionally updated to reflect the interview, so the setup memory seed's recorded PROJECT.md source hash is no longer current. This update did not modify the seed or any managed learning record. Supported recall or memory reconciliation must preserve that distinction.
+
+## UI Concepts Delivered
+
+Eight generated phone-first design boards were delivered in this chat on December 1, each with a regular dark theme and red-light preview: 1 Quiet Observatory, 2 Midnight Atlas, 3 Aurora Glass, 4 Field Instrument, 5 Moonlit Horizon, 6 Night Journal, 7 Clear Signal, and 8 After Dark. Designer supplied the art directions; Coordinator generated the images. They use illustrative data and are exploratory visual references, not functional screens or verified forecast results. The image files remain in the host's generated-image storage for brainstorming. Lance's selection is pending; record it before implementation. Browser and accessibility acceptance have not occurred.

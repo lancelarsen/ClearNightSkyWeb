@@ -2,32 +2,32 @@
 
 Owner: Coordinator.
 
+## Next Design Step
+
+The December 1 product interview is complete. Generate eight phone-first UI concepts for Lance to compare, then wait for his selection. No application implementation is authorized by the interview or concept request. See [Design](DESIGN.md#next-design-step).
+
 ## First Milestone
 
-Plan a responsive US-only forecast prototype using NWS as the sole weather provider: location lookup and confirmation without manual latitude/longitude entry, available upcoming nights, numerical cloud cover and temperature, observing-location time, explicit astronomical darkness, lunar conditions, and understandable viewing-window highlights.
+After concept selection and execution authorization, build a responsive, free, non-commercial US app for casual stargazers and telescope users. Use NWS weather, Open-Meteo city/state or ZIP lookup, and "Use My Location". Include multiple on-device favorites without accounts, a regular dark-sky theme, and red-light night mode.
 
-Lead the forecast view with the "Best Time to Stargaze" recommendation, followed by the seven-night forecast grid underneath, as approved in [Design](DESIGN.md#forecast-presentation).
+Lead with the "Best Time to Stargaze" hero, followed by other good nights and the seven-night grid with inline hourly expansion. Consider all overnight hours, including after midnight. Require two continuous hours for qualifying recommendations. Rank by clarity and darkness, keep clear bright-moon nights eligible, and distinguish darker windows for faint objects. Temperature and wind are comfort information only. Use "No Good Nights Forecast" with clearly labeled shorter or less-clear alternatives when nothing qualifies.
 
-Choose that recommendation across the seven nights and highlight every other good night. Separate general clear-sky opportunities from darker windows best for faint objects. Require at least one continuous hour for a recommended window and prefer longer windows when conditions are comparable. The [forecast plan](.thoth/changes/forecast-plan/plan.md) records a reversible ranking default and its concrete acceptance checks.
+The [forecast plan](.thoth/changes/forecast-plan/plan.md) records implementation slices and [acceptance checks](TESTING.md#acceptance-criteria). Exact few-clouds thresholds and ranking weights are unapproved technical defaults to settle and test before implementing the recommendation. Resolve direct browser versus minimal server adapters, identification, and caching in the technical slice.
 
-The interview and [plan](.thoth/changes/forecast-plan/plan.md) are sufficient to begin the first technical slice once execution is authorized. Follow [Workflow](WORKFLOW.md#planning-and-execution) and the milestone's [quantitative and qualitative acceptance](TESTING.md#acceptance-criteria). Carry authorized execution through the remaining steps and checks; saving answers or committing a slice is a checkpoint, not completion.
-
-Start with the runtime scaffold and reference browser inspection, then verify Open-Meteo geocoding and NWS adapter access, identification, and caching. Open-Meteo is selected for the confirmed free non-commercial app. Resolve direct browser versus minimal server adapters in this technical slice. Implement the normalized forecast and astronomy modules with focused tests, connect the recommendation and grid, then complete desktop and narrow browser acceptance, build checks, and commit/push.
-
-This milestone is the next proposed implementation task. The current interview and guide updates are planning-only; no application build is claimed here.
+No application runtime exists yet. Once execution is authorized, follow [Workflow](WORKFLOW.md#planning-and-execution) through implementation, review, checks, and commit/push; saving answers or completing a slice is a checkpoint.
 
 ## Later Milestones
 
-Add refresh and stale-data behavior during the initial usable forecast work. Consider saved locations, comparison, global coverage, notifications, light pollution, and advanced atmospheric conditions only after core behavior is verified and Lance prioritizes them.
+"What's Visible Tonight", including the Moon, planets, and events, is explicitly later. Notifications, global coverage, light pollution, advanced atmospheric conditions, and location comparison remain follow-up possibilities. Refresh and stale-data behavior belong to the first usable forecast.
 
 ## Deferred Decisions
 
 | Decision | Owner | Revisit Trigger |
 |---|---|---|
 | Direct browser or minimal server adapters, identification, and caching | Architect | First technical slice, before live integration |
-| Ranking defaults | Architect and QA | Revisit if fixtures or usability review expose poor recommendations |
+| Ranking defaults | Architect and QA | Choose before domain implementation; revisit when fixtures or usability expose poor recommendations |
 | Exact dependencies and astronomy library | Architect | Before runtime scaffold |
 | Hosting and deployment authority | Gatekeeper and Lance | Before first deployment |
 | Coverage beyond the US | Coordinator and Lance | Only if a later product request expands the US-only scope |
-| Favorites, accounts, notifications | Coordinator and Lance | When prioritizing follow-up features |
+| Accounts, notifications, and later astronomy content | Coordinator and Lance | When prioritizing follow-up features |
 | Raw conversation retention | Scribe and Lance | Before enabling any raw capture |
