@@ -2,7 +2,7 @@
 
 ## Outcome
 
-Managed Thoth 0.1.0-dev.35 is installed for ClearNightSky. All 15 authority guides, ten role charters, and eight default capability procedures are available. The project root remains D:/Dev/AI/ClearNightSky and the repository is lancelarsen/ClearNightSkyWeb on main.
+Managed Thoth 0.1.0-dev.37 is installed for ClearNightSky. All 15 authority guides, ten role charters, and eight default capability procedures are available. The project root remains D:/Dev/AI/ClearNightSky and the repository is lancelarsen/ClearNightSkyWeb on main.
 
 ## Decisions and Evidence
 
@@ -39,6 +39,18 @@ Gatekeeper independently reviewed the clean managed preview. Sync applied ten ma
 All 16 preservation snapshots matched after apply: fourteen project guides plus the setup learning seed and Scribe index. Supported recall has complete coverage and no read issues. Its historical PROJECT.md source remains marked changed because of the interview; the update neither rewrote that evidence nor reseeded memory. Existing project/storage identities, original helper, recovery receipts, and disabled raw capture are retained. The temporary discovery exclusion change was restored byte-for-byte, and private guided captures remain excluded from Git.
 
 The selected bootstrap binding is retained in external storage's sibling bindings directory as 70734e3a1ee429d95433c3a1811d0888ceee6b19b727e2b196121c48dbd72d1b.json. Review, apply, Doctor, status, recall, and preservation evidence remain under storage/update2. This update does not establish application or native Mac/Linux acceptance.
+
+## Completed Update on December 1, 2026
+
+Selected published installer revision c889d9518249f6e9b7b0e669d3e8a47f61de805a and its immutable dev.37 helper source 6aa2a5a51ad1d1d76a28564e833777424cf1fb33, archive SHA-256 795aee6352b7f7dac0211f54ec83ad840069e7d345fe6f7b5f412b4a8abf20cc. Researcher verified all ten global skills and 30 files already match that revision, so no global replacement was needed. The fixed eight baseline capability choices remain compatible.
+
+The release adds explicit native-goal confirmation handling and Designer-owned eight-concept planning for unresolved material UI choices. Documentation integrated the applicable guidance into AGENTS.md and WORKFLOW.md. Moonlit Horizon remains the approved visual direction; no new concept round, native goal, or application work was started.
+
+Gatekeeper reviewed the clean preview and verified retained storage, prior helper, module choices, and preservation snapshots. Sync applied ten managed replacements with no removals using review be775ca73f88ed36f8b11e6e39c6057a9424536d974708a716da733cb3ac796d and transaction 57c4ae99-5245-4618-995a-1b44a1ebeb21. Installation revision 3 has 52 artifacts and validated helper pin 5e9c476030de5cc0754c05ee32c2c462024c47d1e375bced5ad5de6d8c87f708.
+
+Post-apply Doctor initially detected only CRLF versus LF drift in the AGENTS managed routing block, introduced during ordinary guide editing. QA independently confirmed normalized bytes exactly match the unchanged baseline. Restoring only those line endings preserved the guide edits and produced a healthy Doctor result. No content, pin, or identity guard was bypassed. The initial diagnostic is retained alongside the passing result.
+
+Status shows no pending transactions. Supported memory recall has complete coverage, one current record, and no read issues; the historical PROJECT.md source remains correctly marked changed. All 19 preservation hashes matched after apply, covering the project guides, learning seed/index, selected design image, forecast plan, and plan handoff. The original ignore file was restored byte-for-byte; private captures remain excluded. Original helpers and existing external storage are retained. Binding ed31f64dd4a6261acf535c3b74b7816b46a7866d3cd9d6ea50144630257d9736.json and storage/update3 hold the selected helper and review/apply/verification evidence. Native goal behavior and application/browser acceptance were not exercised by this update.
 
 ## Next Implementation Work
 

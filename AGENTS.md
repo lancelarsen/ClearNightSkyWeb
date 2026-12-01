@@ -12,6 +12,8 @@ Follow the commit and push policy in [Workflow](WORKFLOW.md) after each turn tha
 
 Before material UI work, inspect the closest reference page identified in [Design](DESIGN.md). Reuse established components, spacing, typography, colors, controls, loading, empty, error, and responsive behavior. Match existing search, clear-search, rows, pagination, rows-per-page, and tab configuration where those controls apply. Compare changed UI in a real browser at desktop and narrow widths; report the reference used. Compilation alone does not complete UI verification.
 
+Designer owns the [UI concept workflow](WORKFLOW.md#ui-concept-selection) after the essential interview when a material design choice remains unresolved. Reuse the approved Moonlit Horizon direction in [Design](DESIGN.md#approved-visual-direction); do not regenerate concepts for work it already covers.
+
 Run relevant checks and report changes, evidence, and remaining gaps.
 
 ## Writing
@@ -22,7 +24,7 @@ Use the available global lance-writing skill at C:/Users/lance/.codex/skills/lan
 
 Thoth owns coordination, planning, execution, review, and curated learning. Historical Spec Kit files are reference material, not an active competing workflow. Use $thoth-plan for planning, $thoth-goal for authorized implementation, and $thoth-review for review. Keep native host plan and goal limits. Use relevant delegated specialists with their installed charters; do not dispatch every role on every task.
 
-Follow [Workflow](WORKFLOW.md#planning-and-execution) until the plan is implementable and, when execution is already authorized, continue through checkpoints to the full agreed outcome. Include quantitative and qualitative acceptance with concrete checks from [Testing](TESTING.md#acceptance-criteria). A planning-only request does not authorize implementation.
+Follow [Workflow](WORKFLOW.md#planning-and-execution) until the plan is implementable and, when execution is already authorized, continue through checkpoints to the full agreed outcome. Include quantitative and qualitative acceptance with concrete checks from [Testing](TESTING.md#acceptance-criteria). A planning-only request does not authorize implementation. A clear yes to an explicit "as a goal" execution question requests the native goal handoff described in Workflow; preserve actual host state and limits. Design selection alone does not request a goal.
 
 Coordinator integrates; Architect owns contracts; Designer owns UI; Developer implements; QA verifies; Researcher investigates; Documentation maintains guides; Security owns trust boundaries; Gatekeeper owns release readiness; Scribe owns decision history. Maintain substantive handoffs under `.thoth/changes/<task-id>/handoff.md`.
 

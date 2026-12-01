@@ -19,6 +19,18 @@ On resume, distinguish finished work, partial changes, uncertain outcomes, and r
 
 Use [Thoth Plan](../thoth-plan/SKILL.md) when substantial work lacks an applicable plan or consequential context has changed; it calls discovery as needed and returns to the same task. Reuse known answers and existing specification authorities. A clear bounded request can proceed with proportionate inspection and a brief task record.
 
+## Native Goal Handoff
+
+When the user explicitly requests a native goal, including a clear yes to the planning question that names goal execution, use the host's real goal tools when available and permitted. Ordinary implementation authorization or loading this skill alone is not a native-goal request.
+
+1. Reconcile the confirmed plan, scope, and quantitative and qualitative acceptance. Inspect the host's current goal with `get_goal` or its documented equivalent before creating anything. If goal state cannot be read, report that uncertainty and do not blindly create or overwrite a goal.
+2. If the matching goal is active, continue it without creating a duplicate. Preserve its objective and existing limits. A different unfinished goal requires a scope decision; do not complete, replace, or repurpose it to clear the slot. For a paused goal or a budget/usage-limited goal, follow the host's actual resume controls and the user's current direction; never claim that create/update resumed it when those tools cannot do so. Read-only state reconciliation does not override an explicit pause.
+3. If no unfinished goal exists and execution is permitted, call `create_goal` or the documented equivalent. Put the agreed outcome, scope, plan reference, and required quantitative and qualitative acceptance in the concrete objective. Do not merely name a file or say "build the app." Include a token budget only when the user explicitly supplied one; do not derive it from estimates or previous tasks.
+4. Inspect the creation result before announcing that a native goal started. If the call fails or its outcome is uncertain, read the current goal state before retrying. Keep the original scope and continue the actual created goal; do not create duplicate operations after an interrupted acknowledgment.
+5. After confirmed creation, begin the next authorized implementation step in the same turn. Do not stop at "goal created." Continue through verification and the existing goal lifecycle. Complete the goal only when the whole agreed objective is actually achieved.
+
+If the host is still in native Plan mode, preserve that restriction and give the exact supported action needed to leave it. If native goal tools are unavailable, say native tracking has not started and identify `/goal` as the user action only when the host actually supports it. Ordinary procedural execution may continue when authorized and permitted, but must not be presented as the requested native goal. Do not simulate a slash command by writing it in chat, bypass the host through a subagent, or claim activation from a saved plan.
+
 ## Continue Until the Agreed Objective Is Done
 
 Use the sufficient plan and its quantitative and qualitative criteria as the execution contract. Preserve both when updating the plan. Replan only the affected scope when evidence or user direction changes; do not repeatedly restart discovery or planning after each slice.
@@ -32,6 +44,8 @@ Before ending as complete, verify every required outcome, including qualitative 
 ## Select the Work and Providers
 
 Before any specialist dispatch, read [Visible Coordination](references/coordination.md#visible-coordination). Apply its lightweight visibility rules even to a small review; keep structured briefs and results for substantive work. Honor the installed delegation policy and actual host permissions.
+
+When a new or material UI design choice remains unresolved, return to [Eight UI Concepts](../thoth-plan/SKILL.md#explore-eight-ui-concepts) before dependent implementation; preserve the existing goal and continue independent work. Reuse an applicable approved design instead of generating again.
 
 Before material UI changes, have Designer identify the closest production reference and its components, spacing, controls, states, and responsive behavior. Consult Architect before changing shared interfaces, data contracts, migrations, or layer boundaries. Involve Security for affected trust boundaries and Gatekeeper for relevant deployment, monitoring, rollback, or recovery decisions. These consultations can be honest role passes when independent agents are unavailable; role labels grant no permissions.
 
