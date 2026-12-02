@@ -4,6 +4,7 @@ import type { Forecast, Location, Night, ViewingWindow } from './domain/types';
 import { buildForecast } from './domain/recommendations';
 import { MoonPhaseIcon } from './components/MoonPhaseIcon';
 import { WeatherIcon } from './components/WeatherIcon';
+import { InstallApp } from './components/InstallApp';
 import { fetchForecast, resolveCoordinates, searchLocations } from './services/providers';
 import { readPreferences, savePreferences, type LocationMode } from './services/storage';
 
@@ -213,6 +214,6 @@ export default function App() {
 
       </>}
     </main>
-    <footer className="app-footer"><div><span><a href="https://www.weather.gov/" target="_blank" rel="noreferrer">National Weather Service</a></span>{forecast && <span className="freshness">Fetched {time(forecast.fetchedAt, zone)} · Issued {new Intl.DateTimeFormat('en-US', { timeZone: zone, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(forecast.issuedAt)}</span>}</div><p><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> / <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a></p><div className="footer-bottom">{(preferences.favorites.length > 0 || preferences.recent || preferences.searchQuery) && <button onClick={() => { setQuery(''); setPreferences(current => ({ ...current, favorites: [], recent: null, searchQuery: '' })); }}><Trash2 size={12} /> Clear Saved Locations</button>}</div></footer>
+    <footer className="app-footer"><div><span><a href="https://www.weather.gov/" target="_blank" rel="noreferrer">National Weather Service</a></span>{forecast && <span className="freshness">Fetched {time(forecast.fetchedAt, zone)} · Issued {new Intl.DateTimeFormat('en-US', { timeZone: zone, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(forecast.issuedAt)}</span>}</div><p><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> / <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a></p><div className="footer-bottom"><InstallApp />{(preferences.favorites.length > 0 || preferences.recent || preferences.searchQuery) && <button onClick={() => { setQuery(''); setPreferences(current => ({ ...current, favorites: [], recent: null, searchQuery: '' })); }}><Trash2 size={12} /> Clear Saved Locations</button>}</div></footer>
   </div>;
 }

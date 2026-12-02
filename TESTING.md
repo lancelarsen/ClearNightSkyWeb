@@ -32,6 +32,12 @@ Test forecast intervals with hours, days, mixed durations, gaps, overlaps, offse
 
 Use deterministic fixtures for regression tests and a separately reported live provider smoke test. Confirm astronomical calculations against independently sourced known cases before relying on them.
 
+## Install Control Verification
+
+QA added ten component tests for the Add to Home Screen control. They cover manual browser and iPhone/iPad guidance, dismissal focus, standalone detection, display-mode changes, the installed event, one-shot native prompts, pending-state disabling, acceptance, dismissal, prompt failure, and listener cleanup. Acceptance alone keeps the control available; the installed event hides it. Lint, type checking, all 150 tests across ten files, and the client/Worker build passed under Node 24. The added accepted-then-installed assertion also passed in the focused ten-test rerun.
+
+These simulated events do not prove a native install prompt or physical iPhone installation. Designer owns browser presentation and interaction checks; hosted verification remains part of publication.
+
 ## Home-Screen Update Verification
 
 QA added 19 synthetic lifecycle tests covering startup and foreground checks, unchanged builds, one reload for a new build, a ten-minute reload guard, retry after failure or timeout, malformed and oversized responses, hidden/offline behavior, typing deferral, cleanup, and unavailable guard storage. A regression reproduced navigation after going offline during typing; Architect added an online check before deferred navigation. The full final run passed lint, type checking, 140 tests across nine files, and the client/Worker build under Node 24.
