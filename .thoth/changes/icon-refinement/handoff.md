@@ -20,4 +20,10 @@ The phase component uses Astronomy Engine MoonPhase for waxing/waning and Illumi
 
 Designer inspected the published Moonlit Horizon page before changes. Coordinator inspected the integrated local app in Chrome at 320, 390, and 1440 pixels. The two phone widths had matching document/client widths of 305 and 375 pixels, with no page overflow. The loaded Madison view showed seven nightly phases, hourly phase pairs, the spaced name, and compact calendar annotations. Red mode and hourly scrolling were inspected at 320 pixels and normal mode restored. Architect's nine phase tests include independent USNO principal-phase instants, waxing/waning, boundary names, invalid timestamps, and silhouette geometry.
 
-QA independently passed lint, type checking, all 79 tests across seven files, and the Vite/Worker build. Worker SHA-256: 5cbbb9a14a2bfa96c97fe449ead7b9eb2bd27c715f3b87fe9c528da901bb76f6. Final publication and artwork selection remain pending at this checkpoint.
+QA independently passed lint, type checking, all 79 tests across seven files, and the Vite/Worker build. Worker SHA-256: 5cbbb9a14a2bfa96c97fe449ead7b9eb2bd27c715f3b87fe9c528da901bb76f6.
+
+## Publication
+
+The Sites helper pushed source 6b841c3baf6a451048ed6ef0f16c89d0f1a0bf98, also pushed to GitHub main. Sites saved version 3 as appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_535b54c639c481919360fbebcc3a7569. Deployment appgdep_6b0f6ae9e7348191a0c7eb2a1dacd89b succeeded on December 1 at 6:48 PM America/Chicago. The display title was updated to Clear Night Sky; the domain and public audience are unchanged.
+
+Coordinator opened https://clearnightsky.ailabs.com and verified the spaced title/brand, live seven-night NWS outlook, nightly and hourly phase icons, removed explanation copy, and retained provider issue/fetch times. Artwork concepts remain pending user selection and are not part of the published interface. Subsequent concept/document-only commits need no app redeployment.
