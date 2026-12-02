@@ -50,10 +50,11 @@ describe('Location and Forecast Interactions', () => {
     const summary = screen.getByRole('button', { expanded: true });
     const summaryPhase = within(summary).getByRole('img', { name: 'Last Quarter, 50% illuminated' });
     expect(summaryPhase.querySelector('path')?.getAttribute('transform')).toBe('translate(24 0) scale(-1 1)');
-    expect(summary.querySelector('.lucide-sparkles')).toBeTruthy();
+    expect(summary.querySelector('img.weather-icon')?.getAttribute('src')).toBe('/icons/weather/clear.webp');
+    expect(screen.getAllByRole('img', { name: /illuminated|Moon phase unavailable/ })).toHaveLength(7);
     const hours = screen.getByRole('region', { name: /Hourly conditions/ });
     expect(within(hours).queryByRole('img', { name: /illuminated|Moon phase unavailable/ })).toBeNull();
-    expect(hours.querySelector('.hour-icons .lucide-cloud')).toBeTruthy();
+    expect(hours.querySelector('.hour-icons img')?.getAttribute('src')).toBe('/icons/weather/overcast.webp');
   });
 
   it('keeps the compact brand and removes explanatory forecast copy', async () => {
@@ -82,7 +83,7 @@ describe('Location and Forecast Interactions', () => {
     render(<App />); await choose();
     await screen.findByRole('heading', { name: 'No Good Nights Forecast' });
     const cloudy = screen.getByRole('button', { name: /Tue, Dec 1/ });
-    expect(cloudy.textContent).toContain('Cloudy');
+    expect(cloudy.textContent).toContain('Overcast');
     expect(cloudy.textContent).not.toMatch(/Partly Cloudy|Mostly Cloudy/);
     expect(screen.getByRole('button', { name: /Wed, Dec 2/ }).textContent).toContain('Not Available');
   });

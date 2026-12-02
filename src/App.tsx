@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CalendarDays, ChevronDown, Cloud, Compass, LoaderCircle, LocateFixed, MapPin, Moon, RefreshCw, Search, Sparkles, Star, Thermometer, Trash2, Wind, X } from 'lucide-react';
+import { CalendarDays, ChevronDown, Compass, LoaderCircle, LocateFixed, MapPin, Moon, RefreshCw, Search, Sparkles, Star, Thermometer, Trash2, Wind, X } from 'lucide-react';
 import type { Forecast, Location, Night, ViewingWindow } from './domain/types';
 import { buildForecast } from './domain/recommendations';
 import { localDate } from './domain/time';
 import { MoonPhaseIcon } from './components/MoonPhaseIcon';
+import { WeatherIcon } from './components/WeatherIcon';
 import { fetchForecast, resolveCoordinates, searchLocations } from './services/providers';
 import { readPreferences, savePreferences } from './services/storage';
 
@@ -28,10 +29,10 @@ function NightCard({ night, zone, best, expanded, onToggle }: { night: Night; zo
   const knownRows = rows.filter(row => row.cloudCover !== null);
   const knownDuration = knownRows.reduce((sum, row) => sum + row.end - row.start, 0);
   const meanClouds = clouds ?? (knownDuration ? knownRows.reduce((sum, row) => sum + row.cloudCover! * (row.end - row.start), 0) / knownDuration : null);
-  const condition = night.darkness === 'none' ? 'No Dark Hours' : meanClouds === null ? 'Not Available' : meanClouds <= 25 ? 'Mostly Clear' : meanClouds <= 50 ? 'Partly Cloudy' : meanClouds <= 85 ? 'Mostly Cloudy' : 'Cloudy';
+  const condition = night.darkness === 'none' ? 'No Dark Hours' : meanClouds === null ? 'Not Available' : meanClouds <= 10 ? 'Clear' : meanClouds <= 25 ? 'Mostly Clear' : meanClouds <= 50 ? 'Partly Cloudy' : meanClouds <= 85 ? 'Mostly Cloudy' : 'Overcast';
   return <article className={`night-card ${good ? 'is-good' : ''} ${best ? 'is-best' : ''}`}>
     <button className="night-summary" onClick={onToggle} aria-expanded={expanded} aria-controls={`night-${night.date}`}>
-      <span className="night-date">{meanClouds !== null && meanClouds <= 25 ? <Sparkles size={21} aria-hidden="true" /> : <Cloud size={21} aria-hidden="true" />}<MoonPhaseIcon instant={(night.start + night.end) / 2} size={20} /><strong>{day(night, zone)}</strong>{good && <span className={`badge ${best ? 'best' : ''}`}>{best ? 'Best' : 'Good'}</span>}</span>
+      <span className="night-date"><WeatherIcon cloudCover={meanClouds} size={32} /><MoonPhaseIcon instant={(night.start + night.end) / 2} size={20} /><strong>{day(night, zone)}</strong>{good && <span className={`badge ${best ? 'best' : ''}`}>{best ? 'Best' : 'Good'}</span>}</span>
       {!good && <span className="night-condition">{condition}</span>}
       <span className="night-window">{good ? windowText(good, zone) : night.darkness === 'none' ? 'No Dark Hours' : unknown ? 'Not Yet Available' : 'No Good Window'}</span>
       <ChevronDown size={18} className={`chevron ${expanded ? 'open' : ''}`} aria-hidden="true" />
@@ -40,7 +41,7 @@ function NightCard({ night, zone, best, expanded, onToggle }: { night: Night; zo
       {rows.length > 0 && <div className="hourly-scroll" role="region" aria-label={`Hourly conditions for ${day(night, zone)}`} tabIndex={0}>
         <div className="hourly-grid">{rows.map(row => <div className={`hour ${row.cloudCover !== null && row.cloudCover <= 25 ? 'clear' : ''}`} key={row.start}>
           <strong>{time(row.start, zone)}</strong>
-          <span className="hour-icons">{row.cloudCover !== null && row.cloudCover <= 25 ? <Sparkles size={20} aria-hidden="true" /> : <Cloud size={20} aria-hidden="true" />}</span>
+          <span className="hour-icons"><WeatherIcon cloudCover={row.cloudCover} size={36} /></span>
           <span className="cloud-value">{row.cloudCover === null ? 'Unknown' : `${Math.round(row.cloudCover)}%`}<small>clouds</small></span>
           <span aria-label={`Temperature ${temp(row.temperatureC)} Fahrenheit`}><Thermometer size={13} /> {temp(row.temperatureC)}</span>
           <span><Wind size={13} /> {wind(row.windSpeedKmh)}</span>
@@ -149,7 +150,7 @@ export default function App() {
 
   return <div className="app-shell">
     <header className="app-header">
-      <a href="#" className="brand" aria-label="Clear Night Sky Home"><svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true"><path d="M16 0 19 13 32 18 19 21 16 36 13 21 0 18 13 13Z" fill="currentColor" /></svg><span>Clear Night Sky</span></a>
+      <a href="#" className="brand" aria-label="Clear Night Sky Home"><img className="brand-icon" src="/icons/app-96.png" width="40" height="40" alt="" /><span>Clear Night Sky</span></a>
       <button className="mode-toggle" aria-pressed={preferences.redMode} onClick={() => setPreferences(current => ({ ...current, redMode: !current.redMode }))}><Moon size={15} /><span>Red Mode</span><span className="switch" aria-hidden="true" /></button>
     </header>
 

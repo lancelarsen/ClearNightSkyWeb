@@ -1,4 +1,6 @@
 import { writeFileSync } from 'node:fs';
+import { URL } from 'node:url';
+import console from 'node:console';
 const stars=[
  ['Dubhe','11 03 43.67152','61 45 03.7249','https://simbad.u-strasbg.fr/simbad/sim-id?Ident=dubhe&submit=submit+id'],
  ['Merak','11 01 50.4797515135','56 22 56.761138187','https://simbad.idia.ac.za/simbad/sim-ref?bibcode=1996MNRAS.280..130A&simbo=on'],

@@ -542,6 +542,9 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
 
 /* Compact forecast presentation; the phase remains separate from weather. */
 .moon-phase-icon { flex: 0 0 auto; color: var(--text); }
+.brand-icon { display: block; flex: 0 0 auto; width: 40px; height: 40px; border-radius: 10px; }
+:root[data-theme='red'] .brand-icon { filter: grayscale(1) sepia(1) saturate(4) hue-rotate(315deg); }
+@media (max-width: 600px) { .brand-icon { width: 34px; height: 34px; border-radius: 8px; } }
 .hour .hour-icons { display: flex; align-items: center; gap: 8px; color: var(--muted); }
 .night-explanation:empty { display: none; }
 @media (max-width: 600px) {

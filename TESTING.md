@@ -32,6 +32,12 @@ Test forecast intervals with hours, days, mixed durations, gaps, overlaps, offse
 
 Use deterministic fixtures for regression tests and a separately reported live provider smoke test. Confirm astronomical calculations against independently sourced known cases before relying on them.
 
+## Installed Icon Verification
+
+QA verified the approved icon integration with lint, type checking, all 106 tests across eight files, and the combined client/Worker build under Node 24. Weather-icon cases cover cloud-cover boundaries and fractional values, null and invalid inputs, all ten explicit condition assets, and accessible names when artwork is not decorative. Missing data maps to Unknown; cloud cover alone does not imply rain, snow, fog, or thunderstorms. The app regression retains seven night-header moon phases and no hourly moon phases while checking the installed hourly weather image.
+
+The built Worker served the web manifest and all 15 app/weather icon files with status 200, correct content types, and bytes matching their public source files. Manifest icon dimensions match the PNG dimensions. These checks do not replace Designer's browser review or the post-publication hosted check. Initial lint and type-check failures from missing imports were corrected by Coordinator before the passing run.
+
 ## Moon Phase and Copy Verification
 
 For the December 1 copy cleanup and lunar display revision, QA reran lint, type checking, all 79 tests across seven files, and the combined client/Worker build successfully under Node 24. Component checks use the real moon-phase helper and icon with the May 1, 2024 last-quarter reference: night and hourly displays both expose the phase name and 50% illumination, the waning icon is mirrored, and the weather symbol remains alongside it. Separate domain tests cover phase naming and geometry. Other component checks retain the compact Clear Night Sky brand, numeric dates for after-midnight windows, partial-forecast and alternative labels, and provider attribution while checking removal of explanatory copy.

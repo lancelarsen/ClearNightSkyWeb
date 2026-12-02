@@ -1,0 +1,10 @@
+.weather-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+html[data-theme='red'] .weather-icon {
+  filter: grayscale(1) sepia(1) saturate(6) hue-rotate(315deg) brightness(.7);
+}
