@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { CalendarDays, ChevronDown, Compass, LoaderCircle, LocateFixed, MapPin, Moon, RefreshCw, Search, Sparkles, Star, Thermometer, Trash2, Wind, X } from 'lucide-react';
 import type { Forecast, Location, Night, ViewingWindow } from './domain/types';
 import { buildForecast } from './domain/recommendations';
-import { localDate } from './domain/time';
 import { MoonPhaseIcon } from './components/MoonPhaseIcon';
 import { WeatherIcon } from './components/WeatherIcon';
 import { fetchForecast, resolveCoordinates, searchLocations } from './services/providers';
@@ -10,8 +9,7 @@ import { readPreferences, savePreferences } from './services/storage';
 
 const time = (value: number, zone: string) => new Intl.DateTimeFormat('en-US', { timeZone: zone, hour: 'numeric', minute: '2-digit' }).format(value).replace(':00', '');
 const day = (night: Night, zone: string, long = false) => new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: long ? 'long' : 'short', month: 'short', day: 'numeric' }).format(night.start);
-const shortDate = (value: number, zone: string) => new Intl.DateTimeFormat('en-US', { timeZone: zone, month: 'short', day: 'numeric' }).format(value);
-const windowText = (window: ViewingWindow, zone: string, annotate = true) => `${time(window.start, zone)} – ${time(window.end, zone)}${annotate && localDate(window.start, zone) !== window.nightDate ? ` (${shortDate(window.start, zone)})` : annotate && localDate(window.end, zone) !== window.nightDate ? ` (${shortDate(window.start, zone)}–${shortDate(window.end, zone)})` : ''}`;
+const windowText = (window: ViewingWindow, zone: string) => `${time(window.start, zone)} – ${time(window.end, zone)}`;
 const temp = (value: number | null) => value === null ? '—' : `${Math.round(value * 9 / 5 + 32)}°`;
 const wind = (value: number | null) => value === null ? '—' : `${Math.round(value / 1.609344)} mph`;
 const duration = (minutes: number) => {
@@ -178,7 +176,7 @@ export default function App() {
         <section className={`recommendation hero-landscape ${!best ? 'no-good' : ''}`} aria-labelledby="recommendation-title">
           <div className="recommendation-topline"><button className="hero-refresh icon-button" aria-label="Refresh forecast" onClick={() => setRefresh(value => value + 1)} disabled={loading}><RefreshCw size={17} className={loading ? 'spin' : ''} /></button></div>
           <h1 id="recommendation-title" ref={headingRef}>{best ? 'Best Time to Stargaze' : 'No Good Nights Forecast'}</h1>
-          {best && bestNight ? <><p className="best-date">{day(bestNight, zone, true)}</p><p className="best-time">{windowText(best, zone, false)}</p>{localDate(best.start, zone) !== best.nightDate && <p className="window-day-note">{shortDate(best.start, zone)}</p>}{localDate(best.start, zone) === best.nightDate && localDate(best.end, zone) !== best.nightDate && <p className="window-day-note">{shortDate(best.start, zone)}–{shortDate(best.end, zone)}</p>}<div className="good-reason"><span className="status-dot" />Clear Skies · {duration(best.durationMinutes)}<span className="reason-clouds"> · {Math.round(best.meanCloudCover)}% Clouds</span></div>{darker ? <div className="dark-pill"><Moon size={17} /><span>Darker Hours: {windowText(darker, zone)}</span></div> : null}</> : <><p className="no-good-message">No clear-sky window lasts two continuous hours in the available forecast.</p>{outlook.alternatives.length ? <div className="hero-alternative"><span className="eyebrow">Best Available Alternative</span><strong>{outlook.alternatives[0].kind === 'shorter' ? 'Shorter Clear Window' : 'Less-Clear Window'}</strong><span>{day(outlook.nights.find(n => n.date === outlook.alternatives[0].nightDate)!, zone)} · {windowText(outlook.alternatives[0], zone)}</span><small>{duration(outlook.alternatives[0].durationMinutes)} · {Math.round(outlook.alternatives[0].meanCloudCover)}% clouds · Below good-night criteria</small></div> : <p className="hero-note">Keep an eye on the forecast—conditions and available coverage can change.</p>}</>}
+          {best && bestNight ? <><p className="best-date">{day(bestNight, zone, true)}</p><p className="best-time">{windowText(best, zone)}</p><div className="good-reason"><span className="status-dot" />Clear Skies · {duration(best.durationMinutes)}<span className="reason-clouds"> · {Math.round(best.meanCloudCover)}% Clouds</span></div>{darker ? <div className="dark-pill"><Moon size={17} /><span>Darker Hours: {windowText(darker, zone)}</span></div> : null}</> : <><p className="no-good-message">No clear-sky window lasts two continuous hours in the available forecast.</p>{outlook.alternatives.length ? <div className="hero-alternative"><span className="eyebrow">Best Available Alternative</span><strong>{outlook.alternatives[0].kind === 'shorter' ? 'Shorter Clear Window' : 'Less-Clear Window'}</strong><span>{day(outlook.nights.find(n => n.date === outlook.alternatives[0].nightDate)!, zone)} · {windowText(outlook.alternatives[0], zone)}</span><small>{duration(outlook.alternatives[0].durationMinutes)} · {Math.round(outlook.alternatives[0].meanCloudCover)}% clouds · Below good-night criteria</small></div> : <p className="hero-note">Keep an eye on the forecast—conditions and available coverage can change.</p>}</>}
 
         </section>
 

@@ -108,3 +108,7 @@ I compared the integrated local app with the production page at https://clearnig
 At phone widths through 600 pixels, each nightly row places a 48-pixel weather image and 36-pixel Moon phase together on the left, spanning the full text block. The date and Best/Good badge sit to their right; the weather condition always appears beneath the date, including good nights. Good-night viewing windows remain below the condition and wrap when needed. Desktop keeps its compact horizontal layout. Forecast logic and hourly Moon behavior are unchanged.
 
 I inspected the current production rows at https://clearnightsky.ailabs.com/ before this adjustment, then compared local rendering at 320, 390, and 1440 pixels, including Red Mode and expanded hourly content. No label overlap or page overflow was observed; at 320 pixels the page width measured 305 pixels, and the weather/Moon images measured 48/36 pixels. Long viewing windows wrap naturally on the smallest layout. The viewport and normal display were restored after review.
+
+## Time-Only Viewing Windows
+
+Lance requested removing repeated calendar dates from viewing ranges. Display only start and end times, including windows crossing midnight; retain the observing-night date in its heading. This supersedes the earlier compact overnight date annotations and separate next-day date beneath the hero time.

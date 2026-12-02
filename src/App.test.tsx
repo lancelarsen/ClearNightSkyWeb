@@ -88,7 +88,7 @@ describe('Location and Forecast Interactions', () => {
     expect(screen.getByRole('button', { name: /Wed, Dec 2/ }).textContent).toContain('Not Available');
   });
 
-  it('distinguishes the evening date from an after-midnight viewing window', async () => {
+  it('keeps the night date while showing time-only after-midnight windows', async () => {
     const result = outlook();
     // 08:00 UTC is 2 AM on December 2 in the observing location,
     // still belonging to the December 1 observing night.
@@ -98,10 +98,11 @@ describe('Location and Forecast Interactions', () => {
     render(<App />); await choose();
     await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
     expect(screen.getByText('Tuesday, Dec 1')).toBeTruthy();
-    expect(screen.getByText('Dec 2')).toBeTruthy();
+    expect(screen.queryByText('Dec 2')).toBeNull();
     const row = screen.getByRole('button', { expanded: true });
     expect(row.textContent).toContain('Tue, Dec 1');
-    expect(row.textContent).toMatch(/2\s*AM – 4\s*AM \(Dec 2\)/);
+    expect(row.textContent).toMatch(/2\s*AM – 4\s*AM/);
+    expect(row.textContent).not.toContain('(Dec');
   });
 
   it('requires candidate confirmation and expands hourly conditions inline', async () => {
