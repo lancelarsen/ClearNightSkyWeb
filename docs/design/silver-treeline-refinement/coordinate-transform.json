@@ -1,0 +1,146 @@
+{
+  "epoch": "ICRS J2000 catalog positions; no epoch propagation",
+  "retrieved": "2026-12-01",
+  "projection": "Gnomonic",
+  "centerRaDegrees": 185,
+  "centerDecDegrees": 56,
+  "handedness": "north up and east left before screen rotation: x=-east,y=-north",
+  "rotationClockwiseDegrees": 30,
+  "uniformPixelsPerTangentUnit": 1687.2032070958364,
+  "offsetX": 676.8185234697628,
+  "offsetY": 346.66158546163615,
+  "axisStretch": false,
+  "oldMaskRadius": 56,
+  "newMaskRadius": 48,
+  "protectedRows": "y>=550",
+  "oldCenters": [
+    {
+      "x": 288,
+      "y": 299
+    },
+    {
+      "x": 410,
+      "y": 272
+    },
+    {
+      "x": 548,
+      "y": 318
+    },
+    {
+      "x": 678,
+      "y": 371
+    },
+    {
+      "x": 935,
+      "y": 342
+    },
+    {
+      "x": 697,
+      "y": 488
+    },
+    {
+      "x": 894,
+      "y": 494
+    }
+  ],
+  "stars": [
+    {
+      "name": "Dubhe",
+      "raSexagesimal": "11 03 43.67152",
+      "decSexagesimal": "61 45 03.7249",
+      "raDegrees": 165.9319646666667,
+      "decDegrees": 61.75103469444444,
+      "source": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=dubhe&submit=submit+id",
+      "tangentEast": -0.15770794638011032,
+      "tangentNorth": 0.12416382435574645,
+      "rotatedX": 0.19866100012172289,
+      "rotatedY": -0.028675052933050296,
+      "pixelX": 1012,
+      "pixelY": 298.2809441893508
+    },
+    {
+      "name": "Merak",
+      "raSexagesimal": "11 01 50.4797515135",
+      "decSexagesimal": "56 22 56.761138187",
+      "raDegrees": 165.46033229797294,
+      "decDegrees": 56.38243364949639,
+      "source": "https://simbad.idia.ac.za/simbad/sim-ref?bibcode=1996MNRAS.280..130A&simbo=on",
+      "tangentEast": -0.1885381567593761,
+      "tangentNorth": 0.03370985446621553,
+      "rotatedX": 0.18013376056942026,
+      "rotatedY": 0.06507548805406907,
+      "pixelX": 980.7407820087221,
+      "pixelY": 456.4571576097883
+    },
+    {
+      "name": "Phecda",
+      "raSexagesimal": "11 53 49.8473166",
+      "decSexagesimal": "53 41 41.135025",
+      "raDegrees": 178.45769715249997,
+      "decDegrees": 53.69475972916666,
+      "source": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=Phecda",
+      "tangentEast": -0.06766110019576813,
+      "tangentNorth": -0.037136808917388374,
+      "rotatedX": 0.04002782715884527,
+      "rotatedY": 0.06599197003583088,
+      "pixelX": 744.3536018252444,
+      "pixelY": 458.00344894866237
+    },
+    {
+      "name": "Megrez",
+      "raSexagesimal": "12 15 25.5598467041",
+      "decSexagesimal": "57 01 57.421119850",
+      "raDegrees": 183.85649936126708,
+      "decDegrees": 57.03261697773611,
+      "source": "https://simbad.u-strasbg.fr/simbad/sim-basic?Ident=Megrez",
+      "tangentEast": -0.010861995780128674,
+      "tangentNorth": 0.01811547351077966,
+      "rotatedX": 0.018464501036780635,
+      "rotatedY": -0.010257462371854922,
+      "pixelX": 707.9718888364434,
+      "pixelY": 329.3551620511777
+    },
+    {
+      "name": "Alioth",
+      "raSexagesimal": "12 54 01.7495922",
+      "decSexagesimal": "55 57 35.362645",
+      "raDegrees": 193.50728996750001,
+      "decDegrees": 55.95982295694445,
+      "source": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=ALIOTH",
+      "tangentEast": 0.08309653852514608,
+      "tangentNorth": 0.004420184198832551,
+      "rotatedX": -0.06975362122991252,
+      "rotatedY": -0.04537626106816859,
+      "pixelX": 559.1299900241062,
+      "pixelY": 270.10261226140415
+    },
+    {
+      "name": "Mizar",
+      "raSexagesimal": "13 23 55.54048",
+      "decSexagesimal": "54 55 31.2671",
+      "raDegrees": 200.98141866666666,
+      "decDegrees": 54.92535197222222,
+      "source": "https://simbad.harvard.edu/simbad/sim-id?Ident=Mizar",
+      "tangentEast": 0.16023213637841044,
+      "tangentNorth": -0.00034702050931730824,
+      "rotatedX": -0.1389386108610148,
+      "rotatedY": -0.0798155396125022,
+      "pixelX": 442.4008536356182,
+      "pixelY": 211.99655105133766
+    },
+    {
+      "name": "Alkaid",
+      "raSexagesimal": "13 47 32.43776",
+      "decSexagesimal": "49 18 47.7602",
+      "raDegrees": 206.88515733333332,
+      "decDegrees": 49.31326672222222,
+      "source": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=Alkaid&protocol=html",
+      "tangentEast": 0.25131465501870337,
+      "tangentNorth": -0.08014137370390975,
+      "rotatedX": -0.25771556244147437,
+      "rotatedY": -0.05625286198758361,
+      "pixelX": 241.99999999999994,
+      "pixelY": 251.7515763078656
+    }
+  ]
+}

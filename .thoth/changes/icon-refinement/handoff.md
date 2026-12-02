@@ -43,3 +43,9 @@ Lance requested variations on tree concept 4, Forest Horizon. Actual specialist 
 ## Silver Treeline and Big Dipper
 
 Lance selected variation 5, Silver Treeline, and requested trees twice as large and a Big Dipper star arrangement. Actual specialist /root/designer generated and inspected one reference-based revision, with trees reaching roughly halfway up and seven principal stars forming the bowl and handle. Enlargement is approximate rather than a measured pixel transformation. Coordinator visually inspected the saved image and checked the diff. The image, exact prompt, and NASA reference are under docs/design/silver-treeline-refinement. No app source or deployment changed.
+
+## Catalog-Coordinate Correction
+
+Lance explicitly requested actual-coordinate placement with the trees and remaining icon preserved. Designer used deterministic Node/C# editing with seven sourced SIMBAD ICRS J2000 positions, a gnomonic projection, rotation, uniform scale, and localized old/new star masks. The corrected sibling image and reproducible scripts are in docs/design/silver-treeline-refinement. Coordinator visually inspected the final output and checked the saved coordinate and pixel reports.
+
+Actual specialist /root/qa independently recalculated projected centers (agreement below 1e-10 pixels), measured rendered bright-core centroids within 0.77 pixels, and compared all pixels. All 89,320 changed pixels lie inside independently reconstructed masks, and all pixels from row 550 downward, including the complete forest, remain identical. Old star cores were removed. QA could not independently retrieve every catalog page; source values were verified by Coordinator and Designer using indexed SIMBAD records. The image uses fixed J2000 positions rather than a current-date sky prediction. Small sky areas under removed stars are reconstructed; no unrelated region changes. No application source or deployment changed.
