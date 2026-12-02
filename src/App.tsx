@@ -32,8 +32,8 @@ function NightCard({ night, zone, best, expanded, onToggle }: { night: Night; zo
   const condition = night.darkness === 'none' ? 'No Dark Hours' : meanClouds === null ? 'Not Available' : meanClouds <= 10 ? 'Clear' : meanClouds <= 25 ? 'Mostly Clear' : meanClouds <= 50 ? 'Partly Cloudy' : meanClouds <= 85 ? 'Mostly Cloudy' : 'Overcast';
   return <article className={`night-card ${good ? 'is-good' : ''} ${best ? 'is-best' : ''}`}>
     <button className="night-summary" onClick={onToggle} aria-expanded={expanded} aria-controls={`night-${night.date}`}>
-      <span className="night-date"><WeatherIcon cloudCover={meanClouds} size={32} /><MoonPhaseIcon instant={(night.start + night.end) / 2} size={20} /><strong>{day(night, zone)}</strong>{good && <span className={`badge ${best ? 'best' : ''}`}>{best ? 'Best' : 'Good'}</span>}</span>
-      {!good && <span className="night-condition">{condition}</span>}
+      <span className="night-icons"><WeatherIcon cloudCover={meanClouds} size={32} /><MoonPhaseIcon instant={(night.start + night.end) / 2} size={20} /></span><span className="night-date"><strong>{day(night, zone)}</strong>{good && <span className={`badge ${best ? 'best' : ''}`}>{best ? 'Best' : 'Good'}</span>}</span>
+      <span className="night-condition">{condition}</span>
       <span className="night-window">{good ? windowText(good, zone) : night.darkness === 'none' ? 'No Dark Hours' : unknown ? 'Not Yet Available' : 'No Good Window'}</span>
       <ChevronDown size={18} className={`chevron ${expanded ? 'open' : ''}`} aria-hidden="true" />
     </button>

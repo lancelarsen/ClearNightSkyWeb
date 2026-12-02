@@ -34,6 +34,8 @@ Use deterministic fixtures for regression tests and a separately reported live p
 
 ## Installed Icon Verification
 
+For the subsequent mobile night-row layout, QA reviewed the markup and responsive CSS: condition text appears below the date on phones, including qualifying nights; weather and moon icons span the text block; and viewing-window information remains on its own line. The night-only moon-phase behavior is unchanged. Lint, type checking, all 106 tests across eight files, and the client/Worker build passed under Node 24. Designer reported 320- and 390-pixel browser checks, including expanded rows and red mode without overflow. QA did not repeat that browser pass; hosted verification remains part of publication.
+
 QA verified the approved icon integration with lint, type checking, all 106 tests across eight files, and the combined client/Worker build under Node 24. Weather-icon cases cover cloud-cover boundaries and fractional values, null and invalid inputs, all ten explicit condition assets, and accessible names when artwork is not decorative. Missing data maps to Unknown; cloud cover alone does not imply rain, snow, fog, or thunderstorms. The app regression retains seven night-header moon phases and no hourly moon phases while checking the installed hourly weather image.
 
 The built Worker served the web manifest and all 15 app/weather icon files with status 200, correct content types, and bytes matching their public source files. Manifest icon dimensions match the PNG dimensions. These checks do not replace Designer's browser review or the post-publication hosted check. Initial lint and type-check failures from missing imports were corrected by Coordinator before the passing run.

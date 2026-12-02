@@ -557,3 +557,24 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
 @media (max-width: 359px) {
   .brand { font-size: 21px; }
 }
+
+/* Keep nightly imagery beside the full phone text block. */
+.night-summary { grid-template-columns: auto minmax(0, 1fr) auto auto 16px; }
+.night-icons { display: flex; align-items: center; gap: 10px; }
+.night-summary .night-date { grid-column: 2; }
+.night-summary .night-condition { grid-column: 3; }
+.night-summary .night-window { grid-column: 4; }
+.night-summary .chevron { grid-column: 5; }
+@media (min-width: 601px) {
+  .is-good .night-condition { display: none; }
+}
+@media (max-width: 600px) {
+  .night-summary { grid-template-columns: 88px minmax(0, 1fr) 14px; grid-template-rows: auto auto; gap: 3px 9px; min-height: 78px; padding: 12px; }
+  .night-icons { grid-column: 1; grid-row: 1 / 4; align-self: center; gap: 4px; }
+  .night-icons .weather-icon { width: 48px; height: 48px; }
+  .night-icons .moon-phase-icon { width: 36px; height: 36px; }
+  .night-summary .night-date { grid-column: 2; grid-row: 1; gap: 6px; flex-wrap: wrap; }
+  .night-summary .night-condition { grid-column: 2; grid-row: 2; margin: 0; font-size: 12px; line-height: 1.5; }
+  .night-summary .night-window { grid-column: 2; grid-row: 3; margin: 0; text-align: left; font-size: 12px; line-height: 1.5; }
+  .night-summary .chevron { grid-column: 3; grid-row: 1 / 4; align-self: center; }
+}
