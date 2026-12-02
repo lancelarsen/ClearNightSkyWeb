@@ -1,0 +1,23 @@
+# Clear Night Sky Icon and Copy Refinement
+
+## Scope and Acceptance
+
+On December 1, 2026, Lance requested the visible name Clear Night Sky, removal of explanatory UI copy, an actual moon phase beside each weather icon, and eight icon options per weather condition. He asked to use TagTeam's icon design process as a reference. The existing Moonlit Horizon layout remains the visual authority. Weather/app icon selection is pending; copy cleanup and actual phase rendering are authorized independently. The standing commit, push, and publication policy applies.
+
+Acceptance: the listed explanations and visible forecast heading are absent; the brand and page title use spaces; every nightly and hourly weather glyph has an adjacent phase calculated for its timestamp; waxing and waning differ; unknown input stays unknown; all seven night rows, errors, shorter/less-clear alternatives, and compact overnight date context remain usable. Verify the existing design at desktop and phone widths. Deliver eight inspectable concept families with the same condition set, preserving unselected concepts outside the production bundle.
+
+## Ownership
+
+Coordinator implements App, styles, title, integration, and publication. Actual child /root/architect owns the moon-phase helper, SVG component, and astronomical tests. Actual child /root/designer inspects TagTeam and the current production reference, generates the eight concept families, and owns DESIGN.md. Actual child /root/qa reviews integration and owns component tests and TESTING.md. Their project-local role charters and applicable authority files were supplied at dispatch. No new native goal was requested for this bounded change.
+
+## Implementation
+
+The visible app name and document title are Clear Night Sky. Removed the provider-routing paragraph, generic clear-sky explanation, time-zone line, next-morning prose, visible forecast heading and tap instruction, free/account-free footer, cloud/darkness legend, and repeated tutorial prose. Compact calendar dates retain overnight meaning. Attribution remains as compact provider links, and unavailable/stale/partial states remain explicit.
+
+The phase component uses Astronomy Engine MoonPhase for waxing/waning and Illumination for the lit fraction. Night summaries use the middle of the observing-night bounds; hourly cells use their interval midpoint. The phase is a Northern Hemisphere schematic rather than the Moon's physical rotation in the sky. It follows dark/red colors and has an accessible phase/illumination label. Current weather glyphs remain lightweight stars/clouds while artwork choices are pending.
+
+## Evidence
+
+Designer inspected the published Moonlit Horizon page before changes. Coordinator inspected the integrated local app in Chrome at 320, 390, and 1440 pixels. The two phone widths had matching document/client widths of 305 and 375 pixels, with no page overflow. The loaded Madison view showed seven nightly phases, hourly phase pairs, the spaced name, and compact calendar annotations. Red mode and hourly scrolling were inspected at 320 pixels and normal mode restored. Architect's nine phase tests include independent USNO principal-phase instants, waxing/waning, boundary names, invalid timestamps, and silhouette geometry.
+
+QA independently passed lint, type checking, all 79 tests across seven files, and the Vite/Worker build. Worker SHA-256: 5cbbb9a14a2bfa96c97fe449ead7b9eb2bd27c715f3b87fe9c528da901bb76f6. Final publication and artwork selection remain pending at this checkpoint.

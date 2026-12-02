@@ -32,6 +32,12 @@ Test forecast intervals with hours, days, mixed durations, gaps, overlaps, offse
 
 Use deterministic fixtures for regression tests and a separately reported live provider smoke test. Confirm astronomical calculations against independently sourced known cases before relying on them.
 
+## Moon Phase and Copy Verification
+
+For the December 1 copy cleanup and lunar display revision, QA reran lint, type checking, all 79 tests across seven files, and the combined client/Worker build successfully under Node 24. Component checks use the real moon-phase helper and icon with the May 1, 2024 last-quarter reference: night and hourly displays both expose the phase name and 50% illumination, the waning icon is mirrored, and the weather symbol remains alongside it. Separate domain tests cover phase naming and geometry. Other component checks retain the compact Clear Night Sky brand, numeric dates for after-midnight windows, partial-forecast and alternative labels, and provider attribution while checking removal of explanatory copy.
+
+Coordinator reported browser checks of the integrated local app at 320 by 844, 390 by 844, and 1440 by 1000, including red mode, without horizontal overflow. Coordinator also inspected night and hourly moon icons alongside weather symbols. QA did not repeat that browser pass. These source and local-browser results do not establish publication of this revision; the hosted check remains part of delivery. Icon concepts awaiting selection are not deployed-app acceptance evidence.
+
 ## Worker Verification
 
 On December 1, QA built the Sites Worker with Node 24 and directly exercised the generated `dist/server/index.js` fetch handler. The root page and its referenced JavaScript and CSS returned 200 with their expected content types. Hashed assets carried immutable cache headers; HEAD returned no body. Missing assets returned 404, unsupported methods returned 405, and invalid coordinates or arbitrary proxy routes returned 400. API errors carried `Cache-Control: no-store`.

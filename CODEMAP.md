@@ -33,6 +33,8 @@ Owner: Documentation.
 | src/main.tsx | React entry point |
 | src/domain/recommendations.ts | Window eligibility, ranking, alternatives, and seven-night outlook |
 | src/domain/astronomy.ts | Astronomy Engine darkness and lunar calculations |
+| src/domain/moon-phase.ts | Actual phase direction, illumination, names, and disk geometry |
+| src/components/MoonPhaseIcon.tsx | Accessible phase SVG in regular and red themes |
 | src/domain/intervals.ts | Forecast interval normalization |
 | src/domain/time.ts | Observing dates and location-time-zone boundaries |
 | src/domain/types.ts | Shared forecast contracts |

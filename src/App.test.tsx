@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
 import { fetchForecast, resolveCoordinates, searchLocations } from './services/providers';
@@ -38,6 +38,36 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.resetAllMocks(); });
 
 describe('Location and Forecast Interactions', () => {
+  it('pairs the calculated lunar phase with weather in night and hourly displays', async () => {
+    const result = outlook();
+    const instant = Date.parse('2024-05-01T11:27:00Z');
+    const night = result.nights[0];
+    night.start = instant - 1800000; night.end = instant + 1800000;
+    night.rows[0] = { ...night.rows[0], start: night.start, end: night.end, cloudCover: 90 };
+    vi.mocked(buildForecast).mockReturnValue(result);
+    render(<App />); await choose();
+    await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
+    const summary = screen.getByRole('button', { expanded: true });
+    const summaryPhase = within(summary).getByRole('img', { name: 'Last Quarter, 50% illuminated' });
+    expect(summaryPhase.querySelector('path')?.getAttribute('transform')).toBe('translate(24 0) scale(-1 1)');
+    expect(summary.querySelector('.lucide-sparkles')).toBeTruthy();
+    const hours = screen.getByRole('region', { name: /Hourly conditions/ });
+    expect(within(hours).getByRole('img', { name: 'Last Quarter, 50% illuminated' })).toBeTruthy();
+    expect(hours.querySelector('.hour-icons .lucide-cloud')).toBeTruthy();
+  });
+
+  it('keeps the compact brand and removes explanatory forecast copy', async () => {
+    render(<App />); await choose();
+    await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
+    expect(screen.getByRole('link', { name: 'Clear Night Sky Home' }).textContent).toBe('Clear Night Sky');
+    for (const text of [/Your Stargazing Outlook/, /Seven-Night Forecast/, /Tap a night to explore/, /How We Choose a Good Night/, /Better for faint stars/, /Next Morning/, /After Midnight/]) {
+      expect(screen.queryByText(text)).toBeNull();
+    }
+    expect(screen.getByText('Partial Forecast')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'National Weather Service' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Open-Meteo' })).toBeTruthy();
+  });
+
   it('weights night conditions by known duration and keeps missing data unknown', async () => {
     const result = outlook('less-clear');
     const row = result.nights[0].rows[0];
@@ -67,10 +97,10 @@ describe('Location and Forecast Interactions', () => {
     render(<App />); await choose();
     await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
     expect(screen.getByText('Tuesday, Dec 1')).toBeTruthy();
-    expect(screen.getByText('Wed, Dec 2 · After Midnight')).toBeTruthy();
+    expect(screen.getByText('Dec 2')).toBeTruthy();
     const row = screen.getByRole('button', { expanded: true });
     expect(row.textContent).toContain('Tue, Dec 1');
-    expect(row.textContent).toMatch(/2\s*AM – 4\s*AM \(Next Morning\)/);
+    expect(row.textContent).toMatch(/2\s*AM – 4\s*AM \(Dec 2\)/);
   });
 
   it('requires candidate confirmation and expands hourly conditions inline', async () => {
@@ -89,7 +119,7 @@ describe('Location and Forecast Interactions', () => {
     await user.click(rows[0]);
     expect(screen.queryByRole('region', { name: /Hourly conditions/ })).toBeNull();
     await user.click(rows[0]);
-    expect(screen.getByText(/Partial forecast:/)).toBeTruthy();
+    expect(screen.getByText('Partial Forecast')).toBeTruthy();
     expect(screen.getByText('Darker Hours')).toBeTruthy();
   });
 
@@ -180,7 +210,7 @@ describe('Location and Forecast Interactions', () => {
     expect(screen.getByText(label)).toBeTruthy();
     expect(screen.queryByText('Other Good Nights')).toBeNull();
     await user.click(screen.getAllByRole('button', { expanded: false })[0]);
-    expect(screen.getByText('Below our good-night criteria')).toBeTruthy();
+    expect(screen.getByText(/Below good-night criteria/)).toBeTruthy();
     expect(screen.getByText(kind === 'shorter' ? 'Shorter Clear Window' : 'Less-Clear Alternative', { selector: '.alternative-note strong' })).toBeTruthy();
   });
 });
