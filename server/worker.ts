@@ -22,7 +22,7 @@ export function createWorker(assets: Readonly<Record<string, Asset>>) {
       const asset = Object.hasOwn(assets, key) ? assets[key] : undefined
       if (!asset) return new Response('Not found', { status: 404, headers })
       headers.set('Content-Type', asset.contentType)
-      headers.set('Cache-Control', key.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache')
+      headers.set('Cache-Control', key === '/index.html' ? 'no-store' : key.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache')
       const body = request.method === 'HEAD' ? null : asset.encoding === 'base64'
         ? Uint8Array.from(atob(asset.body), character => character.charCodeAt(0)) : asset.body
       return new Response(body, { headers })

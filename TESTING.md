@@ -32,6 +32,12 @@ Test forecast intervals with hours, days, mixed durations, gaps, overlaps, offse
 
 Use deterministic fixtures for regression tests and a separately reported live provider smoke test. Confirm astronomical calculations against independently sourced known cases before relying on them.
 
+## Home-Screen Update Verification
+
+QA added 19 synthetic lifecycle tests covering startup and foreground checks, unchanged builds, one reload for a new build, a ten-minute reload guard, retry after failure or timeout, malformed and oversized responses, hidden/offline behavior, typing deferral, cleanup, and unavailable guard storage. A regression reproduced navigation after going offline during typing; Architect added an online check before deferred navigation. The full final run passed lint, type checking, 140 tests across nine files, and the client/Worker build under Node 24.
+
+The built Worker's served HTML contains one valid build marker and uses `Cache-Control: no-store`; fingerprinted assets retain immutable caching. QA independently reconstructed the asset digest, confirmed an in-memory asset change changes that digest, and verified that repeating the unchanged Worker build produces identical bytes. These are synthetic lifecycle and local Worker checks, not a physical iPhone standalone-session test. Already-loaded versions without this helper still require an initial fresh launch; hosted delivery verification remains separate.
+
 ## Location Mode Verification
 
 For the single-bar location controls, QA updated the component suite and reran lint, type checking, all 121 tests across eight files, and the client/Worker build successfully under Node 24. The 27 App tests cover fresh automatic GPS selection, restored search/favorites without GPS, single-result selection and multiple-result confirmation, clearing location and forecast on search, favorite add/remove and chooser closure, and saved preferences across remount. Deferred GPS, search, and forecast responses cannot overwrite a later mode choice. StrictMode replay retains the current GPS callback while rejecting the obsolete generation; reselecting a favorite during its pending forecast still completes.

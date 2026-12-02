@@ -10,7 +10,7 @@ it('serves exact embedded text assets, HEAD and safe missing-asset responses', a
   const app = createWorker({ '/index.html': { body: '<main>Sky</main>', contentType: 'text/html; charset=utf-8' }, '/assets/app-123.js': { body: 'export {}', contentType: 'text/javascript' } })
   const home = await app.fetch(new Request('https://clearnightsky.test/'))
   expect(await home.text()).toBe('<main>Sky</main>')
-  expect(home.headers.get('Cache-Control')).toBe('no-cache')
+  expect(home.headers.get('Cache-Control')).toBe('no-store')
   expect(home.headers.get('X-Content-Type-Options')).toBe('nosniff')
   expect(home.headers.get('Referrer-Policy')).toBe('no-referrer')
   expect(home.headers.get('Permissions-Policy')).toBe('geolocation=(self)')
