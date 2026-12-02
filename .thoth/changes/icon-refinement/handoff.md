@@ -35,3 +35,7 @@ Lance selected app icon 2 (Soft Starlight) and weather family 8 (Polar Glow), wi
 ## Tree-Focused App Icon Follow-Up
 
 Lance selected fog 8, Misty Pines, and requested eight app-icon variations with more trees and less mountain scenery. Actual specialist /root/designer generated and visually inspected all eight separate images using Soft Starlight as the reference, preserved exact prompts and a gallery in docs/design/app-icon-tree-concepts, and updated DESIGN.md. Coordinator inspected Three Pines and Starlit Canopy, verified all eight manifest files and the gallery HTTP 200 response, and checked the diff. The tree variation remains pending selection. No application source changed; production exports and browser sizing checks remain future work.
+
+## Forest Horizon Variations
+
+Lance requested variations on tree concept 4, Forest Horizon. Actual specialist /root/designer generated and inspected eight separate refinements, preserving the low forest and broad starry sky. Images, prompts, and review notes are in docs/design/forest-horizon-variations. Coordinator inspected the original and Deep Forest, verified all eight files and the gallery HTTP 200 response, and checked the diff. Final choice remains pending; the selected weather family and fog artwork are unchanged. No application source or deployment changed.

@@ -71,6 +71,13 @@ The earlier Polar Glow fog symbol, a stack of luminous horizontal bars, was reje
 
 ## Tree-Focused App Icon Refinement
 
-Lance asked to refine the Soft Starlight app icon with more trees and less mountain scenery. Eight [tree-focused variations](docs/design/app-icon-tree-concepts/index.html) preserve its navy rounded square, silver-blue shading, and glowing stars. [Prompts and review notes](docs/design/app-icon-tree-concepts/README.md) accompany the images. No tree variant is selected yet; app icon 2 is the visual base being refined, not an instruction to retain the mountain composition.
+Lance asked to refine the Soft Starlight app icon with more trees and less mountain scenery. Eight [tree-focused variations](docs/design/app-icon-tree-concepts/index.html) preserve its navy rounded square, silver-blue shading, and glowing stars. [Prompts and review notes](docs/design/app-icon-tree-concepts/README.md) accompany the images. Lance chose tree concept 4, Forest Horizon, as the next refinement base. The final variation remains pending; Soft Starlight supplies the color and shading language, not the mountain composition.
 
 All eight images were individually generated and visually inspected. Their compositions range from a simple three-pine foreground to a canopy framing the sky. None contains text inside the icon, a fixed Moon, a Sun, or mountain peaks. Weather family 8 with the modified Clear stars and fog 8, Misty Pines, remain selected. These are artwork previews only; production sizing and actual browser icon checks follow selection.
+
+
+## Forest Horizon Refinements
+
+Eight [Forest Horizon variations](docs/design/forest-horizon-variations/index.html) refine [tree concept 4](docs/design/app-icon-tree-concepts/04-forest-horizon.png), retaining its broad starry sky, low layered pines, navy rounded square, and silver-blue shading. The [review notes and prompts](docs/design/forest-horizon-variations/README.md) distinguish changes to tree density, depth, edge light, and star placement. All eight images were generated separately and inspected. No final variation is selected or installed.
+
+Weather family 8, its modified Clear-star arrangement, and fog 8, Misty Pines, remain selected and unchanged. The new images are app-icon refinements only.
