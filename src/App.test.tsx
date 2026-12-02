@@ -38,7 +38,7 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.resetAllMocks(); });
 
 describe('Location and Forecast Interactions', () => {
-  it('pairs the calculated lunar phase with weather in night and hourly displays', async () => {
+  it('shows the calculated lunar phase only in the night header, keeping hourly weather', async () => {
     const result = outlook();
     const instant = Date.parse('2024-05-01T11:27:00Z');
     const night = result.nights[0];
@@ -52,7 +52,7 @@ describe('Location and Forecast Interactions', () => {
     expect(summaryPhase.querySelector('path')?.getAttribute('transform')).toBe('translate(24 0) scale(-1 1)');
     expect(summary.querySelector('.lucide-sparkles')).toBeTruthy();
     const hours = screen.getByRole('region', { name: /Hourly conditions/ });
-    expect(within(hours).getByRole('img', { name: 'Last Quarter, 50% illuminated' })).toBeTruthy();
+    expect(within(hours).queryByRole('img', { name: /illuminated|Moon phase unavailable/ })).toBeNull();
     expect(hours.querySelector('.hour-icons .lucide-cloud')).toBeTruthy();
   });
 

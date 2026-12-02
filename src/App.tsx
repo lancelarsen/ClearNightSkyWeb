@@ -40,7 +40,7 @@ function NightCard({ night, zone, best, expanded, onToggle }: { night: Night; zo
       {rows.length > 0 && <div className="hourly-scroll" role="region" aria-label={`Hourly conditions for ${day(night, zone)}`} tabIndex={0}>
         <div className="hourly-grid">{rows.map(row => <div className={`hour ${row.cloudCover !== null && row.cloudCover <= 25 ? 'clear' : ''}`} key={row.start}>
           <strong>{time(row.start, zone)}</strong>
-          <span className="hour-icons">{row.cloudCover !== null && row.cloudCover <= 25 ? <Sparkles size={20} aria-hidden="true" /> : <Cloud size={20} aria-hidden="true" />}<MoonPhaseIcon instant={(row.start + row.end) / 2} size={20} /></span>
+          <span className="hour-icons">{row.cloudCover !== null && row.cloudCover <= 25 ? <Sparkles size={20} aria-hidden="true" /> : <Cloud size={20} aria-hidden="true" />}</span>
           <span className="cloud-value">{row.cloudCover === null ? 'Unknown' : `${Math.round(row.cloudCover)}%`}<small>clouds</small></span>
           <span aria-label={`Temperature ${temp(row.temperatureC)} Fahrenheit`}><Thermometer size={13} /> {temp(row.temperatureC)}</span>
           <span><Wind size={13} /> {wind(row.windSpeedKmh)}</span>

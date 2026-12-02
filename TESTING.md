@@ -38,7 +38,10 @@ For the December 1 copy cleanup and lunar display revision, QA reran lint, type 
 
 Coordinator reported browser checks of the integrated local app at 320 by 844, 390 by 844, and 1440 by 1000, including red mode, without horizontal overflow. Coordinator also inspected night and hourly moon icons alongside weather symbols. QA did not repeat that browser pass. These source and local-browser results do not establish publication of this revision; the hosted check remains part of delivery. Icon concepts awaiting selection are not deployed-app acceptance evidence.
 
+The later December 1 request supersedes the hourly phase display described above: moon phase now appears only in each night header. QA updated the component regression to verify the actual last-quarter phase remains in the header, no moon-phase image appears in the expanded hourly region, and hourly weather icons remain. Lint, type checking, all 79 tests across seven files, and the combined client/Worker build passed again under Node 24. Browser and hosted checks for this follow-up remain Coordinator responsibilities.
+
 ## Worker Verification
+
 
 On December 1, QA built the Sites Worker with Node 24 and directly exercised the generated `dist/server/index.js` fetch handler. The root page and its referenced JavaScript and CSS returned 200 with their expected content types. Hashed assets carried immutable cache headers; HEAD returned no body. Missing assets returned 404, unsupported methods returned 405, and invalid coordinates or arbitrary proxy routes returned 400. API errors carried `Cache-Control: no-store`.
 
