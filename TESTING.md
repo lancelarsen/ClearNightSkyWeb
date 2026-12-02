@@ -32,6 +32,12 @@ Test forecast intervals with hours, days, mixed durations, gaps, overlaps, offse
 
 Use deterministic fixtures for regression tests and a separately reported live provider smoke test. Confirm astronomical calculations against independently sourced known cases before relying on them.
 
+## Location Mode Verification
+
+For the single-bar location controls, QA updated the component suite and reran lint, type checking, all 121 tests across eight files, and the client/Worker build successfully under Node 24. The 27 App tests cover fresh automatic GPS selection, restored search/favorites without GPS, single-result selection and multiple-result confirmation, clearing location and forecast on search, favorite add/remove and chooser closure, and saved preferences across remount. Deferred GPS, search, and forecast responses cannot overwrite a later mode choice. StrictMode replay retains the current GPS callback while rejecting the obsolete generation; reselecting a favorite during its pending forecast still completes.
+
+Designer reported browser checks at 320, 390, and 1440 pixels, with no overflow, plus ZIP and multiple-result searches, favorites, search focus, and red mode. QA did not repeat that browser pass. These results establish source and local interaction checks; hosted publication verification remains separate. Automatic GPS and single-result search selection supersede the earlier requirement to confirm every resolved location.
+
 ## Installed Icon Verification
 
 The subsequent user-requested time-only format supersedes earlier checks for extra after-midnight date annotations. QA reviewed the shared window formatter and updated regression: the observing-night date remains, while window ranges and the hero omit additional calendar-date suffixes. Lint, type checking, all 106 tests across eight files, and the client/Worker build passed under Node 24. Publication verification remains separate.

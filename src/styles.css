@@ -578,3 +578,31 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
   .night-summary .night-window { grid-column: 2; grid-row: 3; margin: 0; text-align: left; font-size: 12px; line-height: 1.5; }
   .night-summary .chevron { grid-column: 3; grid-row: 1 / 4; align-self: center; }
 }
+
+/* One persistent row for location modes, selection, and favorite state. */
+.location-bar { display: flex; align-items: center; gap: 0; width: 100%; min-width: 0; height: 46px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-raised); overflow: hidden; }
+.location-bar button { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; height: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--muted); }
+.location-bar button:hover { background: var(--surface-hover); color: var(--text); }
+.location-modes { display: flex; flex: 0 0 auto; border-right: 1px solid var(--border); }
+.location-modes button { width: 40px; }
+.location-modes button[aria-pressed='true'] { color: var(--text); background: var(--accent-bg); box-shadow: inset 0 -2px var(--accent); }
+.location-bar .location-name { display: block; min-width: 0; flex: 1; padding: 0 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; color: var(--text); font-size: 14px; }
+.location-search { display: flex; align-items: center; flex: 1; min-width: 0; }
+.location-search input { min-width: 0; width: 100%; height: 44px; border: 0; background: transparent; padding: 0 8px; color: var(--text); font: inherit; font-size: 14px; }
+.location-search button { width: 34px; }
+.location-bar .location-save { width: 42px; border-left: 1px solid var(--border); }
+.location-save.saved { color: var(--good); }
+.location-bar button:disabled { opacity: .4; cursor: default; }
+.location-bar :focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
+.favorites-menu { margin-top: 8px; }
+@media (max-width: 360px) {
+  .location-modes button { width: 34px; }
+  .location-bar .location-save { width: 36px; }
+  .location-search button { width: 30px; }
+  .location-bar .location-name { padding-inline: 8px; }
+}
+html[data-theme='red'] .location-bar { color: #e2a096; background: #261012; border-color: #62302e; }
+html[data-theme='red'] .location-bar button,
+html[data-theme='red'] .location-bar input { color: #e2a096; }
+html[data-theme='red'] .location-modes button[aria-pressed='true'] { background: #432022; box-shadow: inset 0 -2px #d98c82; }
+html[data-theme='red'] .location-save.saved { color: #e2a096; }

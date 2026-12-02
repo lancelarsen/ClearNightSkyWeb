@@ -16,7 +16,7 @@ Use a simple few-clouds default for general stargazing. Clear nights remain good
 
 Recommended windows must last at least two continuous hours. This December 1 decision supersedes the earlier one-hour minimum. Missing required data breaks continuity. Explain recommendations as planning heuristics, not guarantees of seeing, transparency, or safety. When no window qualifies, use the exact label "No Good Nights Forecast" and clearly label any shorter or less-clear alternatives so they are not mistaken for qualifying recommendations.
 
-Provide city/state or ZIP lookup and "Use My Location", with candidate selection or location confirmation and no manual coordinate fields. Retain Open-Meteo for place-name lookup and NWS for weather. Support multiple favorites stored on the device without an account. Offer a red-light night mode alongside the regular dark-sky theme. See [API](API.md#geocoding-and-astronomy) and [Data](DATA.md#storage-and-privacy) for provider and storage boundaries.
+Provide a single-row Use My Location / Search / Favorites selector with no manual coordinate fields. Default to automatic browser geolocation on first launch, remember the selected mode locally, automatically load a single search match or resolved device location, and ask users to choose when a search returns multiple matches. Retain Open-Meteo for place-name lookup and NWS for weather. Support multiple favorites stored on the device without an account. Offer a red-light night mode alongside the regular dark-sky theme. See [API](API.md#geocoding-and-astronomy) and [Data](DATA.md#storage-and-privacy) for provider and storage boundaries.
 
 ## Boundaries and Open Decisions
 

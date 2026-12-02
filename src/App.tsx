@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { CalendarDays, ChevronDown, Compass, LoaderCircle, LocateFixed, MapPin, Moon, RefreshCw, Search, Sparkles, Star, Thermometer, Trash2, Wind, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CalendarDays, ChevronDown, Compass, List, LoaderCircle, LocateFixed, MapPin, Moon, RefreshCw, Search, Sparkles, Star, Thermometer, Trash2, Wind } from 'lucide-react';
 import type { Forecast, Location, Night, ViewingWindow } from './domain/types';
 import { buildForecast } from './domain/recommendations';
 import { MoonPhaseIcon } from './components/MoonPhaseIcon';
 import { WeatherIcon } from './components/WeatherIcon';
 import { fetchForecast, resolveCoordinates, searchLocations } from './services/providers';
-import { readPreferences, savePreferences } from './services/storage';
+import { readPreferences, savePreferences, type LocationMode } from './services/storage';
 
 const time = (value: number, zone: string) => new Intl.DateTimeFormat('en-US', { timeZone: zone, hour: 'numeric', minute: '2-digit' }).format(value).replace(':00', '');
 const day = (night: Night, zone: string, long = false) => new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: long ? 'long' : 'short', month: 'short', day: 'numeric' }).format(night.start);
@@ -62,9 +62,13 @@ export default function App() {
   const [initial] = useState(readPreferences);
   const [preferences, setPreferences] = useState(initial.preferences);
   const [storageAvailable, setStorageAvailable] = useState(initial.available);
-  const [location, setLocation] = useState<Location | null>(initial.preferences.recent);
+  const [location, setLocation] = useState<Location | null>(initial.preferences.locationMode === 'geolocation' ? null : initial.preferences.recent);
   const [forecast, setForecast] = useState<Forecast | null>(null);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initial.preferences.searchQuery);
+  const mode = preferences.locationMode;
+  const [favoritesOpen, setFavoritesOpen] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const forecastRequest = useRef<AbortController | null>(null);
   const [candidates, setCandidates] = useState<Location[]>([]);
   const [searched, setSearched] = useState(false);
   const [searching, setSearching] = useState(false);
@@ -85,7 +89,7 @@ export default function App() {
   useEffect(() => () => { searchRequest.current?.abort(); locationAttempt.current++; }, []);
   useEffect(() => {
     if (!location) return;
-    const controller = new AbortController();
+    const controller = new AbortController(); forecastRequest.current = controller;
     setLoading(true); setForecastError('');
     fetchForecast(location, controller.signal).then(data => {
       if (controller.signal.aborted) return;
@@ -105,11 +109,12 @@ export default function App() {
   const isFavorite = !!location && preferences.favorites.some(item => item.id === location.id);
   const stale = !!forecast && clock - forecast.fetchedAt > 30 * 60_000;
 
-  function selectLocation(value: Location) {
-    locationAttempt.current++; searchRequest.current?.abort();
-    setLocating(false); setSearching(false); setLocation(value); setForecast(null); setCandidates([]); setSearched(false); setSearchError(''); setExpanded(null);
-    setPreferences(current => ({ ...current, recent: value }));
-  }
+  const selectLocation = useCallback((value: Location) => {
+    locationAttempt.current++; searchRequest.current?.abort(); forecastRequest.current?.abort();
+    setLocating(false); setSearching(false); setLocation({ ...value }); setForecast(null); setCandidates([]); setSearched(false); setSearchError(''); setExpanded(null);
+    setQuery(value.name); setFavoritesOpen(false);
+    setPreferences(current => ({ ...current, recent: value, searchQuery: value.name }));
+  }, []);
 
   async function search(event: React.FormEvent) {
     event.preventDefault();
@@ -117,12 +122,12 @@ export default function App() {
     locationAttempt.current++; setLocating(false); searchRequest.current?.abort();
     const controller = new AbortController(); searchRequest.current = controller;
     setSearching(true); setSearchError(''); setCandidates([]); setSearched(false);
-    try { const results = await searchLocations(query.trim(), controller.signal); if (!controller.signal.aborted) { setCandidates(results); setSearched(true); } }
+    try { const results = await searchLocations(query.trim(), controller.signal); if (!controller.signal.aborted) { if (results.length === 1) selectLocation(results[0]); else { setCandidates(results); setSearched(true); } } }
     catch (error) { if (!controller.signal.aborted) setSearchError(message(error)); }
     finally { if (!controller.signal.aborted) setSearching(false); }
   }
 
-  function useMyLocation() {
+  const locateCurrentLocation = useCallback(() => {
     searchRequest.current?.abort(); setSearching(false); setCandidates([]); setSearched(false); setSearchError('');
     if (!navigator.geolocation) { setSearchError('Location is unavailable in this browser. Please search by city or ZIP.'); return; }
     const attempt = ++locationAttempt.current;
@@ -131,7 +136,7 @@ export default function App() {
       if (attempt !== locationAttempt.current) return;
       try {
         const result = await resolveCoordinates(position.coords.latitude, position.coords.longitude);
-        if (attempt === locationAttempt.current) { setCandidates([result]); setSearched(true); }
+        if (attempt === locationAttempt.current) selectLocation(result);
       } catch (error) { if (attempt === locationAttempt.current) setSearchError(`${message(error)} You can also search by city or ZIP.`); }
       finally { if (attempt === locationAttempt.current) setLocating(false); }
     }, error => {
@@ -139,6 +144,21 @@ export default function App() {
       setLocating(false);
       setSearchError(error.code === 1 ? 'Location permission was denied. Search by city or ZIP instead.' : 'We could not find your location. Search by city or ZIP, or try again.');
     }, { enableHighAccuracy: false, timeout: 10_000, maximumAge: 300_000 });
+  }, [selectLocation]);
+
+  useEffect(() => {
+    if (initial.preferences.locationMode === 'geolocation') locateCurrentLocation();
+  }, [initial.preferences.locationMode, locateCurrentLocation]);
+
+  function switchMode(next: LocationMode) {
+    locationAttempt.current++; searchRequest.current?.abort();
+    if (next !== 'favorites') { forecastRequest.current?.abort(); setLoading(false); }
+    setLocating(false); setSearching(false); setCandidates([]); setSearched(false); setSearchError(''); setForecastError('');
+    setFavoritesOpen(next === 'favorites' ? !favoritesOpen : false);
+    setPreferences(current => ({ ...current, locationMode: next, ...(next === 'search' ? { recent: null, searchQuery: '' } : {}) }));
+    if (next === 'search' || next === 'geolocation') { setLocation(null); setForecast(null); setExpanded(null); }
+    if (next === 'search') { setQuery(''); requestAnimationFrame(() => inputRef.current?.focus()); }
+    if (next === 'geolocation') locateCurrentLocation();
   }
 
   function toggleFavorite() {
@@ -154,15 +174,18 @@ export default function App() {
 
     <main>
       <section className="location-panel" aria-label="Choose an observing location">
-        <div className="location-current"><div className="selected-location"><MapPin size={18} /><span>{activeLocation?.name ?? 'Find Your Clear Night'}</span></div>{location && <button className={`icon-button favorite-toggle ${isFavorite ? 'saved' : ''}`} aria-label={isFavorite ? 'Remove current location from favorites' : 'Save current location to favorites'} aria-pressed={isFavorite} onClick={toggleFavorite}><Star size={20} fill={isFavorite ? 'currentColor' : 'none'} /></button>}</div>
-        <form className="search-form" onSubmit={search}>
-          <label className="search-field"><Search size={18} /><span className="sr-only">City, State or ZIP</span><input value={query} onChange={event => setQuery(event.target.value)} placeholder="City, State or ZIP" autoComplete="off" maxLength={100} />{query && <button type="button" className="clear-search" aria-label="Clear search" onClick={() => { setQuery(''); setCandidates([]); setSearched(false); setSearchError(''); searchRequest.current?.abort(); setSearching(false); }}><X size={16} /></button>}</label>
-          <button className="search-submit" disabled={searching} type="submit">{searching ? <LoaderCircle size={18} className="spin" /> : 'Search'}</button>
-          <button className="locate-button" type="button" onClick={useMyLocation} disabled={locating}><LocateFixed size={18} className={locating ? 'spin' : ''} /><span>{locating ? 'Locating…' : 'Use My Location'}</span></button>
+        <form className="location-bar" onSubmit={search}>
+          <div className="location-modes" aria-label="Location Mode">
+            <button type="button" aria-label="Use My Location" title="Use My Location" aria-pressed={mode === 'geolocation'} onClick={() => switchMode('geolocation')}><LocateFixed size={18} className={locating ? 'spin' : ''} /></button>
+            <button type="button" aria-label="Search Locations" title="Search Locations" aria-pressed={mode === 'search'} onClick={() => switchMode('search')}><Search size={18} /></button>
+            <button type="button" aria-label="Favorite Locations" title="Favorite Locations" aria-pressed={mode === 'favorites'} aria-expanded={favoritesOpen} onClick={() => switchMode('favorites')}><List size={18} /></button>
+          </div>
+          {mode === 'search' ? <div className="location-search"><input ref={inputRef} aria-label="City, State or ZIP" value={query} onChange={event => { const value = event.target.value; setQuery(value); setPreferences(current => ({ ...current, searchQuery: value })); searchRequest.current?.abort(); setSearching(false); setCandidates([]); setSearched(false); }} placeholder="City or ZIP" autoComplete="off" maxLength={100} /><button type="submit" aria-label="Search" title="Search" disabled={searching}>{searching ? <LoaderCircle size={17} className="spin" /> : <Search size={17} />}</button></div> : <button className="location-name" type="button" title={activeLocation?.name} onClick={() => mode === 'favorites' ? setFavoritesOpen(open => !open) : locateCurrentLocation()} aria-label={mode === 'favorites' ? 'Choose a Favorite Location' : activeLocation?.name ?? 'Find My Location'}>{locating ? 'Locating…' : activeLocation?.name ?? (mode === 'favorites' ? 'Favorites' : 'My Location')}</button>}
+          <button type="button" className={isFavorite ? 'location-save saved' : 'location-save'} disabled={!location} aria-label={isFavorite ? 'Remove current location from favorites' : 'Save current location to favorites'} aria-pressed={isFavorite} onClick={toggleFavorite}><Star size={19} fill={isFavorite ? 'currentColor' : 'none'} /></button>
         </form>
         <div aria-live="polite">{searchError && <p className="inline-error" role="alert">{searchError}</p>}{searched && !candidates.length && <p className="search-note">No US locations found. Try a nearby city with its state, or a five-digit ZIP.</p>}</div>
         {candidates.length > 0 && <div className="search-results"><p>Choose Your Observing Location</p><ul>{candidates.map(candidate => <li key={candidate.id}><button onClick={() => selectLocation(candidate)}><MapPin size={16} /><span>{candidate.name}</span><span aria-hidden="true">→</span></button></li>)}</ul></div>}
-        {preferences.favorites.length > 0 && <div className="favorites"><span className="favorites-label"><Star size={12} /> Favorites</span>{preferences.favorites.map(item => <span className={`favorite-chip ${location?.id === item.id ? 'active' : ''}`} key={item.id}><button onClick={() => selectLocation(item)}>{item.name}</button><button aria-label={`Remove ${item.name} from favorites`} onClick={() => setPreferences(current => ({ ...current, favorites: current.favorites.filter(fav => fav.id !== item.id) }))}><X size={12} /></button></span>)}</div>}
+        {mode === 'favorites' && favoritesOpen && <div className="search-results favorites-menu">{preferences.favorites.length ? <ul>{preferences.favorites.map(item => <li key={item.id}><button onClick={() => selectLocation(item)}><Star size={16} /><span>{item.name}</span></button></li>)}</ul> : <p>No Saved Locations</p>}</div>}
         {!storageAvailable && <p className="storage-note">Device storage is unavailable. Favorites and display settings will last only for this visit.</p>}
       </section>
 
@@ -190,6 +213,6 @@ export default function App() {
 
       </>}
     </main>
-    <footer className="app-footer"><div><span><a href="https://www.weather.gov/" target="_blank" rel="noreferrer">National Weather Service</a></span>{forecast && <span className="freshness">Fetched {time(forecast.fetchedAt, zone)} · Issued {new Intl.DateTimeFormat('en-US', { timeZone: zone, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(forecast.issuedAt)}</span>}</div><p><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> / <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a></p><div className="footer-bottom">{(preferences.favorites.length > 0 || preferences.recent) && <button onClick={() => setPreferences(current => ({ ...current, favorites: [], recent: null }))}><Trash2 size={12} /> Clear Saved Locations</button>}</div></footer>
+    <footer className="app-footer"><div><span><a href="https://www.weather.gov/" target="_blank" rel="noreferrer">National Weather Service</a></span>{forecast && <span className="freshness">Fetched {time(forecast.fetchedAt, zone)} · Issued {new Intl.DateTimeFormat('en-US', { timeZone: zone, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(forecast.issuedAt)}</span>}</div><p><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> / <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a></p><div className="footer-bottom">{(preferences.favorites.length > 0 || preferences.recent || preferences.searchQuery) && <button onClick={() => { setQuery(''); setPreferences(current => ({ ...current, favorites: [], recent: null, searchQuery: '' })); }}><Trash2 size={12} /> Clear Saved Locations</button>}</div></footer>
   </div>;
 }

@@ -112,3 +112,11 @@ I inspected the current production rows at https://clearnightsky.ailabs.com/ bef
 ## Time-Only Viewing Windows
 
 Lance requested removing repeated calendar dates from viewing ranges. Display only start and end times, including windows crossing midnight; retain the observing-night date in its heading. This supersedes the earlier compact overnight date annotations and separate next-day date beneath the hero time.
+
+## Compact Location Bar
+
+The location panel uses one 46-pixel row: icon mode selectors for Use My Location, Search Locations, and Favorite Locations; a flexible location name or search input; and a persistent favorite toggle at the right. Search submission stays inside the same row. Results, favorites, and errors appear below it. Mode buttons expose labels and pressed state; the favorite toggle is disabled until a location is selected.
+
+Fresh and restored geolocation mode request the device location automatically. Saved Search/Favorites modes restore their recent location. Entering Search clears the active forecast and query and focuses the input. A single result selects automatically; multiple results remain a chooser. Favorites selection closes its chooser. Mode/query preferences persist on the device. Request cancellation and attempt tokens prevent superseded searches, GPS callbacks, and forecasts from replacing newer choices.
+
+I inspected the production location controls before implementation and checked the new local bar at 320, 390, and 1440 pixels. The 320-pixel page measured 305 pixels wide, with the main bar remaining one 46-pixel row. I exercised a ZIP search that selected Madison automatically, a Springfield search with multiple choices, saving a favorite, opening and selecting it, clearing into Search, and the red display. Red Mode recolors selected modes and the saved star. Viewport and regular display were restored. Automated race and persistence checks are maintained separately by QA.

@@ -1,8 +1,9 @@
 import type { Location } from '../domain/types';
 
 const KEY = 'clearnightsky.preferences.v1';
-export interface Preferences { favorites: Location[]; recent: Location | null; redMode: boolean }
-const defaults = (): Preferences => ({ favorites: [], recent: null, redMode: false });
+export type LocationMode = 'geolocation' | 'search' | 'favorites';
+export interface Preferences { favorites: Location[]; recent: Location | null; redMode: boolean; locationMode: LocationMode; searchQuery: string }
+const defaults = (): Preferences => ({ favorites: [], recent: null, redMode: false, locationMode: 'geolocation', searchQuery: '' });
 
 function isLocation(value: unknown): value is Location {
   if (!value || typeof value !== 'object') return false;
@@ -22,10 +23,12 @@ export function readPreferences(): { preferences: Preferences; available: boolea
       favorites: Array.isArray(data.favorites) ? data.favorites.filter(isLocation).slice(0, 20) : [],
       recent: isLocation(data.recent) ? data.recent : null,
       redMode: data.redMode === true,
+      locationMode: data.locationMode === 'search' || data.locationMode === 'favorites' ? data.locationMode : 'geolocation',
+      searchQuery: typeof data.searchQuery === 'string' ? data.searchQuery.slice(0, 100) : '',
     }, available: true };
   } catch { return { preferences: defaults(), available: false }; }
 }
 
 export function savePreferences(preferences: Preferences): boolean {
-  try { localStorage.setItem(KEY, JSON.stringify(preferences)); return true; } catch { return false; }
+  try { localStorage.setItem(KEY, JSON.stringify({ ...preferences, searchQuery: preferences.searchQuery.slice(0, 100) })); return true; } catch { return false; }
 }

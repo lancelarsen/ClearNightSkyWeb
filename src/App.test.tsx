@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, within, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
+import { StrictMode } from 'react';
 import { fetchForecast, resolveCoordinates, searchLocations } from './services/providers';
 import { buildForecast } from './domain/recommendations';
 import type { Forecast, ForecastOutlook, Location, Night, ViewingWindow } from './domain/types';
@@ -21,6 +22,7 @@ function outlook(kind: ViewingWindow['kind'] = 'good'): ForecastOutlook {
 }
 async function choose(name = milwaukee.name) {
   const user = userEvent.setup();
+  await user.click(screen.getByRole('button', { name: 'Search Locations' }));
   await user.type(screen.getByRole('textbox', { name: 'City, State or ZIP' }), 'Wisconsin');
   await user.click(screen.getByRole('button', { name: 'Search' }));
   await user.click(await screen.findByRole('button', { name: new RegExp(name) }));
@@ -38,6 +40,95 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.resetAllMocks(); });
 
 describe('Location and Forecast Interactions', () => {
+  it.each(['search', 'favorites'])('restores remembered %s location without requesting GPS', async locationMode => {
+    const getCurrentPosition = vi.fn();
+    Object.defineProperty(navigator, 'geolocation', { configurable: true, value: { getCurrentPosition } });
+    localStorage.setItem('clearnightsky.preferences.v1', JSON.stringify({ locationMode, recent: milwaukee, favorites: [milwaukee], searchQuery: 'Milwaukee', redMode: false }));
+    render(<App />);
+    await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
+    expect(getCurrentPosition).not.toHaveBeenCalled();
+    expect(fetchForecast).toHaveBeenCalledWith(milwaukee, expect.any(AbortSignal));
+  });
+
+  it('selects a single search match and clears forecast and favorite availability on search mode', async () => {
+    vi.mocked(searchLocations).mockResolvedValue([milwaukee]);
+    render(<App />); const user = userEvent.setup();
+    expect((screen.getByRole('button', { name: 'Save current location to favorites' }) as HTMLButtonElement).disabled).toBe(true);
+    await user.click(screen.getByRole('button', { name: 'Search Locations' }));
+    await user.type(screen.getByRole('textbox'), '53703');
+    await user.click(screen.getByRole('button', { name: 'Search' }));
+    await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
+    expect(screen.queryByText('Choose Your Observing Location')).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Save current location to favorites' }));
+    await user.click(screen.getByRole('button', { name: 'Remove current location from favorites' }));
+    await user.click(screen.getByRole('button', { name: 'Search Locations' }));
+    expect(screen.queryByRole('heading', { name: 'Best Time to Stargaze' })).toBeNull();
+    expect((screen.getByRole('textbox') as HTMLInputElement).value).toBe('');
+    expect((screen.getByRole('button', { name: 'Save current location to favorites' }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('accepts the current GPS callback under StrictMode and ignores the obsolete generation', async () => {
+    const callbacks: PositionCallback[] = [];
+    Object.defineProperty(navigator, 'geolocation', { configurable: true, value: { getCurrentPosition: (success: PositionCallback) => callbacks.push(success) } });
+    render(<StrictMode><App /></StrictMode>);
+    expect(callbacks.length).toBeGreaterThan(1);
+    const position = { coords: { latitude: 43, longitude: -88 } } as GeolocationPosition;
+    await act(async () => { callbacks[0](position); });
+    expect(resolveCoordinates).not.toHaveBeenCalled();
+    await act(async () => { callbacks.at(-1)!(position); });
+    await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
+    expect(resolveCoordinates).toHaveBeenCalledTimes(1);
+  });
+
+  it('ignores delayed coordinate resolution after switching to search', async () => {
+    let resolve!: (location: Location) => void;
+    vi.mocked(resolveCoordinates).mockReturnValue(new Promise(done => { resolve = done; }));
+    Object.defineProperty(navigator, 'geolocation', { configurable: true, value: { getCurrentPosition: (success: PositionCallback) => success({ coords: { latitude: 43, longitude: -88 } } as GeolocationPosition) } });
+    render(<App />); const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Search Locations' }));
+    await act(async () => resolve(milwaukee));
+    expect(fetchForecast).not.toHaveBeenCalled();
+    expect((screen.getByRole('textbox') as HTMLInputElement).value).toBe('');
+  });
+
+  it('ignores an old search response after switching to favorites', async () => {
+    let resolve!: (locations: Location[]) => void;
+    vi.mocked(searchLocations).mockReturnValue(new Promise(done => { resolve = done; }));
+    render(<App />); const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Search Locations' }));
+    await user.type(screen.getByRole('textbox'), 'Madison');
+    await user.click(screen.getByRole('button', { name: 'Search' }));
+    await user.click(screen.getByRole('button', { name: 'Favorite Locations' }));
+    await act(async () => resolve([madison]));
+    expect(fetchForecast).not.toHaveBeenCalled();
+    expect(screen.getByText('No Saved Locations')).toBeTruthy();
+  });
+
+  it('does not restore an old forecast after search mode clears the location', async () => {
+    let resolve!: (value: Forecast) => void;
+    vi.mocked(fetchForecast).mockReturnValue(new Promise(done => { resolve = done; }));
+    render(<App />); const user = await choose();
+    await screen.findByRole('heading', { name: 'Looking for Clear Skies' });
+    await user.click(screen.getByRole('button', { name: 'Search Locations' }));
+    await act(async () => resolve(forecast()));
+    expect(screen.queryByRole('heading', { name: 'Best Time to Stargaze' })).toBeNull();
+    expect(screen.getByRole('heading', { name: /Your Next Night/ })).toBeTruthy();
+  });
+
+  it('closes the favorite chooser and can reselect the same favorite while its forecast is pending', async () => {
+    let resolve!: (value: Forecast) => void;
+    vi.mocked(fetchForecast).mockImplementation(() => new Promise(done => { resolve = done; }));
+    localStorage.setItem('clearnightsky.preferences.v1', JSON.stringify({ locationMode: 'favorites', recent: null, favorites: [milwaukee], redMode: false }));
+    render(<App />); const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Favorite Locations' }));
+    await user.click(screen.getByRole('button', { name: milwaukee.name }));
+    expect(screen.queryByRole('button', { name: milwaukee.name })).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Favorite Locations' }));
+    await user.click(screen.getByRole('button', { name: milwaukee.name }));
+    await act(async () => resolve(forecast()));
+    await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
+  });
+
   it('shows the calculated lunar phase only in the night header, keeping hourly weather', async () => {
     const result = outlook();
     const instant = Date.parse('2024-05-01T11:27:00Z');
@@ -107,6 +198,7 @@ describe('Location and Forecast Interactions', () => {
 
   it('requires candidate confirmation and expands hourly conditions inline', async () => {
     const user = userEvent.setup(); render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Search Locations' }));
     await user.type(screen.getByRole('textbox'), 'Milwaukee, WI');
     await user.click(screen.getByRole('button', { name: 'Search' }));
     const candidate = await screen.findByRole('button', { name: /Milwaukee, Wisconsin/ });
@@ -125,27 +217,25 @@ describe('Location and Forecast Interactions', () => {
     expect(screen.getByText('Darker Hours')).toBeTruthy();
   });
 
-  it('confirms geolocation before loading a forecast', async () => {
+  it('automatically selects fresh geolocation without candidate confirmation', async () => {
     const getCurrentPosition = vi.fn((success: PositionCallback) => success({ coords: { latitude: 43, longitude: -88 } } as GeolocationPosition));
     Object.defineProperty(navigator, 'geolocation', { value: { getCurrentPosition }, configurable: true });
-    render(<App />); const user = userEvent.setup();
-    await user.click(screen.getByRole('button', { name: 'Use My Location' }));
-    const candidate = await screen.findByRole('button', { name: /Milwaukee, Wisconsin/ });
-    expect(resolveCoordinates).toHaveBeenCalledWith(43, -88);
-    expect(fetchForecast).not.toHaveBeenCalled();
-    await user.click(candidate);
+    render(<App />);
     await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
+    expect(resolveCoordinates).toHaveBeenCalledWith(43, -88);
+    expect(fetchForecast).toHaveBeenCalledWith(milwaukee, expect.any(AbortSignal));
+    expect(screen.queryByText('Choose Your Observing Location')).toBeNull();
   });
 
   it.each([[1, /permission was denied/], [2, /could not find your location/]])('preserves search after geolocation error %s', async (code, errorText) => {
     Object.defineProperty(navigator, 'geolocation', { configurable: true, value: { getCurrentPosition: (_: PositionCallback, fail: PositionErrorCallback) => fail({ code } as GeolocationPositionError) } });
-    render(<App />); await userEvent.setup().click(screen.getByRole('button', { name: 'Use My Location' }));
+    render(<App />);
     expect((await screen.findByRole('alert')).textContent).toMatch(errorText);
     await choose(); await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
   });
 
   it('preserves search when geolocation is unsupported', async () => {
-    render(<App />); await userEvent.setup().click(screen.getByRole('button', { name: 'Use My Location' }));
+    render(<App />);
     expect(screen.getByRole('alert').textContent).toMatch(/unavailable in this browser/);
     await choose(); await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
   });
@@ -153,7 +243,7 @@ describe('Location and Forecast Interactions', () => {
   it('explains a coordinate lookup failure and preserves manual search', async () => {
     Object.defineProperty(navigator, 'geolocation', { configurable: true, value: { getCurrentPosition: (success: PositionCallback) => success({ coords: { latitude: 43, longitude: -88 } } as GeolocationPosition) } });
     vi.mocked(resolveCoordinates).mockRejectedValueOnce(new Error('Outside NWS coverage'));
-    render(<App />); await userEvent.setup().click(screen.getByRole('button', { name: 'Use My Location' }));
+    render(<App />);
     expect((await screen.findByRole('alert')).textContent).toMatch(/Outside NWS coverage.*search by city or ZIP/);
     await choose(); await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
   });
@@ -161,11 +251,12 @@ describe('Location and Forecast Interactions', () => {
   it('explains an empty search and clears its query and message', async () => {
     vi.mocked(searchLocations).mockResolvedValueOnce([]);
     render(<App />); const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Search Locations' }));
     await user.type(screen.getByRole('textbox'), '00000');
     await user.click(screen.getByRole('button', { name: 'Search' }));
     await screen.findByText(/No US locations found/);
     expect(fetchForecast).not.toHaveBeenCalled();
-    await user.click(screen.getByRole('button', { name: 'Clear search' }));
+    await user.click(screen.getByRole('button', { name: 'Search Locations' }));
     expect((screen.getByRole('textbox') as HTMLInputElement).value).toBe('');
     expect(screen.queryByText(/No US locations found/)).toBeNull();
   });
@@ -173,6 +264,7 @@ describe('Location and Forecast Interactions', () => {
   it('shows lookup failure and permits another search', async () => {
     vi.mocked(searchLocations).mockRejectedValueOnce(new Error('Lookup unavailable'));
     render(<App />); const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Search Locations' }));
     await user.type(screen.getByRole('textbox'), 'Milwaukee');
     await user.click(screen.getByRole('button', { name: 'Search' }));
     expect((await screen.findByRole('alert')).textContent).toContain('Lookup unavailable');
@@ -211,7 +303,7 @@ describe('Location and Forecast Interactions', () => {
     await screen.findByRole('heading', { name: 'No Good Nights Forecast' });
     expect(screen.getByText(label)).toBeTruthy();
     expect(screen.queryByText('Other Good Nights')).toBeNull();
-    await user.click(screen.getAllByRole('button', { expanded: false })[0]);
+    await user.click(screen.getByRole('button', { name: /Tue, Dec 1/ }));
     expect(screen.getByText(/Below good-night criteria/)).toBeTruthy();
     expect(screen.getByText(kind === 'shorter' ? 'Shorter Clear Window' : 'Less-Clear Alternative', { selector: '.alternative-note strong' })).toBeTruthy();
   });
@@ -239,7 +331,7 @@ describe('Device Preferences', () => {
     const mounted = render(<App />); const user = await choose();
     await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
     await user.click(screen.getByRole('button', { name: 'Save current location to favorites' }));
-    await user.click(screen.getByRole('button', { name: 'Clear search' }));
+    await user.click(screen.getByRole('button', { name: 'Search Locations' }));
     await choose(madison.name);
     await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
     await user.click(screen.getByRole('button', { name: 'Save current location to favorites' }));
@@ -248,15 +340,19 @@ describe('Device Preferences', () => {
     await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
     expect(document.documentElement.dataset.theme).toBe('red');
     expect(screen.getByRole('button', { name: 'Red Mode' }).getAttribute('aria-pressed')).toBe('true');
+    await user.click(screen.getByRole('button', { name: 'Favorite Locations' }));
     await user.click(screen.getByRole('button', { name: milwaukee.name }));
     await waitFor(() => expect(fetchForecast).toHaveBeenLastCalledWith(milwaukee, expect.any(AbortSignal)));
-    await user.click(screen.getByRole('button', { name: `Remove ${madison.name} from favorites` }));
+    await user.click(screen.getByRole('button', { name: 'Choose a Favorite Location' }));
+    await user.click(screen.getByRole('button', { name: madison.name }));
+    await user.click(screen.getByRole('button', { name: 'Remove current location from favorites' }));
     cleanup(); render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Choose a Favorite Location' }));
     expect(screen.queryByRole('button', { name: madison.name })).toBeNull();
     expect(screen.getByRole('button', { name: milwaukee.name })).toBeTruthy();
     await user.click(screen.getByRole('button', { name: 'Clear Saved Locations' }));
     cleanup(); render(<App />);
-    expect(screen.queryByText('Favorites', { exact: true })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Clear Saved Locations' })).toBeNull();
     expect(screen.getByRole('heading', { name: /Your Next Night/ })).toBeTruthy();
   });
 
@@ -267,6 +363,7 @@ describe('Device Preferences', () => {
     await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
     await user.click(screen.getByRole('button', { name: 'Save current location to favorites' }));
     expect(screen.getByText(/last only for this visit/)).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Favorite Locations' }));
     expect(screen.getByRole('button', { name: milwaukee.name })).toBeTruthy();
     await user.click(screen.getByRole('button', { name: 'Red Mode' }));
     expect(document.documentElement.dataset.theme).toBe('red');

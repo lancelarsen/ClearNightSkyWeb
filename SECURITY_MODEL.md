@@ -10,7 +10,7 @@ The application has a React browser client and a same-origin NWS adapter. The ad
 
 Treat geocoding and weather responses as untrusted data. Validate shapes, coordinates, units, and values. Render names and errors as text, not injected HTML. Use HTTPS, constrain external destinations, and review any future proxy for SSRF and abuse limits.
 
-Request browser location only through an explicit user action. Minimize retention and logging. Do not add analytics, accounts, notification permissions, or paid services without resolving their product and privacy implications.
+Following Lance's compact-location-bar request, request browser location automatically when the restored mode is Use My Location (the first-launch default), or when the user selects that mode. Browser permission still controls access; Search and Favorites remain available after denial. Minimize retention and logging. Do not add analytics, accounts, notification permissions, or paid services without resolving their product and privacy implications.
 
 Review dependencies and lockfile changes before release. Publicly visible reference repositories do not automatically establish redistribution rights. Before copying private source or assets into this public repository, verify ownership, license, and intended publication scope; conceptual reference use is sufficient for setup.
 
@@ -22,7 +22,7 @@ The Worker serves only embedded build assets at exact paths. It returns 404 for 
 
 Open-Meteo searches use a fixed HTTPS endpoint with encoded query parameters and a US country filter. Returned country, coordinates, and time zone are validated. NWS forecast shapes, units, and intervals are normalized before calculation. Invalid or missing values never produce a clear-sky recommendation. Displayed provider names and errors use React text interpolation; no provider HTML is inserted.
 
-Browser geolocation starts only from Use My Location. The user then selects the resolved candidate before it becomes the recent location. Coordinates travel to the local adapter and NWS to resolve coverage. Search text travels to Open-Meteo. Selected recent locations and explicit favorites persist in localStorage on the device; no account or cloud synchronization is involved. The application adds no analytics or query logging. The hosting environment may introduce logs and must be reviewed separately.
+Browser geolocation starts automatically in Use My Location mode. A successful resolved location becomes the recent location without another confirmation. A single search match also loads automatically; multiple matches require a selection. This supersedes the earlier explicit-action and mandatory-confirmation flow. Coordinates travel to the local adapter and NWS to resolve coverage. Search text travels to Open-Meteo. Selected recent locations, mode, bounded search text, and explicit favorites persist in localStorage on the device; no account or cloud synchronization is involved. The application adds no analytics or query logging. The hosting environment may introduce logs and must be reviewed separately.
 
 ## Review Evidence and Limits
 
