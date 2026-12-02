@@ -32,6 +32,12 @@ Test forecast intervals with hours, days, mixed durations, gaps, overlaps, offse
 
 Use deterministic fixtures for regression tests and a separately reported live provider smoke test. Confirm astronomical calculations against independently sourced known cases before relying on them.
 
+## Textured Moon Verification
+
+On December 2, QA independently checked six rendering regressions for the textured moon: seven instances have unique clip IDs and local references; new, first-quarter, full, and last-quarter phases retain the calculated geometry; only the phase clip mirrors for waning; and invalid input retains the unknown fallback. Existing App checks continue to require seven night-header moon icons and none in hourly rows. Lint, type checking, all 156 tests across eleven files, and the client/Worker build passed under Node 24. The built Worker serves both the new moon texture and revised Mostly Clear artwork with status 200, WebP content type, and exact source bytes.
+
+Designer reported visual checks of all eight phases at 20, 36, and 96 pixels in normal and red modes, plus the app at 390 and 1440 pixels. QA did not repeat that browser pass. The generated lunar texture is illustrative; phase geometry and accessible labels come from the astronomical calculation. Hosted verification remains part of publication.
+
 ## Install Control Verification
 
 QA added ten component tests for the Add to Home Screen control. They cover manual browser and iPhone/iPad guidance, dismissal focus, standalone detection, display-mode changes, the installed event, one-shot native prompts, pending-state disabling, acceptance, dismissal, prompt failure, and listener cleanup. Acceptance alone keeps the control available; the installed event hides it. Lint, type checking, all 150 tests across ten files, and the client/Worker build passed under Node 24. The added accepted-then-installed assertion also passed in the focused ten-test rerun.

@@ -1,0 +1,2 @@
+.moon-texture { filter: grayscale(1); }
+html[data-theme='red'] .moon-texture { filter: grayscale(1) sepia(1) saturate(6) hue-rotate(315deg) brightness(.7); }
