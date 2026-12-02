@@ -78,6 +78,13 @@ All eight images were individually generated and visually inspected. Their compo
 
 ## Forest Horizon Refinements
 
-Eight [Forest Horizon variations](docs/design/forest-horizon-variations/index.html) refine [tree concept 4](docs/design/app-icon-tree-concepts/04-forest-horizon.png), retaining its broad starry sky, low layered pines, navy rounded square, and silver-blue shading. The [review notes and prompts](docs/design/forest-horizon-variations/README.md) distinguish changes to tree density, depth, edge light, and star placement. All eight images were generated separately and inspected. No final variation is selected or installed.
+Eight [Forest Horizon variations](docs/design/forest-horizon-variations/index.html) refine [tree concept 4](docs/design/app-icon-tree-concepts/04-forest-horizon.png), retaining its broad starry sky, low layered pines, navy rounded square, and silver-blue shading. The [review notes and prompts](docs/design/forest-horizon-variations/README.md) distinguish changes to tree density, depth, edge light, and star placement. All eight images were generated separately and inspected. Lance subsequently selected variation 5, Silver Treeline, as the base for the refinement below; no production asset is installed.
 
 Weather family 8, its modified Clear-star arrangement, and fog 8, Misty Pines, remain selected and unchanged. The new images are app-icon refinements only.
+
+
+## Silver Treeline and Big Dipper Refinement
+
+Lance selected **Forest Horizon variation 5, Silver Treeline**, then requested trees about twice as large and stars arranged as the Big Dipper. The [revised concept](docs/design/silver-treeline-refinement/silver-treeline-big-dipper.png) retains the navy rounded square and silver-blue treatment, with foreground pines extending roughly to the midpoint and seven principal stars forming a four-star bowl and bent three-star handle. [Source, prompt, and inspection notes](docs/design/silver-treeline-refinement/README.md) accompany the image. The revised rendition awaits confirmation; no app asset has been replaced.
+
+Weather style 8 with modified Clear stars and fog 8, Misty Pines, remain selected and unchanged. The Big Dipper in the brand artwork is decorative, not a live sky-position forecast.
