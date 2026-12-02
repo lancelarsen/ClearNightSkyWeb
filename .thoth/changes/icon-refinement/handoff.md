@@ -71,3 +71,5 @@ Phone-row update published as Sites version 6 from bd96cde0a0863db5dd10728ca7129
 ## Time-Only Ranges
 
 Lance requested no repeated calendar dates on time ranges. Coordinator simplified the shared formatter and removed the extra hero date, retaining night headings. The existing after-midnight regression now expects time-only output. QA passed lint, type checking, 106 tests, and build; Designer verified 320px and 1440px views with seven dates retained and no overflow. Worker SHA-256: c3295a670224df2dab3d63ddb273084456c0393839aa059d23e80c6ca727a10a.
+
+Time-only update published as version 7, saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_2d3169acb984819187813fcbbf6ae7b2, deployment appgdep_6b0fa99da5e08191a7f680a204a18735, from ec9d6717fc22959df81d7596854a20cbee4a70cd. Designer verified time-only ranges, no extra hero calendar date, seven retained night headings, and successful forecasts on both public domains.
