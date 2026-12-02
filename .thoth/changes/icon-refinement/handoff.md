@@ -31,3 +31,7 @@ Coordinator opened https://clearnightsky.ailabs.com and verified the spaced titl
 ## Selected Artwork and Fog Follow-Up
 
 Lance selected app icon 2 (Soft Starlight) and weather family 8 (Polar Glow), with option 2's Clear-star arrangement in option 8's styling. The original fog bars were rejected. Actual specialist /root/designer generated and visually reviewed eight separate fog alternatives, preserved their prompts and a responsive gallery under docs/design/fog-concepts, and recorded the selection in DESIGN.md. Fog selection remains pending. Coordinator verified the eight manifest entries and image files, inspected options 3 and 8, and ran git diff --check. These are concept previews; production exports and exact-size checks remain pending. No application source changed or deployment was needed.
+
+## Tree-Focused App Icon Follow-Up
+
+Lance selected fog 8, Misty Pines, and requested eight app-icon variations with more trees and less mountain scenery. Actual specialist /root/designer generated and visually inspected all eight separate images using Soft Starlight as the reference, preserved exact prompts and a gallery in docs/design/app-icon-tree-concepts, and updated DESIGN.md. Coordinator inspected Three Pines and Starlit Canopy, verified all eight manifest files and the gallery HTTP 200 response, and checked the diff. The tree variation remains pending selection. No application source changed; production exports and browser sizing checks remain future work.
