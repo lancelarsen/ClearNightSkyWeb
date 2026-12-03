@@ -165,15 +165,6 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
 .dark-pill { display: inline-flex; align-items: center; gap: 9px; max-width: 100%; margin-top: 27px; padding: 9px 13px; border: 1px solid var(--border); border-radius: 30px; background: var(--surface-muted); color: var(--text); font-size: 13px; line-height: 1.5; }
 .hero-note { max-width: 520px; margin-top: 20px; color: var(--muted); font-size: 13px; line-height: 1.7; }
 .location-time { display: block; margin-top: 22px; color: var(--subtle); font-size: 11px; }
-.other-good { margin-top: 28px; padding: 17px 18px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-raised); }
-.other-label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
-.other-label svg { color: var(--accent); }
-.other-good > div { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 5px; }
-.other-good button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 0; background: transparent; font-size: 13px; text-align: left; }
-.other-good button strong { font-weight: 500; }
-.other-good button span { color: var(--muted); }
-.other-good button svg { color: var(--subtle); }
-.other-good button:hover { color: var(--accent); }
 .no-good h1 { color: var(--text); font-size: clamp(25px, 3.5vw, 36px); }
 .no-good-message { max-width: 520px; margin-top: 13px; color: var(--muted); font-size: 14px; line-height: 1.7; }
 .hero-alternative { display: flex; flex-direction: column; gap: 8px; width: fit-content; max-width: 100%; margin-top: 25px; padding: 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 14px; }
@@ -260,7 +251,6 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
   .recommendation { padding: 29px 42px 25px; }
   .recommendation-topline { margin-bottom: 28px; }
   .recommendation::before { background-size: 100% auto; background-position: center 59%; }
-  .other-good { margin-top: 33px; }
   .section-heading h2 { font-size: 23px; }
   .forecast-section { margin-top: 37px; }
 }
@@ -296,14 +286,6 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
   .good-reason { font-size: 12px; gap: 5px; margin-top: 12px; }
   .reason-clouds { display: block; }
   .dark-pill { margin-top: 24px; gap: 7px; padding: 8px 10px; font-size: 11px; }
-  .other-good { margin-top: 25px; padding: 12px; }
-  .other-good > div { display: flex; flex-direction: column; gap: 0; }
-  .other-good button { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 6px; row-gap: 3px; padding: 9px 0; min-height: 54px; font-size: 12px; width: 100%; }
-  .other-good button + button { border-top: 1px solid var(--border-soft); }
-  .other-good button strong { grid-column: 1; }
-  .other-good button span { grid-column: 1; }
-  .other-good button svg { grid-column: 2; grid-row: 1 / 3; }
-  .other-label { font-size: 12px; }
   .location-time { font-size: 10px; margin-top: 16px; }
   .no-good h1 { font-size: 26px; }
   .no-good-message { font-size: 13px; }
@@ -424,12 +406,6 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
 :root[data-theme='red'] .dark-pill { background: rgb(23 7 8 / 85%); }
 .hero-note { color: var(--text); text-shadow: 0 1px 5px #000; }
 .location-time { color: var(--muted); text-shadow: 0 1px 4px #000; }
-.other-good { margin-top: 0; padding: 13px 17px; background: linear-gradient(180deg, var(--surface-raised), var(--surface)); border-radius: 12px; }
-.other-label { font-size: 16px; }
-.other-label svg { color: var(--text); }
-.other-good > div { margin-left: 30px; }
-.other-good button { min-height: 44px; padding: 5px 0; }
-.other-good button svg { transform: rotate(-90deg); }
 .forecast-section { margin-top: 27px; }
 .section-heading { margin-bottom: 14px; }
 .section-heading h2 { display: flex; align-items: center; gap: 9px; font-size: 23px; }
@@ -482,11 +458,6 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
   .reason-clouds { font-size: 11px; }
   .dark-pill { margin-top: 30px; font-size: 12px; padding: 8px 11px; }
   .location-time { font-size: 10px; margin-top: 19px; }
-  .other-good { padding: 12px 14px; }
-  .other-label { font-size: 16px; }
-  .other-good > div { margin-left: 30px; }
-  .other-good button { display: flex; flex-wrap: wrap; gap: 5px 9px; min-height: 44px; padding: 5px 0; font-size: 12px; }
-  .other-good button svg { margin-left: auto; }
   .section-heading h2 { font-size: 22px; }
   .section-heading p { font-size: 11px; }
   .forecast-list { gap: 7px; }

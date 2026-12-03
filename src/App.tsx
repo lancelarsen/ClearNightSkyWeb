@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CalendarDays, ChevronDown, Compass, List, LoaderCircle, LocateFixed, MapPin, Moon, RefreshCw, Search, Sparkles, Star, Thermometer, Trash2, Wind } from 'lucide-react';
+import { ChevronDown, Compass, List, LoaderCircle, LocateFixed, MapPin, Moon, RefreshCw, Search, Sparkles, Star, Thermometer, Trash2, Wind } from 'lucide-react';
 import type { Forecast, Location, Night, ViewingWindow } from './domain/types';
 import { buildForecast } from './domain/recommendations';
 import { MoonPhaseIcon } from './components/MoonPhaseIcon';
@@ -105,7 +105,6 @@ export default function App() {
   const best = outlook?.bestWindow;
   const bestNight = outlook?.nights.find(night => night.date === best?.nightDate);
   const darker = bestNight?.darkerWindows[0];
-  const otherGood = outlook?.goodNights.filter(night => night.date !== bestNight?.date) ?? [];
   const activeLocation = forecast?.location ?? location;
   const isFavorite = !!location && preferences.favorites.some(item => item.id === location.id);
   const stale = !!forecast && clock - forecast.fetchedAt > 30 * 60_000;
@@ -204,7 +203,6 @@ export default function App() {
 
         </section>
 
-          {otherGood.length > 0 && <div className="other-good"><span className="other-label"><CalendarDays size={22} /> Other Good Nights</span><div>{otherGood.map(night => <button key={night.date} onClick={() => { setExpanded(night.date); document.getElementById(`row-${night.date}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}><strong>{day(night, zone)}</strong><span>{windowText(night.bestWindow!, zone)}</span><ChevronDown size={15} /></button>)}</div></div>}
 
         <section className="forecast-section" aria-labelledby="forecast-title">
           <h2 id="forecast-title" className="sr-only">Nightly Forecast</h2>

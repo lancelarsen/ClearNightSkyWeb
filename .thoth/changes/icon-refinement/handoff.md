@@ -117,3 +117,9 @@ Designer compared the selected production reference and local rendering at 320, 
 QA found no blockers: lint, type checking, all 156 tests, and the build pass. Existing tests cover expansion and content; Designer's actual-browser checks cover layout. Final Worker SHA-256: b818b034a907fddaf27dedcca15d1884b8388867541dda0214f7be0d007ed2ee.
 
 Published single-row layout as version 12 from b0b70b5c2840093b92f8b7faa855c0b67b5426eb. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_fad40bff975481918f8659d537867dd4; deployment appgdep_6b10e37bc5408191b0e860eef57d6d9e succeeded. Coordinator verified the live custom-domain forecast at 390 pixels: seven 54-pixel headers, one grid row each, no horizontal page overflow, complete dates/badges/times, and functioning expansion toggle. Both origins serve build d3fc818f208a5e18f64d5b83ea4bad5badff9e340eb77bededf5fb8348966cab. Viewport was restored after verification.
+
+## Remove Other Good Nights Panel
+
+Lance requested removing the separate Other Good Nights panel. Coordinator removed its markup, unused derived list/icon import, and dedicated styles. Every forecast night and its Best/Good badge remains in the main list. Designer compared the existing production reference with the resulting local 390- and 1440-pixel layouts: the hero flows directly into the forecast with balanced spacing, no empty panel gap, and all seven nights retained. No data or hosting behavior changed.
+
+QA verified lint, type checking, all 156 tests, and the final build. Worker SHA-256: 0db0b68ef1b066b902069af9a24077b49a27dd9da8eb60544002fc808a56d464. Gatekeeper source review found no operational concern.
