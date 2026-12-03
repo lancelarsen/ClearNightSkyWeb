@@ -2,6 +2,16 @@
 
 Owner: Designer.
 
+## Selected Forecast Table Direction
+
+Lance selected [concept 4, Night Cards](docs/design/forecast-table-concepts/04-night-cards.png), as the forecast-table refinement base. Keep each observing night in its own rounded, oval-outline card. Give the day/date and hourly header strip the same outline and rounded treatment. Each cloud-percentage, temperature, and wind lane forms a continuous bar: only the outer left and right ends curve, while internal segment boundaries stay square and flush. Preserve independently merged adjacent equal values, the leading Moon/day/date, astronomical-night boundaries, and mobile horizontal scrolling.
+
+Remove the visible "Seven-Night Forecast" heading from desktop and mobile previews; the follow-up concerns the heading and does not change the forecast horizon.
+
+Lance then selected the top layout from [concept 5, Observatory Ledger](docs/design/forecast-table-concepts/05-observatory-ledger.png): a compact starry mountain strip with brand, location, and Best Time to Stargaze together on desktop; on mobile, a brand row, location below, and a full-width recommendation card. Combine this header with the refined Night Cards table. This expressly revises the previously preserved large hero layout for the concept. The existing production icon remains the approved artwork; incidental generated glyphs are not a separate icon selection.
+
+This selection authorizes a revised visual preview. Production implementation remains pending. Retain location functionality and the recommendation information when implementing the selected layout.
+
 ## Reference Language
 
 Use the mobile React app's location search and forecast page as the closest web reference, with the original Vite forecast grid for detailed night rows and cloud-cover legend. The desktop app is a secondary reference for the dark palette and dense forecast presentation. See [References](REFERENCES.md).
