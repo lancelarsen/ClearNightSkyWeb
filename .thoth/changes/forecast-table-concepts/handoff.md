@@ -1,0 +1,35 @@
+# Forecast Table Concepts
+
+## Requested Outcome
+
+On December 2, 2026, Lance requested eight UI concepts for the new ClearNightSky website. Combine the older desktop app's full-table structure, the older website's colored cloud-percentage boxes, and the new website's weather information. This request authorizes concept exploration, not production implementation.
+
+Each observing night begins with its Moon phase and day/date. Its cloud-percentage row sits above a temperature bar and a wind bar. Adjacent matching values can merge independently in all three tracks. Omit weather, temperature, and wind icons. Retain the Moon image. Mobile may scroll horizontally.
+
+## Established Constraints
+
+- Preserve the surrounding Moonlit Horizon navy, slate, and silver visual language. The table styling is open for selection.
+- Show astronomical night, bounded by astronomical dusk and dawn, rather than sunset and sunrise. The Sun's geometric center is 18 degrees below the horizon at these boundaries. [NWS Twilight Definitions](https://www.weather.gov/fsd/twilight) supports the terminology.
+- Current src/domain/astronomy.ts already computes solar crossings at -18 degrees. Night.darkIntervals and row.isDark are available in the domain model; current expanded rows already filter by isDark.
+- Keep clock times aligned across nights. Individual dark boundaries may differ; clip each night's available cells to its own interval. Show exact boundary times without inventing whole hours of darkness.
+- Proposed merging rule: join contiguous equal displayed values for each metric, preserve their combined time span, and never merge across missing data or outside darkness. Crossing midnight alone does not break an otherwise contiguous segment.
+- Proposed mobile behavior: sticky Moon/day/date column, horizontally scrollable forecast tracks, and a clear scroll affordance. Distinguish cloud amount from a guarantee of telescope quality.
+- Sample dates, phases, weather, and times in generated images are illustrative.
+
+## Responsibilities and Evidence
+
+Coordinator inspected current design guidance, astronomy/domain contracts, current hourly rendering, and the clean Git working tree. The separately delegated /root/designer owns eight numbered and named concept images under docs/design/forecast-table-concepts, reference inspection, image inspection, and a recommendation. No app-source changes are assigned.
+
+Acceptance requires eight separate inspectable images, each with a desktop table and mobile treatment, consistent representative content, Moon/day/date at the front, colored cloud percentages, merged temperature/wind spans, no other forecast icons, and astronomical-night boundaries. Each image must be inspected for material omissions. Generated concepts are not working UI or proof of responsive/accessibility acceptance.
+
+## Completed Concept Evidence
+
+Designer generated eight separate desktop/mobile images plus two targeted corrections with the built-in image tool, inspected all final images, and saved them in [the concept gallery](../../../docs/design/forecast-table-concepts/index.html). [Prompts and review notes](../../../docs/design/forecast-table-concepts/README.md) record provenance and limitations. Coordinator also viewed all eight final alternatives and inspected both live reference websites. The gallery returned HTTP 200 and was opened and visually checked in the in-app browser at http://127.0.0.1:5174/docs/design/forecast-table-concepts/index.html.
+
+The gallery provides eight numbered cards with full-size image links. Designer recommends 3, Quiet Outlines, or 8, Silver Horizon, with 7's darkness rails as an optional combination. No selection is recorded. Four sample nights keep each image legible; the intended implemented table still covers seven nights. Generated headers and brand marks are incidental rather than proposed replacements for approved production artwork.
+
+No production source changed. Application tests and deployment are not applicable to these image and documentation artifacts. Git diff whitespace checks passed; local gallery image links and source records were inspected.
+
+## Next Step
+
+Present all eight concepts and ask Lance which option or combination he prefers. Record selection before implementation. Preserve the existing recommendation hierarchy unless Lance explicitly changes it. Production implementation, tests, and deployment are outside this concept request.

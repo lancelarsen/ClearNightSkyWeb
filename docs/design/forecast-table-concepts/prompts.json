@@ -1,0 +1,64 @@
+{
+  "provider": "Built-in image_gen",
+  "basePrompt": "Use case: ui-mockup. Generate ONE high-fidelity polished UI concept presentation sheet, landscape 1536x1024 or larger. Two views on same sheet: a LARGE DESKTOP forecast table occupying about 76% width on left, and a narrow PHONE viewport on right showing the SAME horizontally scrollable table with moon/day/date frozen at left and the next hourly columns clipped at right. This is one option, not a collage of other options. Crisp highly legible typography, realistic professional web product design.\nExisting app: Clear Night Sky. Preserve Moonlit Horizon language: almost-black navy #0a0e1a backdrop, dark slate surfaces, cool silver text, restrained starry mountain silhouette only in a shallow header. Small 'Clear Night Sky' brand top, compact location strip 'Middleton, WI', small 'Best Time to Stargaze' recommendation strip 'Monday • 9 PM to 2 AM', then table dominates. No giant hero art. Add concept title top outside UI and 'Illustrative Data' unobtrusively.\nTable title 'Seven-Night Forecast'. Show four representative nights clearly at generous readable size (preview of seven-night table), with DAY / DATE and one small realistic Moon phase disk at the far LEFT of EACH night group. Dates 'Wed Dec 2', 'Thu Dec 3', 'Fri Dec 4', 'Sat Dec 5'. No weather icons, no cloud icons, no thermometer, no wind arrows, no decorative data icons. Moon phase is the only icon in the table.\nEach night group has EXACTLY THREE stacked horizontal data lanes labeled 'Cloud', 'Temp', 'Wind'. CLOUD lane uses colored percentage boxes; TEMP lane below uses bars labeled degrees Fahrenheit; WIND lane below uses bars labeled mph. One SHARED hourly time axis across every night. Display astronomical night ONLY, evening astronomical dusk through morning astronomical dawn (Sun below -18 degrees), not sunset/sunrise. Sample shared axis '6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM', '12 AM', '1 AM', '2 AM', '3 AM', '4 AM', '5 AM', '6 AM'. Small precise per-night caption 'Dark 6:02 PM to 5:38 AM' (illustrative). First/last cells clip at boundaries; inactive slivers neutral. After-midnight hours belong to preceding evening row.\nCRITICAL MERGING: adjacent equal values merge HORIZONTALLY within EACH metric, independently; one numeric label centered across the whole merged span; no duplicate equal-value cells. Keep time alignment exact. Sample first night cloud: 60% for 6-8 PM (merged 2-hour red block), 30% for 8-10 PM (merged orange block), 10% for 10 PM-2 AM (merged wide green block), 20% for 2-4 AM (amber), 40% for 4-6 AM (orange). First night temp: 42°F 6-9 PM, 40°F 9PM-12AM, 38°F 12-3AM, 36°F 3-6AM. Wind: 6 mph 6-10PM, 4 mph 10PM-2AM, 3 mph 2-6AM. Other nights show varied repeated runs: Thu mostly red 80%/65%/45%, Fri amber30% then green10%/5%, Sat green5% then amber20%/35%. Ensure temperature and wind bars have DIFFERENT merge boundaries from cloud and remain aligned under same hours.\nMobile preview: real narrow viewport, not squashed entire table. Fixed left column moon/day/date; visible portion of hourly columns with horizontal scroll cue. Readable touch-scale numbers. Supporting labels compact. Preserve clear percentages, °F and mph. No gradients that imply unobserved values; no charts replacing required bars; no sun or sunset symbols; no extra metrics. This is visual concept artwork, not scientific factual forecast.",
+  "concepts": [
+    {
+      "slug": "01-lunar-matrix",
+      "title": "1. Lunar Matrix",
+      "direction": "Classic refined rounded-square colored cloud cells with gently tinted green/amber/orange/red backgrounds, flat matte surfaces and clean small gaps. Merged cells become rounded rectangles. Temperature and wind are slimmer neutral slate bars. Every night is a single unified row group, clear fine separators.",
+      "source": "C:\\Users\\lance\\.codex\\generated_images\\01a23a3d-8ab8-7910-8b8d-613cbe3751ab\\exec-dbd2281d-b1ec-47c6-afbb-10ae6a8f6fed.png"
+    },
+    {
+      "slug": "02-continuous-ribbons",
+      "title": "2. Continuous Ribbons",
+      "direction": "Cloud data forms a seamless ribbon of colored segments with precise boundaries; adjacent identical values merge as one continuous colored block. Temperature and wind are thin full-width segmented bands immediately beneath cloud, with one centered number per run. Minimal gaps, connected geometry, long color ribbons are the main visual distinction.",
+      "source": "C:\\Users\\lance\\.codex\\generated_images\\01a23a3d-8ab8-7910-8b8d-613cbe3751ab\\exec-bd05c93d-d40b-4c61-96d8-e647541dd49a.png"
+    },
+    {
+      "slug": "03-quiet-outlines",
+      "title": "3. Quiet Outlines",
+      "direction": "Elegant dark cells with vivid but restrained thin colored outlines and colored percentage numerals, almost no color fill. Identical runs merge as long outlined rectangles. Temp and wind are restrained silver baseline bars with faint slate fills. Quietest low-glare option, crisp high-contrast text.",
+      "source": "C:\\Users\\lance\\.codex\\generated_images\\01a23a3d-8ab8-7910-8b8d-613cbe3751ab\\exec-ba0cf5d1-b85d-43d3-ab04-d2df4a24a2a9.png"
+    },
+    {
+      "slug": "04-night-cards",
+      "title": "4. Night Cards",
+      "direction": "Each observing night is a distinct rounded slate card containing moon/day/date on the left and a three-lane mini-table on the right, sharing the same global hourly axis across cards. More vertical breathing room between cards; bright muted-color cloud tiles and slimmer inset temp/wind tracks. No accordion or hidden data.",
+      "source": "C:\\Users\\lance\\.codex\\generated_images\\01a23a3d-8ab8-7910-8b8d-613cbe3751ab\\exec-80b0f3be-f91e-42be-b0f9-0122adb7daf0.png"
+    },
+    {
+      "slug": "05-observatory-ledger",
+      "title": "5. Observatory Ledger",
+      "direction": "Dense technical table with square corners, subtle exact gridlines, alternating deep slate night groups, tabular numeric typography and tiny uppercase metric labels. Bold cloud% on muted solid color rectangles, equal values merged across grid columns. Slim temperature and wind rows in neutral grayscale. Precise sophisticated observatory instrumentation, not neon gaming.",
+      "source": "C:\\Users\\lance\\.codex\\generated_images\\01a23a3d-8ab8-7910-8b8d-613cbe3751ab\\exec-02a5368a-1961-4068-bea6-d8d45864f9b8.png"
+    },
+    {
+      "slug": "06-floating-tiles",
+      "title": "6. Floating Tiles",
+      "direction": "Airier rows with softly lifted rectangular cloud tiles, subtle shadows and lightly rounded edges. Large readable cloud percentages, thin connecting temperature and wind bars beneath. Moon/day/date spacious anchored left. Equal values form wider tiles, fewer visual rules. Premium polished slate dashboard without excessive gloss.",
+      "source": "C:\\Users\\lance\\.codex\\generated_images\\01a23a3d-8ab8-7910-8b8d-613cbe3751ab\\exec-da202894-e8f1-4417-823b-a97163fb0825.png"
+    },
+    {
+      "slug": "07-dark-window-tracks",
+      "title": "7. Dark Window Tracks",
+      "direction": "Precise timeline-led table: slim silver astronomical-night boundary rails, partial first/last dark-hour cells visibly clipped to actual dusk/dawn with neutral outside-night edge areas. Colored cloud tracks and compact gray temp/wind bands share one time scale. Moon/day/date in fixed left rail. Make exact darkness range easiest to read with restrained compact boundary annotations.",
+      "source": "C:\\Users\\lance\\.codex\\generated_images\\01a23a3d-8ab8-7910-8b8d-613cbe3751ab\\exec-9e132d66-296e-4a83-8b17-08e61cc18f16.png"
+    },
+    {
+      "slug": "08-silver-horizon",
+      "title": "8. Silver Horizon",
+      "direction": "Balanced polished integrated table: broad rounded muted-color cloud segments with crisp white percentages; slim silver-blue temperature bars and charcoal wind bars beneath; subtle alternating row shading, fine vertical hourly ticks but no heavy grid. Compact Moon and day/date rail with fine separators. Clear spatial hierarchy, most cohesive with mountain-and-stars Moonlit Horizon branding.",
+      "source": "C:\\Users\\lance\\.codex\\generated_images\\01a23a3d-8ab8-7910-8b8d-613cbe3751ab\\exec-85ded502-de1c-4645-a13c-804eab27bb3b.png"
+    }
+  ],
+  "edits": [
+    {
+      "concept": 1,
+      "change": "Changed first night's rightmost duplicate 38°F to 36°F."
+    },
+    {
+      "concept": 8,
+      "change": "Merged Thursday's adjacent 38°F temperature bars into one run."
+    }
+  ]
+}
