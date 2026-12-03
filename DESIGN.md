@@ -8,6 +8,8 @@ Lance selected [concept 4, Night Cards](docs/design/forecast-table-concepts/04-n
 
 Remove the visible "Seven-Night Forecast" heading from desktop and mobile previews; the follow-up concerns the heading and does not change the forecast horizon.
 
+Lance prefers the original Night Cards concept's subtle outlines over the bright white borders in the first combined refinement. Use thin, muted slate-gray outlines on night cards and the matching time header. Preserve the selected shapes, compact header, and end-only bar rounding; soften border contrast rather than restoring superseded layout details.
+
 Lance then selected the top layout from [concept 5, Observatory Ledger](docs/design/forecast-table-concepts/05-observatory-ledger.png): a compact starry mountain strip with brand, location, and Best Time to Stargaze together on desktop; on mobile, a brand row, location below, and a full-width recommendation card. Combine this header with the refined Night Cards table. This expressly revises the previously preserved large hero layout for the concept. The existing production icon remains the approved artwork; incidental generated glyphs are not a separate icon selection.
 
 This selection authorizes a revised visual preview. Production implementation remains pending. Retain location functionality and the recommendation information when implementing the selected layout.
