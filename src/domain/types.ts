@@ -13,6 +13,8 @@ export interface WeatherInterval extends TimeInterval {
   cloudCover: number | null
   temperatureC: number | null
   windSpeedKmh: number | null
+  /** Probability of precipitation, 0..100. Absent legacy inputs mean unknown. */
+  precipitationProbability?: number | null
 }
 
 export interface Forecast {
@@ -50,10 +52,16 @@ export interface ViewingWindow extends TimeInterval {
 
 export type DarknessStatus = 'normal' | 'continuous' | 'none' | 'unavailable'
 
-export interface Night extends TimeInterval {
+export interface MoonHorizonInterval extends TimeInterval { aboveHorizon: boolean | null }
+export interface MoonEvent { time: number; type: 'rise' | 'set' }
+export interface MoonTimeline { moonHorizonIntervals: MoonHorizonInterval[]; moonEvents: MoonEvent[] }
+
+export interface Night extends TimeInterval, MoonTimeline {
   /** Observing-location evening date, YYYY-MM-DD. */
   date: string
   darkness: DarknessStatus
+  /** Full astronomical darkness before elapsed-time clipping; absent in legacy inputs. */
+  astronomicalDarkIntervals?: TimeInterval[]
   darkIntervals: TimeInterval[]
   rows: ForecastRow[]
   windows: ViewingWindow[]

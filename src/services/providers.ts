@@ -79,7 +79,10 @@ export function normalizeForecast(input: unknown, location: Location, fetchedAt 
   const p = record(record(input).properties)
   const issuedAt = typeof p.updateTime === 'string' && /T.*(?:Z|[+-]\d{2}:\d{2})$/.test(p.updateTime) ? Date.parse(p.updateTime) : NaN
   if (!Number.isFinite(issuedAt)) throw new Error('The forecast issue time is unavailable.')
-  const intervals = combineWeatherSeries(series(p.skyCover, 'cloud'), series(p.temperature, 'temperature'), series(p.windSpeed, 'wind'))
+  // This supporting track may be absent or malformed without losing the sky forecast.
+  let precipitation: ValueInterval[] = []
+  try { precipitation = series(p.probabilityOfPrecipitation, 'cloud') } catch { /* Display unknown. */ }
+  const intervals = combineWeatherSeries(series(p.skyCover, 'cloud'), series(p.temperature, 'temperature'), series(p.windSpeed, 'wind'), precipitation)
   if (!intervals.length) throw new Error('NWS has no cloud-cover forecast for this location yet. Please try again later.')
   return { location, intervals, issuedAt, fetchedAt, source: 'NWS' }
 }

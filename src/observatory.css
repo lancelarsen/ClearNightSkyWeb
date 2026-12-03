@@ -1,0 +1,51 @@
+.app-shell { width: min(100% - 40px, 1440px); max-width: 1440px; }
+.observatory-header.app-header { display: grid; grid-template-columns: auto minmax(280px, 1fr) minmax(320px, 1.2fr) auto; align-items: center; gap: 22px; margin-top: 24px; padding: 28px 24px; border: 1px solid var(--border-soft); border-radius: 20px; overflow: visible; }
+.observatory-header.hero-landscape::before, .observatory-header.hero-landscape::after { border-radius: inherit; }
+.observatory-header.hero-landscape::before { background-position: center 42%; }
+.observatory-header.hero-landscape::after { background: linear-gradient(180deg, rgb(8 14 22 / 30%), var(--canvas)); }
+.observatory-header .brand { font-size: clamp(21px, 2vw, 29px); grid-column: 1; }
+.observatory-header .mode-toggle { grid-column: 4; grid-row: 1; padding-inline: 10px; }
+.observatory-header .mode-toggle > span:not(.switch) { display: none; }
+.observatory-header .location-panel { grid-column: 2; grid-row: 1; min-width: 0; margin: 0; }
+.observatory-header .location-bar { min-width: 0; }
+.observatory-header .search-results { position: absolute; inset: 100% 0 auto; box-shadow: 0 14px 32px #0008; }
+.observatory-header .compact-recommendation { grid-column: 3; grid-row: 1; min-width: 0; min-height: 0; position: relative; padding: 12px 40px 12px 16px; border: 1px solid var(--border); border-radius: 12px; background: color-mix(in srgb, var(--surface-raised) 85%, transparent); }
+.compact-recommendation .recommendation-topline { top: 8px; right: 8px; }
+.compact-recommendation h1 { font-size: 12px; font-weight: 650; letter-spacing: .05em; padding: 0; color: var(--muted); }
+.compact-recommendation .best-summary { margin-top: 5px; font-size: 18px; line-height: 1.4; font-weight: 650; }
+.compact-recommendation .best-date, .compact-recommendation .best-time { margin: 0; font-size: inherit; letter-spacing: -.02em; }
+.compact-recommendation .good-reason { font-size: 11px; margin-top: 4px; color: var(--muted); text-shadow: none; }
+.compact-recommendation .dark-pill { margin-top: 6px; padding: 0; border: 0; border-radius: 0; background: none; font-size: 11px; }
+.compact-recommendation .no-good-message, .compact-recommendation .hero-note { font-size: 12px; margin-top: 7px; }
+.compact-recommendation .hero-alternative { margin-top: 10px; padding: 0; font-size: 12px; }
+.compact-recommendation .hero-alternative strong { font-size: 13px; }
+.observatory-header:not(:has(.compact-recommendation)) { grid-template-columns: auto minmax(280px, 1fr) auto; }
+.observatory-header:not(:has(.compact-recommendation)) .mode-toggle { grid-column: 3; }
+:root[data-theme='red'] .observatory-header.hero-landscape::after { background: linear-gradient(180deg, rgb(18 3 4 / 40%), var(--canvas)); }
+@media (max-width: 1150px) {
+  .observatory-header.app-header { grid-template-columns: auto minmax(260px, 1fr) auto; gap: 16px; }
+  .observatory-header .mode-toggle { grid-column: 3; }
+  .observatory-header .compact-recommendation { grid-column: 1 / -1; grid-row: 2; }
+  .compact-recommendation .best-summary { font-size: 20px; }
+}
+@media (max-width: 650px) {
+  .app-shell { width: calc(100% - 24px); }
+  .observatory-header.app-header, .observatory-header:not(:has(.compact-recommendation)) { grid-template-columns: minmax(0, 1fr) auto; gap: 14px; margin: 12px 0 0; padding: 18px 12px; border-radius: 16px; }
+  .observatory-header .brand { font-size: 23px; gap: 7px; }
+  .observatory-header .mode-toggle, .observatory-header:not(:has(.compact-recommendation)) .mode-toggle { grid-column: 2; }
+  .observatory-header .mode-toggle .switch { display: none; }
+  .observatory-header .location-panel { grid-column: 1 / -1; grid-row: 2; }
+  .observatory-header .compact-recommendation { grid-column: 1 / -1; grid-row: 3; padding: 12px 34px 12px 12px; }
+  .compact-recommendation .best-summary { font-size: 17px; }
+  .compact-recommendation .best-date { display: block; }
+  .compact-recommendation .best-summary > span[aria-hidden] { display: none; }
+  .forecast-section { margin-top: 18px; }
+}
+@media (max-width: 360px) {
+  .observatory-header .brand { font-size: 19px; }
+  .observatory-header .brand-icon { width: 28px; height: 28px; }
+  .observatory-header.app-header { padding-inline: 9px; gap: 10px; }
+}
+.observatory-header.app-header { z-index: 5; }
+.observatory-header .mode-toggle { min-width: 44px; }
+.observatory-header .mode-toggle > svg { display: block; }

@@ -1,6 +1,6 @@
 import { astronomy, type AstronomyProvider } from './astronomy'
 import { addCalendarDays, HOUR, localDate, MINUTE, nightBounds, observingDate } from './time'
-import type { Forecast, ForecastOutlook, ForecastRow, Night, TimeInterval, ViewingWindow, WeatherInterval } from './types'
+import type { Forecast, ForecastOutlook, ForecastRow, MoonTimeline, Night, TimeInterval, ViewingWindow, WeatherInterval } from './types'
 
 export const RECOMMENDATION_RULES = {
   minimumMinutes: 120,
@@ -12,13 +12,13 @@ export const RECOMMENDATION_RULES = {
   moonlightWeight: 10,
 } as const
 
-function validNumber(value: number | null, min = -Infinity, max = Infinity): number | null {
-  return value !== null && Number.isFinite(value) && value >= min && value <= max ? value : null
+function validNumber(value: number | null | undefined, min = -Infinity, max = Infinity): number | null {
+  return typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max ? value : null
 }
 
 function weatherAt(intervals: readonly WeatherInterval[], instant: number): Omit<WeatherInterval, 'start' | 'end'> {
   const active = intervals.filter(item => item.start <= instant && instant < item.end)
-  const consistent = (key: 'cloudCover' | 'temperatureC' | 'windSpeedKmh', min?: number, max?: number) => {
+  const consistent = (key: 'cloudCover' | 'temperatureC' | 'windSpeedKmh' | 'precipitationProbability', min?: number, max?: number) => {
     if (!active.length) return null
     const values = active.map(item => validNumber(item[key], min, max))
     return values.every(value => value === values[0]) ? values[0] : null
@@ -27,6 +27,7 @@ function weatherAt(intervals: readonly WeatherInterval[], instant: number): Omit
     cloudCover: consistent('cloudCover', 0, 100),
     temperatureC: consistent('temperatureC'),
     windSpeedKmh: consistent('windSpeedKmh', 0),
+    precipitationProbability: consistent('precipitationProbability', 0, 100),
   }
 }
 
@@ -126,8 +127,10 @@ export function buildForecast(forecast: Forecast, now = Date.now(), sky: Astrono
     const coverage = available === 0 ? 'missing' : expected > 0 && available >= expected - 1 ? 'complete' : 'partial'
     let moonIllumination: number | null = null
     try { moonIllumination = validNumber(sky.moon(location, (bounds.start + bounds.end) / 2).illumination, 0, 1) } catch { /* Display unknown. */ }
-    return { date, ...bounds, darkness: dark.status, darkIntervals, rows, windows, darkerWindows,
-      bestWindow: windows[0] ?? null, alternatives, coverage, moonIllumination }
+    let moonTimeline: MoonTimeline = { moonHorizonIntervals: [{ ...bounds, aboveHorizon: null }], moonEvents: [] }
+    try { if (sky.moonTimeline) moonTimeline = sky.moonTimeline(location, bounds) } catch { /* Keep unknown timeline. */ }
+    return { date, ...bounds, darkness: dark.status, astronomicalDarkIntervals: dark.intervals, darkIntervals, rows, windows, darkerWindows,
+      bestWindow: windows[0] ?? null, alternatives, coverage, moonIllumination, ...moonTimeline }
   })
   const allWindows = nights.flatMap(night => night.windows).sort(compareWindows)
   return { nights, bestWindow: allWindows[0] ?? null, goodNights: nights.filter(night => night.windows.length > 0),

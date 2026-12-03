@@ -39,3 +39,23 @@ Designer generated the combined refinement through image edits. Both Designer an
 Lance then preferred the original concept's subtle outlines. Designer generated and inspected 04-night-cards-subtle-outlines.png, softening the outer panel, time header, and night card borders to thin muted slate-gray. Coordinator inspected the final image and confirmed the previous layout and end-only bar curves remain. This is the latest preview; subtle-outlines-notes.md preserves the prompt and source. Production source remains unchanged.
 
 Lance subsequently approved adding Precip and Moon lanes. The latest preview is 04-night-cards-precip-moon.png. Designer and Coordinator inspected all five tracks on desktop/mobile: Cloud, Temp, Wind, merged precipitation probability, and a dark/silver Moon horizon timeline with rise labels. The sample nights show moonrise within darkness; no moonset is invented within those windows. Precise time-to-pixel alignment and Moon phases remain illustrative. precip-moon-notes.md records prompts and review. Actual precipitation/provider and Moon-event presentation implementation remains pending, with no production source changes in this design turn.
+
+
+## Authorized Implementation, December 3
+
+Lance approved implementing the latest five-track composite in the new website. The active work replaces the large forecast hero and disclosure rows with the compact Observatory header and always-visible Night Cards, preserving the existing brand, location controls, recommendation rules, error/loading states, red mode, and seven-night horizon.
+
+Coordinator inspected the live custom domain at desktop and 390px before editing. Relevant delegated identities are /root/designer (ForecastTable component/CSS), /root/architect (precipitation and independent Moon horizon contracts plus tests), and /root/qa (component regression and acceptance tests). Coordinator owns App/header integration and publication. Source ownership is disjoint; shared contract names are coordinated directly. The host delegation is observed, not inferred from role labels.
+
+Acceptance: seven cards and five aligned tracks; independent merging of equal displayed values without bridging missing data; exact astronomical darkness clipping; real in-window Moon events independent of weather coverage; no forecast weather icons; subtle outlined cards and header; sticky leading day/phase with accessible mobile horizontal scrolling. Preserve no-good, partial, stale, retry, location and favorites behavior. Run lint, type checking, meaningful tests, production build, and real desktop/390/320 browser checks against the selected composite. Publish only after resolving required findings. This section records planned checks, not results.
+
+
+## Implementation Acceptance
+
+The five-track table and compact header are implemented. Architect added NWS precipitation probability, a Moon horizon timeline independent of weather coverage, and full astronomical boundaries distinct from remaining forecast hours. The existing recommendation ranking is unchanged. Designer implemented the new table/CSS, including merged values, pinned labels, DST row clocks, exact endpoint labels, subtle outlines, and red-mode styling. QA retained existing interaction tests and added table regressions; its final focused 39-test run passed.
+
+Coordinator performed actual browser checks against the selected composite and prior live production page at 1440x1000, 390x844, and 320x844. Narrow document/client widths matched at 375 and 305 CSS pixels (scrollbar excluded). Horizontal scrolling reached 660px while date/metric left edges remained at 12/130px. Normal/red layouts and no-good/alternative fixture text fit; the temporary fixture was removed by reload. Live NWS Cloud/Temp/Wind/Precip values and calculated Moon events rendered. Source changes corrected the mobile red-mode icon, dropdown stacking, dark-label ambiguity, and endpoint collision found during review.
+
+The final lint, type check, and all 184 tests across twelve files passed under Node 24.22.3. Gatekeeper /root/gatekeeper reviewed the actual diff and release policy with no blocking runtime/deployment findings; package, dependency lock, server routes, and Site identity are unchanged. Final build and publication receipts follow. No physical phone testing is claimed. This implementation supersedes earlier preview-only next steps above.
+
+The final production build passed and embedded 22 assets in the Sites Worker. Source is ready for the authorized commit, push, and publication; hosted delivery is not yet claimed.

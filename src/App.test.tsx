@@ -16,8 +16,21 @@ const now = Date.parse('2026-12-01T18:00:00Z');
 const forecast = (location = milwaukee): Forecast => ({ location, intervals: [], source: 'NWS', fetchedAt: now, issuedAt: now - 3600000 });
 function outlook(kind: ViewingWindow['kind'] = 'good'): ForecastOutlook {
   const start = Date.parse('2026-12-02T02:00:00Z');
-  const window: ViewingWindow = { start, end: start + 7200000, nightDate: '2026-12-01', durationMinutes: kind === 'shorter' ? 60 : 120, meanCloudCover: kind === 'less-clear' ? 40 : 10, moonlightPenalty: 0, score: 10, kind };
-  const nights: Night[] = Array.from({ length: 7 }, (_, i) => ({ date: `2026-12-0${i + 1}`, start: start + i * 86400000, end: start + (i + 1) * 86400000, darkness: 'normal', darkIntervals: [], rows: [{ start: start + i * 86400000, end: start + i * 86400000 + 3600000, cloudCover: 10, temperatureC: 0, windSpeedKmh: 5, isDark: true, isDarker: true, moonAltitude: -5, moonIllumination: .2 }], windows: i === 0 && kind === 'good' ? [window] : [], darkerWindows: i === 0 && kind === 'good' ? [window] : [], bestWindow: i === 0 && kind === 'good' ? window : null, alternatives: i === 0 && kind !== 'good' ? [window] : [], coverage: 'partial', moonIllumination: .2 }));
+  const window: ViewingWindow = { start, end: start + (kind === 'shorter' ? 3600000 : 7200000), nightDate: '2026-12-01', durationMinutes: kind === 'shorter' ? 60 : 120, meanCloudCover: kind === 'less-clear' ? 40 : 10, moonlightPenalty: 0, score: 10, kind };
+  const nights: Night[] = Array.from({ length: 7 }, (_, i) => {
+    const rowStart = start + i * 86400000;
+    const dark = { start: rowStart - 118 * 60000, end: rowStart + 578 * 60000 };
+    return {
+      date: `2026-12-0${i + 1}`, start: rowStart - 8 * 3600000, end: rowStart + 16 * 3600000,
+      darkness: 'normal', darkIntervals: [dark],
+      rows: [{ start: rowStart, end: rowStart + 3600000, cloudCover: 10, temperatureC: 0, windSpeedKmh: 5,
+        precipitationProbability: 0, isDark: true, isDarker: true, moonAltitude: -5, moonIllumination: .2 }],
+      moonHorizonIntervals: [{ ...dark, aboveHorizon: false }], moonEvents: [],
+      windows: i === 0 && kind === 'good' ? [window] : [], darkerWindows: i === 0 && kind === 'good' ? [window] : [],
+      bestWindow: i === 0 && kind === 'good' ? window : null,
+      alternatives: i === 0 && kind !== 'good' ? [window] : [], coverage: 'partial', moonIllumination: .2,
+    };
+  });
   return { nights, bestWindow: kind === 'good' ? window : null, goodNights: kind === 'good' ? [nights[0]] : [], alternatives: kind === 'good' ? [] : [window] };
 }
 async function choose(name = milwaukee.name) {
@@ -129,23 +142,23 @@ describe('Location and Forecast Interactions', () => {
     await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
   });
 
-  it('shows the calculated lunar phase only in the night header, keeping hourly weather', async () => {
+  it('shows one calculated lunar phase per night and keeps the five tracks free of weather icons', async () => {
     const result = outlook();
     const instant = Date.parse('2024-05-01T11:27:00Z');
     const night = result.nights[0];
     night.start = instant - 1800000; night.end = instant + 1800000;
     night.rows[0] = { ...night.rows[0], start: night.start, end: night.end, cloudCover: 90 };
+    night.darkIntervals = [{ start: night.start, end: night.end }];
     vi.mocked(buildForecast).mockReturnValue(result);
     render(<App />); await choose();
     await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
-    const summary = screen.getByRole('button', { expanded: true });
-    const summaryPhase = within(summary).getByRole('img', { name: 'Last Quarter, 50% illuminated' });
+    const card = screen.getAllByRole('article')[0];
+    const summaryPhase = within(card).getByRole('img', { name: 'Last Quarter, 50% illuminated' });
     expect(summaryPhase.querySelector('path')?.getAttribute('transform')).toBe('translate(24 0) scale(-1 1)');
-    expect(summary.querySelector('img.weather-icon')?.getAttribute('src')).toBe('/icons/weather/clear.webp');
     expect(screen.getAllByRole('img', { name: /illuminated|Moon phase unavailable/ })).toHaveLength(7);
-    const hours = screen.getByRole('region', { name: /Hourly conditions/ });
-    expect(within(hours).queryByRole('img', { name: /illuminated|Moon phase unavailable/ })).toBeNull();
-    expect(hours.querySelector('.hour-icons img')?.getAttribute('src')).toBe('/icons/weather/overcast.webp');
+    for (const group of within(card).getAllByRole('group')) expect(within(group).queryByRole('img')).toBeNull();
+    expect(card.querySelector('img.weather-icon')).toBeNull();
+    expect(card.querySelector('[aria-label^="Cloud: 90%"]')).toBeTruthy();
   });
 
   it('keeps the compact brand and removes explanatory forecast copy', async () => {
@@ -155,28 +168,26 @@ describe('Location and Forecast Interactions', () => {
     for (const text of [/Your Stargazing Outlook/, /Seven-Night Forecast/, /Tap a night to explore/, /How We Choose a Good Night/, /Better for faint stars/, /Next Morning/, /After Midnight/]) {
       expect(screen.queryByText(text)).toBeNull();
     }
-    expect(screen.getByText('Partial Forecast')).toBeTruthy();
+    expect(screen.getAllByText('Partial Forecast')).toHaveLength(7);
     expect(screen.getByRole('link', { name: 'National Weather Service' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Open-Meteo' })).toBeTruthy();
   });
 
-  it('weights night conditions by known duration and keeps missing data unknown', async () => {
+  it('shows known readings without filling missing weather data with clear conditions', async () => {
     const result = outlook('less-clear');
     const row = result.nights[0].rows[0];
-    result.nights[0].rows = [
-      { ...row, cloudCover: 0, end: row.start + 3600000 },
-      { ...row, cloudCover: 100, start: row.start + 3600000, end: row.start + 36000000 },
-      { ...row, cloudCover: null, start: row.start + 36000000, end: row.start + 72000000 },
-    ];
+    result.nights[0].rows = [{ ...row, cloudCover: 90 }];
     result.nights[1].rows = [{ ...result.nights[1].rows[0], cloudCover: null }];
     result.nights[1].coverage = 'missing';
     vi.mocked(buildForecast).mockReturnValue(result);
     render(<App />); await choose();
     await screen.findByRole('heading', { name: 'No Good Nights Forecast' });
-    const cloudy = screen.getByRole('button', { name: /Tue, Dec 1/ });
-    expect(cloudy.textContent).toContain('Overcast');
-    expect(cloudy.textContent).not.toMatch(/Partly Cloudy|Mostly Cloudy/);
-    expect(screen.getByRole('button', { name: /Wed, Dec 2/ }).textContent).toContain('Not Available');
+    const cloudy = screen.getByRole('group', { name: 'Cloud for Tue, Dec 1' });
+    expect(cloudy.querySelector('[aria-label^="Cloud: 90%"]')).toBeTruthy();
+    expect(cloudy.querySelector('[aria-label^="Cloud: —"]')).toBeTruthy();
+    const missing = screen.getByRole('article', { name: 'Wed, Dec 2' });
+    expect(within(missing).getByText('Forecast Not Yet Available')).toBeTruthy();
+    expect(within(missing).getByRole('group', { name: 'Cloud for Wed, Dec 2' }).querySelector('.cloud-clear')).toBeNull();
   });
 
   it('keeps the night date while showing time-only after-midnight windows', async () => {
@@ -190,13 +201,13 @@ describe('Location and Forecast Interactions', () => {
     await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
     expect(screen.getByText('Tuesday, Dec 1')).toBeTruthy();
     expect(screen.queryByText('Dec 2')).toBeNull();
-    const row = screen.getByRole('button', { expanded: true });
+    const row = screen.getByRole('article', { name: 'Tue, Dec 1' });
     expect(row.textContent).toContain('Tue, Dec 1');
     expect(row.textContent).toMatch(/2\s*AM – 4\s*AM/);
     expect(row.textContent).not.toContain('(Dec');
   });
 
-  it('requires candidate confirmation and expands hourly conditions inline', async () => {
+  it('requires candidate confirmation and then exposes all seven nights and five tracks', async () => {
     const user = userEvent.setup(); render(<App />);
     await user.click(screen.getByRole('button', { name: 'Search Locations' }));
     await user.type(screen.getByRole('textbox'), 'Milwaukee, WI');
@@ -207,14 +218,33 @@ describe('Location and Forecast Interactions', () => {
     await user.click(candidate);
     await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
     expect(fetchForecast).toHaveBeenCalledWith(milwaukee, expect.any(AbortSignal));
-    const rows = screen.getAllByRole('button', { expanded: true });
-    expect(rows).toHaveLength(1);
-    expect(screen.getByRole('region', { name: /Hourly conditions/ })).toBeTruthy();
-    await user.click(rows[0]);
-    expect(screen.queryByRole('region', { name: /Hourly conditions/ })).toBeNull();
-    await user.click(rows[0]);
-    expect(screen.getByText('Partial Forecast')).toBeTruthy();
-    expect(screen.getByText('Darker Hours')).toBeTruthy();
+    const rows = screen.getAllByRole('article');
+    expect(rows).toHaveLength(7);
+    expect(screen.getByRole('region', { name: /Hourly forecast/ }).tabIndex).toBe(0);
+    for (const row of rows) {
+      expect(within(row).getAllByRole('group')).toHaveLength(5);
+      expect(within(row).queryByRole('button')).toBeNull();
+    }
+    expect(screen.getAllByText('Partial Forecast')).toHaveLength(7);
+    expect(within(rows[0]).getByText('Darker Hours')).toBeTruthy();
+    expect(within(rows[0]).getByText('Best')).toBeTruthy();
+  });
+
+  it('keeps every qualifying night identifiable beneath the compact recommendation', async () => {
+    const result = outlook();
+    const next = { ...result.bestWindow!, nightDate: result.nights[1].date,
+      start: result.bestWindow!.start + 86400000, end: result.bestWindow!.end + 86400000 };
+    result.nights[1].bestWindow = next;
+    result.nights[1].windows = [next];
+    result.goodNights.push(result.nights[1]);
+    vi.mocked(buildForecast).mockReturnValue(result);
+    render(<App />); await choose();
+    await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
+    expect(within(screen.getByRole('article', { name: 'Tue, Dec 1' })).getByText('Best')).toBeTruthy();
+    const otherGoodNight = screen.getByRole('article', { name: 'Wed, Dec 2' });
+    expect(within(otherGoodNight).getByText('Good')).toBeTruthy();
+    expect(otherGoodNight.textContent).toMatch(/8\s*PM – 10\s*PM/);
+    expect(within(screen.getByRole('article', { name: 'Thu, Dec 3' })).queryByText('Good')).toBeNull();
   });
 
   it('automatically selects fresh geolocation without candidate confirmation', async () => {
@@ -299,13 +329,15 @@ describe('Location and Forecast Interactions', () => {
 
   it.each([['shorter', 'Shorter Clear Window'], ['less-clear', 'Less-Clear Window']] as const)('labels %s alternatives without calling them good', async (kind, label) => {
     vi.mocked(buildForecast).mockReturnValue(outlook(kind));
-    render(<App />); const user = await choose();
+    render(<App />); await choose();
     await screen.findByRole('heading', { name: 'No Good Nights Forecast' });
-    expect(screen.getByText(label)).toBeTruthy();
+    expect(screen.getAllByText(label).length).toBeGreaterThan(0);
     expect(screen.queryByText('Other Good Nights')).toBeNull();
-    await user.click(screen.getByRole('button', { name: /Tue, Dec 1/ }));
     expect(screen.getByText(/Below good-night criteria/)).toBeTruthy();
-    expect(screen.getByText(kind === 'shorter' ? 'Shorter Clear Window' : 'Less-Clear Alternative', { selector: '.alternative-note strong' })).toBeTruthy();
+    const card = screen.getByRole('article', { name: 'Tue, Dec 1' });
+    expect(within(card).getByText(kind === 'shorter' ? 'Shorter Clear Window' : 'Less-Clear Alternative')).toBeTruthy();
+    expect(within(card).queryByText('Good', { exact: true })).toBeNull();
+    expect(within(card).queryByText('Best', { exact: true })).toBeNull();
   });
 });
 

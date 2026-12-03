@@ -34,6 +34,8 @@ src/domain/time.ts resolves every observing date's local noon independently thro
 
 src/domain/astronomy.ts uses Astronomy Engine 2.1.19. Its [SearchAltitude contract](https://github.com/cosinekitty/astronomy/blob/master/source/js/README.md#SearchAltitude) supports geometric solar altitude -18 degrees, matching the [USNO astronomical-twilight definition](https://aa.usno.navy.mil/faq/RST_defs). Moon altitude is geometric center altitude and illumination is an illuminated fraction. Solar boundaries, Moon horizon crossings, illumination-threshold crossings, weather boundaries, and hour boundaries split the calculation intervals. No twilight fallback or manufactured Moon value is used when calculations are unavailable.
 
+The Moon display separately uses Astronomy Engine SearchRiseSet for apparent upper-limb crossings with standard atmospheric refraction. It computes the initial above/below state and events independently of weather availability. Event labels are clipped to the displayed dark interval. These conventional rise/set times do not replace geometric center-altitude transitions or the illumination threshold used by the existing darker-window heuristic.
+
 ## Recommendation Rules
 
 These are reversible technical defaults, not user-approved numerical scoring: general candidates require cloud cover at most 25% and at least 120 continuous minutes during astronomical darkness. Missing clouds or astronomical values break continuity. Clear bright-moon nights remain eligible. Separate darker windows require cloud cover at most 10% and either the Moon center below the horizon or illumination below 25%; these also require 120 minutes.

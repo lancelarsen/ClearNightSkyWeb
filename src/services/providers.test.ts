@@ -13,6 +13,14 @@ describe('provider boundaries', () => {
   it('rejects unknown units instead of treating them as clear skies', () => {
     expect(() => normalizeForecast({ properties: { updateTime: '2026-12-01T17:00:00Z', skyCover: { uom: 'unknown', values: values(0) } } }, location)).toThrow('unsupported unit')
   })
+  it.each([0, 25.5, 100, null, -1, 101])('normalizes precipitation probability %s without changing clouds', value => {
+    const result = normalizeForecast({ properties: { updateTime: '2026-12-01T17:00:00Z', skyCover: { uom: 'wmoUnit:percent', values: values(10) }, probabilityOfPrecipitation: { uom: 'wmoUnit:percent', values: values(value) } } }, location)
+    expect(result.intervals[0]).toMatchObject({ cloudCover: 10, precipitationProbability: value !== null && value >= 0 && value <= 100 ? value : null })
+  })
+  it.each([undefined, { uom: 'unsupported', values: values(50) }, { uom: 'wmoUnit:percent', values: 'invalid' }])('keeps missing or malformed precipitation unknown without losing the forecast', probabilityOfPrecipitation => {
+    const result = normalizeForecast({ properties: { updateTime: '2026-12-01T17:00:00Z', skyCover: { uom: 'wmoUnit:percent', values: values(10) }, probabilityOfPrecipitation } }, location)
+    expect(result.intervals[0]).toMatchObject({ cloudCover: 10, precipitationProbability: null })
+  })
   it('requests the US filter and removes non-US candidates', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ results: [{ id: 1, name: 'Austin', admin1: 'Texas', latitude: 30, longitude: -97, timezone: 'America/Chicago', country_code: 'US' }, { id: 2, name: 'Elsewhere', country_code: 'CA' }] })))
     vi.stubGlobal('fetch', fetchMock)

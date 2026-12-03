@@ -10,11 +10,19 @@ Remove the visible "Seven-Night Forecast" heading from desktop and mobile previe
 
 Lance prefers the original Night Cards concept's subtle outlines over the bright white borders in the first combined refinement. Use thin, muted slate-gray outlines on night cards and the matching time header. Preserve the selected shapes, compact header, and end-only bar rounding; soften border contrast rather than restoring superseded layout details.
 
-Lance approved adding Precip and Moon tracks to the design preview. The five aligned lanes are Cloud, Temp, Wind, Precip, and Moon. Precip shows precipitation probability, including snow, with adjacent equal percentages merged and a muted blue treatment. Moon uses a subdued silver/dark timeline for Above Horizon and Below Horizon, with rise/set labels at transitions that fall inside astronomical night. Events outside the displayed window must not appear as in-window transitions. Keep the phase beside the day/date. These additional tracks require provider/domain implementation work after visual selection; the concept does not establish that production already supplies their data.
+Lance approved adding Precip and Moon tracks to the design preview. The five aligned lanes are Cloud, Temp, Wind, Precip, and Moon. Precip shows precipitation probability, including snow, with adjacent equal percentages merged and a muted blue treatment. Moon uses a subdued silver/dark timeline for Above Horizon and Below Horizon, with rise/set labels at transitions that fall inside astronomical night. Events outside the displayed window must not appear as in-window transitions. Keep the phase beside the day/date. The implementation supplies precipitation from NWS and an independent calculated Moon horizon timeline. The concept values remain illustrative.
 
 Lance then selected the top layout from [concept 5, Observatory Ledger](docs/design/forecast-table-concepts/05-observatory-ledger.png): a compact starry mountain strip with brand, location, and Best Time to Stargaze together on desktop; on mobile, a brand row, location below, and a full-width recommendation card. Combine this header with the refined Night Cards table. This expressly revises the previously preserved large hero layout for the concept. The existing production icon remains the approved artwork; incidental generated glyphs are not a separate icon selection.
 
-This selection authorizes a revised visual preview. Production implementation remains pending. Retain location functionality and the recommendation information when implementing the selected layout.
+Lance authorized implementation on December 3. The compact header and five-track Night Cards replace the earlier large forecast hero and expandable hourly cells. Retain location functionality, recommendation information, and all seven forecast nights.
+
+## Five-Track Implementation Verification
+
+Coordinator compared the live production page with the selected five-track composite, then checked the implemented page at 1440, 390, and 320 pixels in the in-app browser. The compact header retains the approved brand and location controls. Night cards retain subtle outlines, continuous bars with rounded outer ends, Moon phases, and recommendation context. Date and metric columns stay pinned while the shared timeline scrolls horizontally. Desktop and narrow normal/red layouts were inspected; document width matched viewport width at both narrow sizes.
+
+A temporary local browser fixture verified No Good Nights Forecast and the less-clear alternative at 390 and 320 pixels without page overflow. The fixture was removed by reload and the live NWS response restored. Exact endpoint labels were checked after scrolling to dawn. Full dusk/dawn labels remain visible for the active night, with Remaining From distinguishing the current-time clipping. DST nights receive their own clock labels when they differ from the common elapsed-time axis. Small partial-hour segments may abbreviate visible text; full values and time ranges remain in accessible labels and hover descriptions.
+
+Designer supplied the component and source review through a separate child agent; its browser surface was unavailable. Coordinator performed the browser checks. Physical phone behavior remains untested.
 
 ## Reference Language
 

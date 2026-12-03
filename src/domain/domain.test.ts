@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { Body } from 'astronomy-engine'
-import { astronomy, altitude, type AstronomyProvider } from './astronomy'
+import { astronomy, altitude, moonHorizonTimeline, type AstronomyProvider } from './astronomy'
 import { combineWeatherSeries, normalizeSeries, parseDuration, parseValidTime } from './intervals'
 import { buildForecast, compareWindows, selectWindows } from './recommendations'
 import { addCalendarDays, DAY, formatTime, HOUR, localNoon, MINUTE, nightBounds, observingDate } from './time'
@@ -21,6 +21,14 @@ const forecast = (intervals: WeatherInterval[], location = site): Forecast => ({
 })
 
 describe('provider intervals', () => {
+  it('preserves precipitation gaps and boundaries without extending the cloud horizon', () => {
+    const result = combineWeatherSeries([{ start: t, end: t + 2 * HOUR, value: 10 }], [], [], [
+      { start: t + 30 * MINUTE, end: t + HOUR, value: 40 },
+      { start: t + 90 * MINUTE, end: t + DAY, value: 0 },
+    ])
+    expect(result.map(row => row.precipitationProbability)).toEqual([null, 40, null, 0])
+    expect(result.at(-1)?.end).toBe(t + 2 * HOUR)
+  })
   it('parses days, hours, minutes, seconds, fractions and offset intervals', () => {
     expect(parseDuration('P1DT2H30M15S')).toBe(DAY + 2 * HOUR + 30 * MINUTE + 15_000)
     expect(parseDuration('PT1.5H')).toBe(90 * MINUTE)
@@ -49,6 +57,53 @@ describe('provider intervals', () => {
     expect(combineWeatherSeries([{ start: t, end: t + HOUR, value: 10 }],
       [{ start: t, end: t + DAY, value: 0 }], [])).toHaveLength(1)
     expect(combineWeatherSeries([], [{ start: t, end: t + DAY, value: 0 }], [])).toEqual([])
+  })
+})
+
+describe('Moon horizon timeline', () => {
+  it('preserves full astronomical bounds while clipping remaining data and recommendations to now', () => {
+    const bounds = nightBounds('2026-12-01', site.timeZone)
+    const dusk = bounds.start + 6 * HOUR, dawn = bounds.end - 6 * HOUR, now = dusk + 3 * HOUR
+    const sky: AstronomyProvider = { ...fullDark, darkness: (_site, interval) => ({ status: 'normal', intervals: [{ start: interval.start + 6 * HOUR, end: interval.end - 6 * HOUR }] }) }
+    const night = buildForecast(forecast([{ start: bounds.start, end: bounds.end, cloudCover: 10, temperatureC: 0, windSpeedKmh: 0 }]), now, sky).nights[0]
+    expect(night.astronomicalDarkIntervals).toEqual([{ start: dusk, end: dawn }])
+    expect(night.darkIntervals).toEqual([{ start: now, end: dawn }])
+    expect(night.rows.every(row => row.start >= now)).toBe(true)
+    expect(night.bestWindow?.start).toBe(now)
+  })
+  it('reports both rise and set with continuous states independent of forecast weather', () => {
+    const bounds = nightBounds('2026-12-01', site.timeZone)
+    const timeline = moonHorizonTimeline(site, bounds)
+    expect(timeline.moonEvents.map(event => event.type)).toEqual(['set', 'rise'])
+    // USNO one-day tables for Madison, queried Dec 3, 2026: Dec 1 set 12:34 CST,
+    // Dec 2 rise 00:41 CST. Tables round to minutes; allow one minute.
+    // https://aa.usno.navy.mil/api/rstt/oneday?date=2026-12-01&coords=43.0731,-89.4012&tz=-6
+    expect(Math.abs(timeline.moonEvents[0].time - Date.parse('2026-12-01T12:34:00-06:00'))).toBeLessThan(MINUTE)
+    expect(Math.abs(timeline.moonEvents[1].time - Date.parse('2026-12-02T00:41:00-06:00'))).toBeLessThan(MINUTE)
+    expect(timeline.moonHorizonIntervals.map(interval => interval.aboveHorizon)).toEqual([true, false, true])
+    expect(timeline.moonHorizonIntervals[0].start).toBe(bounds.start)
+    expect(timeline.moonHorizonIntervals.at(-1)?.end).toBe(bounds.end)
+    timeline.moonEvents.forEach((event, index) => {
+      expect(event.time).toBe(timeline.moonHorizonIntervals[index].end)
+      expect(event.time).toBe(timeline.moonHorizonIntervals[index + 1].start)
+    })
+    const outlook = buildForecast(forecast([]), bounds.start)
+    expect(outlook.nights[0].coverage).toBe('missing')
+    expect(outlook.nights[0].moonEvents).toEqual(timeline.moonEvents)
+  })
+  it.each([['2026-12-08', false], ['2026-12-22', true]] as const)('preserves an all-night horizon state without inventing events on %s', (date, aboveHorizon) => {
+    const polar = { ...site, latitude: 89 }
+    const bounds = nightBounds(date, site.timeZone)
+    expect(moonHorizonTimeline(polar, bounds)).toEqual({ moonEvents: [], moonHorizonIntervals: [{ ...bounds, aboveHorizon }] })
+  })
+  it('uses absolute instants across time zones and represents unavailable calculations explicitly', () => {
+    const bounds = nightBounds('2026-10-31', site.timeZone)
+    expect(moonHorizonTimeline({ ...site, timeZone: 'Asia/Tokyo' }, bounds)).toEqual(moonHorizonTimeline(site, bounds))
+    expect(moonHorizonTimeline({ ...site, latitude: NaN }, bounds)).toEqual({ moonEvents: [], moonHorizonIntervals: [{ ...bounds, aboveHorizon: null }] })
+  })
+  it('does not change recommendation scores when precipitation is absent or high', () => {
+    const clear = row(t, 180)
+    expect(selectWindows([{ ...clear, precipitationProbability: 100 }], '2026-12-01')).toEqual(selectWindows([clear], '2026-12-01'))
   })
 })
 

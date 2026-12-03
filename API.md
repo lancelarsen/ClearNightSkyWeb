@@ -6,7 +6,7 @@ Owner: Architect.
 
 Lance selected US-only coverage with the National Weather Service as the sole weather provider during the project interview. Geocoding resolves place names and is a separate decision from weather sourcing.
 
-The reference implementations use https://api.weather.gov. Resolve point metadata from /points/{latitude},{longitude}, then follow the returned forecastGridData URL for skyCover and temperature time series. Hourly summaries may supplement this data; do not infer cloud-cover percentages from short forecast prose.
+The reference implementations use https://api.weather.gov. Resolve point metadata from /points/{latitude},{longitude}, then follow the returned forecastGridData URL for skyCover, temperature, windSpeed, and probabilityOfPrecipitation time series. Hourly summaries may supplement this data; do not infer cloud-cover percentages from short forecast prose.
 
 On December 1, 2026, live Madison point and grid requests succeeded. The grid returned percent cloud cover, Celsius temperature, kilometers-per-hour wind, and a horizon using a days-and-hours ISO duration. NWS merges consecutive equal values; preserve intervals, nulls, and provider issue time separately from fetch time. See the [official grid contract](https://weather-gov.github.io/api/gridpoints).
 
@@ -38,6 +38,8 @@ URLs are constructed under `api.weather.gov`; callers cannot select arbitrary UR
 The local server binds loopback port 3001, with Vite proxying `/api`. The authorized Codex Sites deployment uses server/worker.ts and the shared Web API implementation in server/nws.ts, preserving these same-origin routes. Static-only hosting cannot provide this adapter. No provider credentials are required. Do not add query logging for precise locations. Errors use no-store; successful forecast responses retain bounded public cache headers. Asset routes support GET and HEAD, while NWS routes remain GET-only.
 
 The original web project uses SunCalc. The current application dependency is Astronomy Engine; domain calculations must be checked against independent astronomical cases. No external astronomy service is required.
+
+Precipitation probability uses NWS wmoUnit:percent and is normalized to precipitationProbability in the 0 to 100 range. Missing, malformed, or unsupported precipitation data remains unknown without rejecting otherwise usable sky forecasts. Precip includes all precipitation types and is not an amount or a rain-only prediction.
 
 ## Error and Compatibility Rules
 

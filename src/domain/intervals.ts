@@ -53,12 +53,13 @@ export function valueAt(series: readonly ValueInterval[], instant: number): numb
 
 export function combineWeatherSeries(
   clouds: readonly ValueInterval[], temperatures: readonly ValueInterval[], winds: readonly ValueInterval[],
+  precipitation: readonly ValueInterval[] = [],
 ): WeatherInterval[] {
   // Cloud coverage owns the usable horizon; comfort-only series cannot invent forecast sky data.
   if (!clouds.length) return []
   const start = Math.min(...clouds.map(x => x.start)), end = Math.max(...clouds.map(x => x.end))
   const edges = new Set([start, end])
-  for (const item of [...clouds, ...temperatures, ...winds]) {
+  for (const item of [...clouds, ...temperatures, ...winds, ...precipitation]) {
     if (item.start > start && item.start < end) edges.add(item.start)
     if (item.end > start && item.end < end) edges.add(item.end)
   }
@@ -67,5 +68,6 @@ export function combineWeatherSeries(
   return sorted.slice(0, -1).map((s, i) => ({
     start: s, end: sorted[i + 1], cloudCover: valueAt(clouds, s),
     temperatureC: valueAt(temperatures, s), windSpeedKmh: valueAt(winds, s),
+    precipitationProbability: valueAt(precipitation, s),
   }))
 }

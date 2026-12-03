@@ -98,3 +98,12 @@ The first hosted version returned 502 for NWS requests despite the earlier local
 QA independently reviewed the bounded change against the API contract, then reran lint, type checking, all 68 tests across six files, and the combined Vite/Worker build successfully under Node 24. The new regression simulates a runtime rejecting `redirect: 'error'`, verifies successful fetching with the supported mode, and checks that a 302 response causes no follow-up request or redirect-target disclosure.
 
 After Sites version 2 deployed, Coordinator verified the live NWS forecast at both public addresses in Chrome. ZIP 53703 and Madison, WI searches returned candidates, and the selected location loaded seven nights, a best viewing window, after-midnight date context, hourly conditions, and NWS issue/fetch times. The custom domain had active SSL. The published desktop and 390-pixel layouts retained the Moonlit Horizon design; the narrow page had no horizontal overflow and red mode rendered correctly. These observations establish the hosted smoke check, not continuous availability or physical outdoor night-vision performance.
+
+
+## Five-Track Forecast Verification
+
+On December 3, QA updated App tests and added ForecastTable cases covering independent equal-value merging, unknown/gap handling, exact dark boundaries, midnight, daylight-saving row clocks, rise/set positions, no-event and unavailable Moon states, the full astronomical range versus remaining hours, and seven always-visible cards. Existing location, GPS cancellation, favorites, storage, red-mode, retry, and stale-data coverage remains.
+
+Architect added precipitation normalization and independent Moon timeline cases. The rise/set fixtures compare Astronomy Engine with USNO Madison events on December 1 and 2, 2026 to within one minute. Moon display calculations remain separate from the unchanged recommendation heuristic.
+
+Coordinator's final Node 24 run passed lint, type checking, and all 184 tests across twelve files. Browser evidence is recorded in [Design](DESIGN.md#five-track-implementation-verification). Those browser checks include a narrow no-good/alternative fixture, restored afterward, and real NWS forecast data. Physical iPhone and native installation behavior were not exercised.
