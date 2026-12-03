@@ -59,3 +59,10 @@ Coordinator performed actual browser checks against the selected composite and p
 The final lint, type check, and all 184 tests across twelve files passed under Node 24.22.3. Gatekeeper /root/gatekeeper reviewed the actual diff and release policy with no blocking runtime/deployment findings; package, dependency lock, server routes, and Site identity are unchanged. Final build and publication receipts follow. No physical phone testing is claimed. This implementation supersedes earlier preview-only next steps above.
 
 The final production build passed and embedded 22 assets in the Sites Worker. Source is ready for the authorized commit, push, and publication; hosted delivery is not yet claimed.
+
+
+## Publication Receipt
+
+Application commit 1897f7e0bc23c27c003a2ec13888aceb1ac755d9 was pushed to origin/main and synchronized through the Sites source helper. The archive was packaged outside the checkout at C:/Users/lance/AppData/Local/Temp/clearnightsky-five-track-release.zip; an initial checkout-local archive path was rejected before packaging and corrected. Saved version 14 is appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_2b512e47dbec8191a08b86cc93af2d5d. Deployment appgdep_6b110a3109588191967d8fa3dc8db8f4 succeeded at https://clearnightsky.lancel2.chatgpt.site, preserving public access and https://clearnightsky.ailabs.com.
+
+Coordinator reloaded the custom domain and observed the new compact header, seven night cards, all 35 tracks, live Middleton NWS precipitation, and calculated Moon events. The 390px live viewport had matching 375px document/client widths; the explicit browser override was cleared afterward. Refresh produced no browser console errors. The live tab was retained as the deliverable. This confirms publication and a hosted smoke check, not continuous provider availability or physical-phone testing. No application work remains for this request.
