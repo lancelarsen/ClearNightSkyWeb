@@ -107,3 +107,11 @@ Designer compared production with local desktop and narrow layouts at 1440 and 3
 QA verified lint, type checking, all 156 tests across eleven files, and the final build. Six rendering regressions check unique per-instance SVG references, unchanged phase geometry and orientation, unknown fallback, and night-only placement. Both WebP assets are served byte-identically by the built Worker. Worker SHA-256: 8501cf75a22c69681139357f66ebc9092c4f1098f487026631c29a545244cc6a. Gatekeeper found no release blocker.
 
 Published the refined graphics as version 11 from f41ad380c225e836aa11b57e4c6f4c99ec3209be. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_86aa2a90c0b8819185c9a6068bd5ba8f; deployment appgdep_6b108437ea1881918493a6c53f5a3b83 succeeded. Both public origins serve build c7fc8c86ec654aa0c0500252cae3e88958e3dfe6129ef92fd5330c7facd022f8 and byte-identical new lunar/Mostly Clear WebP assets with HTTP 200. Coordinator observed the live custom-domain forecast with seven textured nightly moons, starrier hourly Mostly Clear graphics, and no broken HTML images.
+
+## Single-Row Forecast at Every Width
+
+Lance selected the existing desktop screenshot as the default at every screen width, superseding the earlier two-line proposal and mobile stacked layout. Designer keeps weather/Moon icons, date and optional Best/Good badge inline, with condition or qualifying viewing times right-aligned and a chevron at the edge. Mobile changes spacing and sizes only; it does not rearrange the row. The old three-row block and conflicting chevron spans were removed.
+
+Designer compared the selected production reference and local rendering at 320, 390, and 1440 pixels in regular and Red Mode, including expanded hourly forecasts. A 320-pixel stress case with a long date, Good badge, and 11:10 PM through 11:59 PM remained fully visible with a three-pixel separation. No runtime, storage, forecast, or hosting contract changed.
+
+QA found no blockers: lint, type checking, all 156 tests, and the build pass. Existing tests cover expansion and content; Designer's actual-browser checks cover layout. Final Worker SHA-256: b818b034a907fddaf27dedcca15d1884b8388867541dda0214f7be0d007ed2ee.

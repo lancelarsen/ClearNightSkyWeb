@@ -32,6 +32,12 @@ Test forecast intervals with hours, days, mixed durations, gaps, overlaps, offse
 
 Use deterministic fixtures for regression tests and a separately reported live provider smoke test. Confirm astronomical calculations against independently sourced known cases before relying on them.
 
+## Single-Row Night Layout Verification
+
+QA reviewed the December 2 CSS-only update to keep the desktop night-row arrangement at every width. Dates and badges remain inline, non-good nights show condition text, and good nights retain their viewing window. Button markup, expansion state, and keyboard behavior are unchanged. Lint, type checking, all 156 tests across eleven files, and the client/Worker build passed under Node 24; no implementation-mirroring tests were added for the CSS change.
+
+Designer reported normal/red browser checks at 320, 390, and 1440 pixels with expanded hourly rows. A 320-pixel stress fixture with a scrollbar retained a long date, Good badge, and 11:10 PM to 11:59 PM range without clipping. At widths below 360 pixels, date/time text is 11 pixels and badges are 8 pixels, a compactness tradeoff recorded in Design. QA did not repeat the visual pass. This single-row requirement supersedes the earlier mobile stacked-row requirement; hosted verification remains part of publication.
+
 ## Textured Moon Verification
 
 On December 2, QA independently checked six rendering regressions for the textured moon: seven instances have unique clip IDs and local references; new, first-quarter, full, and last-quarter phases retain the calculated geometry; only the phase clip mirrors for waning; and invalid input retains the unknown fallback. Existing App checks continue to require seven night-header moon icons and none in hourly rows. Lint, type checking, all 156 tests across eleven files, and the client/Worker build passed under Node 24. The built Worker serves both the new moon texture and revised Mostly Clear artwork with status 200, WebP content type, and exact source bytes.
