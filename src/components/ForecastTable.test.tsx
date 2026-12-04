@@ -108,23 +108,30 @@ describe('Five-Track Night Cards', () => {
     expect(labels(track('Cloud'))).toEqual(['Cloud: 10%, 10 PM to 2 AM'])
   })
 
-  it('shows precise rise and set transitions only inside displayed dark intervals', () => {
+  it('labels the upcoming rise and set inline without moving the exact horizon transitions', () => {
     const rise = at(2.5), set = at(5.25)
     render(<ForecastTable nights={[night({
       moonHorizonIntervals: [{ start: at(0), end: rise, aboveHorizon: false }, { start: rise, end: set, aboveHorizon: true }, { start: set, end: at(6), aboveHorizon: false }],
       moonEvents: [{ time: at(-1), type: 'set' }, { time: rise, type: 'rise' }, { time: set, type: 'set' }, { time: at(6), type: 'rise' }],
     })]} location={location} />)
     expect(labels(track('Moon'))).toEqual([
-      'Moon: Below Horizon, 6 PM to 8:30 PM', 'Moon: Above Horizon, 8:30 PM to 11:15 PM', 'Moon: Below Horizon, 11:15 PM to 12 AM',
+      'Moon: Below Horizon (Rise 8:30 PM), 6 PM to 8:30 PM',
+      'Moon: Above Horizon (Set 11:15 PM), 8:30 PM to 11:15 PM',
+      'Moon: Below Horizon, 11:15 PM to 12 AM',
     ])
-    expect(within(track('Moon')).getByText('Rise 8:30 PM')).toBeTruthy()
-    expect(within(track('Moon')).getByText('Set 11:15 PM')).toBeTruthy()
-    expect(screen.queryByText('Set 5 PM')).toBeNull()
-    expect(screen.queryByText('Rise 12 AM')).toBeNull()
-    const events = track('Moon').querySelectorAll<HTMLElement>('.forecast-moon-event')
-    expect(events).toHaveLength(2)
-    expect(parseFloat(events[0].style.left)).toBeCloseTo(2.5 / 6 * 100)
-    expect(parseFloat(events[1].style.left)).toBeCloseTo(5.25 / 6 * 100)
+    expect(within(track('Moon')).getByText('Below Horizon (Rise 8:30 PM)')).toBeTruthy()
+    expect(within(track('Moon')).getByText('Above Horizon (Set 11:15 PM)')).toBeTruthy()
+    expect(screen.queryByText(/Set 5 PM/)).toBeNull()
+    expect(screen.queryByText(/Rise 12 AM/)).toBeNull()
+    expect(track('Moon').querySelector('.forecast-moon-event')).toBeNull()
+    const segments = track('Moon').querySelectorAll<HTMLElement>('.forecast-segment')
+    expect(segments).toHaveLength(3)
+    expect(segments[0].title).toBe('Moon: Below Horizon (Rise 8:30 PM), 6 PM – 8:30 PM')
+    expect(segments[1].title).toBe('Moon: Above Horizon (Set 11:15 PM), 8:30 PM – 11:15 PM')
+    expect(parseFloat(segments[0].style.width)).toBeCloseTo(2.5 / 6 * 100)
+    expect(parseFloat(segments[1].style.left)).toBeCloseTo(2.5 / 6 * 100)
+    expect(parseFloat(segments[1].style.width)).toBeCloseTo((5.25 - 2.5) / 6 * 100)
+    expect(parseFloat(segments[2].style.left)).toBeCloseTo(5.25 / 6 * 100)
   })
 
   it('shows a continuous Moon state without inventing an event, and retains unknown astronomy', () => {
@@ -178,6 +185,6 @@ describe('Five-Track Night Cards', () => {
     const strip = track('Cloud').querySelector<HTMLElement>('.forecast-dark-strip')!
     expect(strip.style.left).toBe('50%')
     expect(strip.style.width).toBe('50%')
-    expect(screen.queryByText('Rise 7 PM')).toBeNull()
+    expect(screen.queryByText(/Rise 7 PM/)).toBeNull()
   })
 })

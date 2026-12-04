@@ -37,13 +37,6 @@
 .forecast-segment.moon-up { background: #97a6b7; color: #101b2a; font-size: 12px; }
 .forecast-segment.moon-down { background: #253142; color: #c4cfdf; font-size: 12px; }
 .forecast-segment.unknown { background: repeating-linear-gradient(135deg, var(--surface-raised), var(--surface-raised) 5px, var(--surface-muted) 5px, var(--surface-muted) 10px); color: var(--muted); }
-.forecast-moon-lane { margin-top: 20px; }
-.forecast-moon-event { position: absolute; bottom: 29px; transform: translateX(-50%); color: var(--muted); font-size: 12px; white-space: nowrap; border-bottom: 1px solid var(--border); padding-bottom: 3px; }
-.forecast-moon-event::after { content: ''; position: absolute; left: 50%; top: 100%; height: 28px; border-left: 1px solid var(--subtle); pointer-events: none; }
-.forecast-moon-event.align-end { transform: translateX(-100%); }
-.forecast-moon-event.align-end::after { left: 100%; }
-.forecast-moon-event.align-start { transform: none; }
-.forecast-moon-event.align-start::after { left: 0; }
 .forecast-local-axis { display: flex; height: 24px; color: var(--subtle); }
 .forecast-local-axis > span { flex: 0 0 var(--metric-width); padding-left: 8px; font-size: 8px; }
 .forecast-table-notes { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; padding: 0 8px; }

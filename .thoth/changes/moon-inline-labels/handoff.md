@@ -1,0 +1,7 @@
+# Inline Moon Events
+
+Lance requested rise/set times inside the horizon text, for example Below Horizon (Rise 5:10 AM), and removal of the extra vertical gap. Designer /root/designer changed only ForecastTable.tsx/css: upcoming rise labels attach to the below-horizon segment ending at that event; upcoming set labels attach to the above-horizon segment. Events outside the displayed dark interval remain omitted. Segment geometry is unchanged. Floating markers and the extra20px Moon margin are removed. Full labels remain available through accessible names and hover descriptions.
+
+QA /root/qa updates the existing Moon tests and runs relevant checks. Coordinator inspected the supplied production screenshot and current owning sources. Primary browser validation is blocked by CUA kernel-assets initialization failure, including after reset. This is a tool failure, not an observed application failure. No visual acceptance or publication is claimed yet.
+
+QA passed lint, type checking, all 184 tests across 12 files, production build, and diff checks under Node 24.22.3. Existing tests verify inline rise/set text, unchanged segment geometry, and omission of events outside the displayed interval. QA has no CUA entry point, so it could not supply the missing browser check. Source is committed and pushed; publication remains pending the required real-browser comparison. No application logic or forecast calculation changed.

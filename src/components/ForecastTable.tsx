@@ -11,7 +11,7 @@ const metrics: Metric[] = ['Cloud', 'Temp', 'Wind', 'Precip', 'Moon']
 const clock = (instant: number, zone: string) => formatTime(instant, zone).replace(':00', '')
 const percent = (value: number | null | undefined) => value == null || !Number.isFinite(value) ? null : Math.round(value)
 
-function segments(night: Night, interval: TimeInterval, metric: Metric): Segment[] {
+function segments(night: Night, interval: TimeInterval, metric: Metric, zone: string): Segment[] {
   const source = metric === 'Moon' ? night.moonHorizonIntervals.map(row => ({
     ...row, label: row.aboveHorizon === null ? 'Unavailable' : row.aboveHorizon ? 'Above Horizon' : 'Below Horizon',
     tone: row.aboveHorizon === null ? 'unknown' : row.aboveHorizon ? 'moon-up' : 'moon-down',
@@ -33,7 +33,13 @@ function segments(night: Night, interval: TimeInterval, metric: Metric): Segment
     if (previous && segment.tone !== 'unknown' && previous.end === start && previous.label === segment.label && previous.tone === segment.tone) previous.end = end
     else result.push(segment)
   }
-  return result
+  if (metric !== 'Moon') return result
+  return result.map(segment => {
+    const event = night.moonEvents.find(item => item.time === segment.end
+      && item.time > interval.start && item.time < interval.end
+      && (item.type === 'rise' ? segment.tone === 'moon-down' : segment.tone === 'moon-up'))
+    return event ? { ...segment, label: `${segment.label} (${event.type === 'rise' ? 'Rise' : 'Set'} ${clock(event.time, zone)})` } : segment
+  })
 }
 
 /** Shared elapsed-time axis preserves actual interval lengths, including DST nights. */
@@ -78,19 +84,15 @@ export function ForecastTable({ nights, location, bestNightDate }: { nights: Nig
             </div>
             <div className="forecast-lanes">
               {differentClock && <div className="forecast-local-axis"><span>Local Time</span><div className="forecast-axis">{ticks.map(offset => <span key={offset} style={{ left: `${(offset - axisStart) / span * 100}%` }}>{clock(night.start + offset, zone)}</span>)}</div></div>}
-              {metrics.map(metric => <div className={`forecast-lane ${metric === 'Moon' ? 'forecast-moon-lane' : ''}`} key={metric}>
+              {metrics.map(metric => <div className="forecast-lane" key={metric}>
                 <span className="forecast-lane-label"><ForecastLaneIcon metric={metric} /></span>
                 <div className="forecast-track" role="group" aria-label={`${metric} for ${date}`}>
                   {night.darkIntervals.map(interval => <div className="forecast-dark-strip" key={interval.start} style={position(interval.start, interval.end, night.start)}>
-                    {segments(night, interval, metric).map(segment => <span key={segment.start} className={`forecast-segment ${segment.tone}`}
+                    {segments(night, interval, metric, zone).map(segment => <span key={segment.start} className={`forecast-segment ${segment.tone}`}
                       style={{ left: `${(segment.start - interval.start) / (interval.end - interval.start) * 100}%`, width: `${(segment.end - segment.start) / (interval.end - interval.start) * 100}%` }}
                       title={`${metric}: ${segment.label}, ${clock(segment.start, zone)} – ${clock(segment.end, zone)}`}
                       aria-label={`${metric}: ${segment.label}, ${clock(segment.start, zone)} to ${clock(segment.end, zone)}`}><span>{segment.label}</span></span>)}
                   </div>)}
-                  {metric === 'Moon' && night.moonEvents.filter(event => night.darkIntervals.some(interval => event.time >= interval.start && event.time < interval.end)).map(event => {
-                    const ratio = (event.time - night.start - axisStart) / span
-                    return <span key={`${event.type}-${event.time}`} className={`forecast-moon-event ${ratio > .8 ? 'align-end' : ratio < .2 ? 'align-start' : ''}`} style={{ left: `${ratio * 100}%` }}>{event.type === 'rise' ? 'Rise' : 'Set'} {clock(event.time, zone)}</span>
-                  })}
                 </div>
               </div>)}
             </div>
