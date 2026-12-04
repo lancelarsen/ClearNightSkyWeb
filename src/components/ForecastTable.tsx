@@ -2,10 +2,11 @@ import type { CSSProperties } from 'react'
 import type { Location, Night, TimeInterval } from '../domain/types'
 import { HOUR, formatTime } from '../domain/time'
 import { MoonPhaseIcon } from './MoonPhaseIcon'
+import { ForecastLaneIcon, type ForecastMetric } from './ForecastLaneIcon'
 import './ForecastTable.css'
 
 type Segment = TimeInterval & { label: string; tone: string }
-type Metric = 'Cloud' | 'Temp' | 'Wind' | 'Precip' | 'Moon'
+type Metric = ForecastMetric
 const metrics: Metric[] = ['Cloud', 'Temp', 'Wind', 'Precip', 'Moon']
 const clock = (instant: number, zone: string) => formatTime(instant, zone).replace(':00', '')
 const percent = (value: number | null | undefined) => value == null || !Number.isFinite(value) ? null : Math.round(value)
@@ -78,7 +79,7 @@ export function ForecastTable({ nights, location, bestNightDate }: { nights: Nig
             <div className="forecast-lanes">
               {differentClock && <div className="forecast-local-axis"><span>Local Time</span><div className="forecast-axis">{ticks.map(offset => <span key={offset} style={{ left: `${(offset - axisStart) / span * 100}%` }}>{clock(night.start + offset, zone)}</span>)}</div></div>}
               {metrics.map(metric => <div className={`forecast-lane ${metric === 'Moon' ? 'forecast-moon-lane' : ''}`} key={metric}>
-                <span className="forecast-lane-label">{metric}</span>
+                <span className="forecast-lane-label"><ForecastLaneIcon metric={metric} /></span>
                 <div className="forecast-track" role="group" aria-label={`${metric} for ${date}`}>
                   {night.darkIntervals.map(interval => <div className="forecast-dark-strip" key={interval.start} style={position(interval.start, interval.end, night.start)}>
                     {segments(night, interval, metric).map(segment => <span key={segment.start} className={`forecast-segment ${segment.tone}`}

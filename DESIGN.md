@@ -170,3 +170,11 @@ Designer checked the published forecast as the reference and the updated local a
 ## Direct Hero-to-Forecast Flow
 
 The separate Other Good Nights panel is removed at the user's request. Best Time to Stargaze now leads directly into the seven-night list; every qualifying night retains its Best or Good badge and viewing range there. Designer verified the resulting spacing in Chromium at 390 and 1440 pixels, with all seven rows and both badge types retained. This supersedes earlier guidance requiring a separate Other Good Nights card.
+
+## Selected Forecast Lane Icons
+
+Lance selected **Cloud 1, Temp 1, Wind 1, Precip 1, and Moon 2** from the [lane icon comparison](docs/design/lane-icon-concepts/selected-options.png). The first four use thin outlines: a closed cloud, bulb thermometer, three curling wind strokes, and a droplet. Moon 2 uses a filled crescent above a curved horizon with a downward arrow. It identifies the Moon rise/set lane; it does not report the current phase or imply that every displayed event is a set.
+
+`ForecastLaneIcon` implements these selections as 24-pixel SVGs using `currentColor`. Only the five lane labels change. The pinned metric-column width, table geometry, data, and separate calculated Moon phase remain unchanged. Each icon has a descriptive accessible name and native hover title. The droplet identifies precipitation probability, including frozen precipitation; it does not predict rain specifically. The existing text note continues to explain precipitation chance.
+
+The comparison image is retained as selection provenance. These compact vectors preserve its selected silhouettes without embedding the generated comparison raster in the application. Designer inspected the reference and checked source typing and lint; Coordinator owns the actual desktop, narrow, scrolling, and Red Mode browser comparison for this change.

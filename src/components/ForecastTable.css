@@ -19,7 +19,9 @@
 .forecast-recommendation { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10px; color: var(--good); }
 .forecast-lanes { flex: 1; min-width: 0; padding: 14px 0; }
 .forecast-lane { display: flex; height: 31px; align-items: center; }
-.forecast-lane-label { position: sticky; left: var(--date-width); z-index: 4; align-self: stretch; display: flex; align-items: center; background: var(--surface-muted); flex: 0 0 var(--metric-width); padding-left: 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.forecast-lane-label { position: sticky; left: var(--date-width); z-index: 4; align-self: stretch; display: flex; align-items: center; justify-content: center; background: var(--surface-muted); flex: 0 0 var(--metric-width); color: var(--muted); }
+.forecast-lane-icon { display: inline-flex; width: 24px; height: 24px; flex: 0 0 24px; }
+.forecast-lane-icon svg { display: block; }
 .forecast-track { flex: 1; position: relative; height: 26px; background: repeating-linear-gradient(90deg, transparent 0, transparent 69px, rgb(128 150 178 / 4%) 70px); }
 .forecast-dark-strip { position: absolute; top: 0; height: 26px; overflow: hidden; border-radius: 15px; background: var(--surface-raised); }
 .forecast-segment { position: absolute; top: 0; height: 100%; display: flex; align-items: center; justify-content: center; border-right: 1px solid rgb(8 14 22 / 60%); font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
@@ -62,5 +64,4 @@
   .forecast-date h3 { font-size: 14px; }
   .forecast-night-heading p { font-size: 10px; }
   .forecast-date-header { padding-left: 13px; font-size: 11px; }
-  .forecast-lane-label { padding-left: 7px; font-size: 14px; }
 }
