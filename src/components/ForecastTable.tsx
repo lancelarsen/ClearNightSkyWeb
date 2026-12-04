@@ -57,6 +57,8 @@ export function ForecastTable({ nights, location }: { nights: Night[]; location:
   ticks.push(axisEnd)
   const position = (start: number, end: number, origin: number): CSSProperties => ({ left: `${(start - origin - axisStart) / span * 100}%`, width: `${(end - start) / span * 100}%` })
   const zone = location.timeZone
+  const weekdayFormat = new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: 'short' })
+  const monthDayFormat = new Intl.DateTimeFormat('en-US', { timeZone: zone, month: 'short', day: 'numeric' })
   return <section className="forecast-table" aria-label="Nightly Forecast">
     <div className="forecast-scroll" role="region" aria-label="Hourly forecast. Scroll horizontally for later hours." tabIndex={0}>
       <div className="forecast-sheet" style={{ '--timeline-width': `${Math.max(720, span / HOUR * 70)}px` } as CSSProperties}>
@@ -65,13 +67,15 @@ export function ForecastTable({ nights, location }: { nights: Night[]; location:
           <div className="forecast-axis">{ticks.map(offset => <span key={offset} style={{ left: `${(offset - axisStart) / span * 100}%` }}>{clock(base + offset, zone)}</span>)}</div>
         </div>
         {nights.map(night => {
-          const date = new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: 'short', month: 'short', day: 'numeric' }).format(night.start)
+          const weekday = weekdayFormat.format(night.start)
+          const monthDay = monthDayFormat.format(night.start)
+          const date = `${weekday}, ${monthDay}`
           const differentClock = ticks.some(offset => clock(night.start + offset, zone) !== clock(base + offset, zone))
           const fullDark = night.astronomicalDarkIntervals ?? night.darkIntervals
           const remainingStart = night.darkIntervals[0]?.start
           const hasPassedHours = remainingStart !== undefined && fullDark.some(interval => interval.start < remainingStart)
           return <article className="forecast-night" key={night.date} aria-label={date}>
-            <div className="forecast-night-heading"><div className="forecast-date"><MoonPhaseIcon instant={(night.start + night.end) / 2} size={46} /><h3>{date}</h3></div>
+            <div className="forecast-night-heading"><div className="forecast-date"><MoonPhaseIcon instant={(night.start + night.end) / 2} size={46} /><h3><span>{weekday}</span><span>{monthDay}</span></h3></div>
               {fullDark.length === 0 && <p>{night.darkness === 'none' ? 'No Astronomical Night' : 'Dark Hours Unavailable'}</p>}
               {hasPassedHours && <small>Remaining From {clock(remainingStart, zone)}</small>}
               {night.coverage !== 'complete' && <small>{night.coverage === 'missing' ? 'Forecast Not Yet Available' : 'Partial Forecast'}</small>}

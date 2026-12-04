@@ -49,3 +49,9 @@ Lance requested dropping the Darker Hours and Less-Clear Alternative notes from 
 QA /root/qa reviewed the scoped change and identified an existing after-midnight assertion to move to the top recommendation. Lint, all 185 tests, and the production build passed. Coordinator compared the public version 17 night cards with the local Middleton forecast in Chrome at 1440 and 390 pixels. The former five notes were absent from the local cards. All seven dates and 35 tracks remained, the header still showed Darker Hours, and the narrow table scrolled without widening the page.
 
 Sites version 18 published source 01267bdb94e2a92181f414a55ff0a4ce82043de5. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_3eb0539285288191a9c5515af449f06f. Deployment appgdep_6b135058d1f08191b4448052dda3c604 succeeded. The hosted Chrome check at 1440 and 390 pixels confirmed the simplified Middleton day cards and the darker-hours note in the top recommendation.
+
+## Stack Weekday and Date
+
+Lance requested showing the weekday above the month and date to free horizontal space. The Moon phase stays beside the date, and article and track names still speak the complete date in the observing location's time zone. Designer /root/designer reviewed the narrower sticky column. QA /root/qa reviewed the formatting, accessible names, and offsets.
+
+Coordinator compared the local Middleton forecast with version 18 in Chrome at 1440, 390, and 320 pixels. The pinned column shrank from 174 to 146 pixels on desktop and from 118 to 106 on phones. May 30, Sep 30, and Nov 30 fit without wrapping. The date and metric columns stayed aligned after scrolling the phone table. Lint, all 185 tests, and the production build passed.

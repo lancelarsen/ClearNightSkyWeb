@@ -218,11 +218,14 @@ describe('Location and Forecast Interactions', () => {
     vi.mocked(buildForecast).mockReturnValue(result);
     render(<App />); await choose();
     await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
-    expect(screen.getByText('Tuesday, Dec 1')).toBeTruthy();
-    expect(screen.queryByText('Dec 2')).toBeNull();
+    const recommendation = screen.getByRole('region', { name: 'Best Time to Stargaze' });
+    expect(within(recommendation).getByText('Tuesday, Dec 1')).toBeTruthy();
+    expect(recommendation.textContent).not.toContain('Dec 2');
     const row = screen.getByRole('article', { name: 'Tue, Dec 1' });
-    expect(row.textContent).toContain('Tue, Dec 1');
-    expect(screen.getByText(/^2\s*AM – 4\s*AM$/)).toBeTruthy();
+    const dateHeading = within(row).getByRole('heading');
+    expect(within(dateHeading).getByText('Tue')).toBeTruthy();
+    expect(within(dateHeading).getByText('Dec 1')).toBeTruthy();
+    expect(within(recommendation).getByText(/^2\s*AM – 4\s*AM$/)).toBeTruthy();
     expect(row.textContent).not.toContain('(Dec');
   });
 
