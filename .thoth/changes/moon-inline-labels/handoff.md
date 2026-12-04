@@ -37,3 +37,7 @@ All 11 ForecastTable tests, lint, production client/Worker build, and diff check
 Lance removed the need for the bulk clear action in the footer. The footer keeps Add to Home Screen, and users can manage individual favorites from the location bar. QA /root/qa confirmed the scope and persistent location coverage. Lint, all 184 tests, and the production build passed.
 
 Coordinator compared the public version 15 reference with the local build in Chrome at 1440 and 390 pixels. Both loaded live Middleton forecasts. The local build had no bulk clear button, repeated dark-hour ranges, Best or Good badges in day cards, or forecast guidance. The five bars touched with only the four outer corners rounded, rise times appeared inside the Moon bar, and the narrow table scrolled without widening the page. Removing and re-adding the test favorite worked in the local browser.
+
+## Publication
+
+On December 4, Sites published version 16 for source d5e22977dfec689dfc84b6766fb31d77263a4286. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_fdc1cb95495c8191adbe6f6321d4a19e. Deployment appgdep_6b134e6fe1188191941d80e599a1e27e succeeded. After the update reached the public domains, Chrome verified a live Middleton forecast on clearnightsky.ailabs.com at 1440 and 390 pixels, including the simplified footer and individual favorite controls. This release resolves the pending verification and publication for the preceding changes in this handoff.
