@@ -227,10 +227,10 @@ describe('Location and Forecast Interactions', () => {
     }
     expect(screen.getAllByText('Partial Forecast')).toHaveLength(7);
     expect(within(rows[0]).getByText('Darker Hours')).toBeTruthy();
-    expect(within(rows[0]).getByText('Best')).toBeTruthy();
+    expect(within(rows[0]).queryByText('Best')).toBeNull();
   });
 
-  it('keeps every qualifying night identifiable beneath the compact recommendation', async () => {
+  it('keeps the compact recommendation without Best or Good badges in night rows', async () => {
     const result = outlook();
     const next = { ...result.bestWindow!, nightDate: result.nights[1].date,
       start: result.bestWindow!.start + 86400000, end: result.bestWindow!.end + 86400000 };
@@ -240,10 +240,10 @@ describe('Location and Forecast Interactions', () => {
     vi.mocked(buildForecast).mockReturnValue(result);
     render(<App />); await choose();
     await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
-    expect(within(screen.getByRole('article', { name: 'Tue, Dec 1' })).getByText('Best')).toBeTruthy();
+    expect(within(screen.getByRole('article', { name: 'Tue, Dec 1' })).queryByText('Best')).toBeNull();
     const otherGoodNight = screen.getByRole('article', { name: 'Wed, Dec 2' });
-    expect(within(otherGoodNight).getByText('Good')).toBeTruthy();
-    expect(otherGoodNight.textContent).toMatch(/8\s*PM – 10\s*PM/);
+    expect(within(otherGoodNight).queryByText('Good')).toBeNull();
+    expect(otherGoodNight.querySelector('.forecast-recommendation')).toBeNull();
     expect(within(screen.getByRole('article', { name: 'Thu, Dec 3' })).queryByText('Good')).toBeNull();
   });
 

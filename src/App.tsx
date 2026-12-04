@@ -165,7 +165,7 @@ export default function App() {
         <section className="forecast-section" aria-labelledby="forecast-title">
           <h2 id="forecast-title" className="sr-only">Nightly Forecast</h2>
           {(stale || forecastError) && <p className="stale-note" role="status">This forecast may be out of date. Refresh before heading out.</p>}
-          <ForecastTable nights={outlook.nights} location={forecast.location} bestNightDate={best?.nightDate} />
+          <ForecastTable nights={outlook.nights} location={forecast.location} />
         </section>
 
       </>}

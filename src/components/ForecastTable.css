@@ -16,7 +16,6 @@
 .forecast-date h3 { margin: 0; font-size: 18px; line-height: 1.35; max-width: 90px; }
 .forecast-night-heading p { margin: 10px 0 0; font-size: 11px; line-height: 1.6; color: var(--muted); }
 .forecast-night-heading small { display: block; margin-top: 8px; color: var(--subtle); font-size: 10px; }
-.forecast-recommendation { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 10px; color: var(--good); }
 .forecast-lanes { flex: 1; min-width: 0; padding: 14px 0; }
 .forecast-lane { display: flex; height: 26px; align-items: center; }
 .forecast-lane-label { position: sticky; left: var(--date-width); z-index: 4; align-self: stretch; display: flex; align-items: center; justify-content: center; background: var(--surface-muted); flex: 0 0 var(--metric-width); color: var(--muted); }

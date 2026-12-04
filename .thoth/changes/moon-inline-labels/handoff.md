@@ -19,3 +19,9 @@ QA confirmed the 26px contiguous stack and DST-safe corner selection in source. 
 Lance requested removing the repeated Dark time range from each day card because timing is already in the top bar. Coordinator removed that paragraph for normal nights while preserving No Astronomical Night, Dark Hours Unavailable, remaining-time notices, and recommendations. Shared timing and bar geometry are unchanged.
 
 QA /root/qa reviewed the scoped source change and identified a weak existing-test assertion; Coordinator corrected it to detect the removed Dark-plus-time text. All 11 ForecastTable tests pass. Lint and the production client/Worker build passed. The existing CUA initialization failure still leaves desktop/narrow visual acceptance and publication pending.
+
+## Remove Per-Night Best and Good Recommendations
+
+Lance requested removing Best and Good from day rows because the colored bars communicate conditions. Coordinator removed the badge-and-time recommendation line, unused table prop, and associated CSS. The header recommendation and forecast calculations remain unchanged. The selected reference remains the existing night-card table.
+
+QA /root/qa reviewed the source and identified existing App assertions that needed to follow the removal. Coordinator updated those assertions; all 184 tests across 12 files, lint, and the production client/Worker build passed. CUA was retried and again failed to initialize kernel assets, so desktop/narrow visual comparison and publication remain pending.

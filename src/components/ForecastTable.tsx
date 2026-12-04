@@ -43,7 +43,7 @@ function segments(night: Night, interval: TimeInterval, metric: Metric, zone: st
 }
 
 /** Shared elapsed-time axis preserves actual interval lengths, including DST nights. */
-export function ForecastTable({ nights, location, bestNightDate }: { nights: Night[]; location: Location; bestNightDate?: string }) {
+export function ForecastTable({ nights, location }: { nights: Night[]; location: Location }) {
   const offsets = nights.flatMap(night => (night.astronomicalDarkIntervals ?? night.darkIntervals).map(interval => ({ start: interval.start - night.start, end: interval.end - night.start })))
   const axisStart = offsets.length ? Math.min(...offsets.map(item => item.start)) : 6 * HOUR
   const axisEnd = offsets.length ? Math.max(...offsets.map(item => item.end)) : 18 * HOUR
@@ -76,7 +76,6 @@ export function ForecastTable({ nights, location, bestNightDate }: { nights: Nig
               {fullDark.length === 0 && <p>{night.darkness === 'none' ? 'No Astronomical Night' : 'Dark Hours Unavailable'}</p>}
               {hasPassedHours && <small>Remaining From {clock(remainingStart, zone)}</small>}
               {night.coverage !== 'complete' && <small>{night.coverage === 'missing' ? 'Forecast Not Yet Available' : 'Partial Forecast'}</small>}
-              {night.bestWindow && <div className="forecast-recommendation"><strong className="badge">{night.date === bestNightDate ? 'Best' : 'Good'}</strong><span>{clock(night.bestWindow.start, zone)} – {clock(night.bestWindow.end, zone)}</span></div>}
               {night.darkerWindows.length > 0 && <small><strong>Darker Hours</strong><br />{night.darkerWindows.map(window => `${clock(window.start, zone)} – ${clock(window.end, zone)}`).join(' · ')}</small>}
               {!night.bestWindow && night.alternatives[0] && <small><strong>{night.alternatives[0].kind === 'shorter' ? 'Shorter Clear Window' : 'Less-Clear Alternative'}</strong><br />{clock(night.alternatives[0].start, zone)} – {clock(night.alternatives[0].end, zone)}</small>}
               {differentClock && <small>Clock Change · See Row Times</small>}
