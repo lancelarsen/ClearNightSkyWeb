@@ -61,3 +61,5 @@ Sites version 19 published source 6972cab9fc0f29c24ed462f9436fb62c9d33696c. Save
 ## Move Date Above the Moon
 
 Lance requested moving the two-line date above the Moon phase. The date and Moon now share a centered vertical layout. QA /root/qa reviewed the source. Lint, 185 tests, and the production build passed. Coordinator compared public version 19 with the local Middleton forecast in Chrome at 1440, 390, and 320 pixels. The date was centered above the Moon at all three widths, and the pinned columns stayed aligned after scrolling on phones.
+
+Sites version 20 published source d6eb04d3806a59355967a5cbef0ed4963623e321. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_99cd11c0f02c81919e53137310a15599. Deployment appgdep_6b1353a70a888191a30f1ce8e9e1305b succeeded. The public Middleton forecast passed the same Chrome checks at 1440, 390, and 320 pixels.
