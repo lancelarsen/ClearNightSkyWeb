@@ -55,3 +55,5 @@ Sites version 18 published source 01267bdb94e2a92181f414a55ff0a4ce82043de5. Save
 Lance requested showing the weekday above the month and date to free horizontal space. The Moon phase stays beside the date, and article and track names still speak the complete date in the observing location's time zone. Designer /root/designer reviewed the narrower sticky column. QA /root/qa reviewed the formatting, accessible names, and offsets.
 
 Coordinator compared the local Middleton forecast with version 18 in Chrome at 1440, 390, and 320 pixels. The pinned column shrank from 174 to 146 pixels on desktop and from 118 to 106 on phones. May 30, Sep 30, and Nov 30 fit without wrapping. The date and metric columns stayed aligned after scrolling the phone table. Lint, all 185 tests, and the production build passed.
+
+Sites version 19 published source 6972cab9fc0f29c24ed462f9436fb62c9d33696c. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_51b26afca888819195cbc3e4fab98c2e. Deployment appgdep_6b1351241eb881918a7348e60ed91d2b succeeded. The public Middleton forecast passed the same Chrome checks at 1440, 390, and 320 pixels.
