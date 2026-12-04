@@ -13,3 +13,9 @@ Lance requested removing all gaps between the five metric bars and rounding only
 Coordinator retried the browser tool, which still fails during kernel-asset initialization before opening a page. Visual verification and publication of both the inline Moon labels and continuous-stack change remain pending. QA /root/qa is checking the CSS and production build; no browser result is implied by those checks.
 
 QA confirmed the 26px contiguous stack and DST-safe corner selection in source. Lint, TypeScript/client/Worker build, and diff checks passed under Node 24.22.3. No additional tests were introduced for the CSS-only change. Browser acceptance remains unverified, and publication remains pending.
+
+## Remove Repeated Dark Hours
+
+Lance requested removing the repeated Dark time range from each day card because timing is already in the top bar. Coordinator removed that paragraph for normal nights while preserving No Astronomical Night, Dark Hours Unavailable, remaining-time notices, and recommendations. Shared timing and bar geometry are unchanged.
+
+QA /root/qa reviewed the scoped source change and identified a weak existing-test assertion; Coordinator corrected it to detect the removed Dark-plus-time text. All 11 ForecastTable tests pass. Lint and the production client/Worker build passed. The existing CUA initialization failure still leaves desktop/narrow visual acceptance and publication pending.

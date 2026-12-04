@@ -69,12 +69,11 @@ export function ForecastTable({ nights, location, bestNightDate }: { nights: Nig
           const date = new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: 'short', month: 'short', day: 'numeric' }).format(night.start)
           const differentClock = ticks.some(offset => clock(night.start + offset, zone) !== clock(base + offset, zone))
           const fullDark = night.astronomicalDarkIntervals ?? night.darkIntervals
-          const darkText = fullDark.map(interval => `${clock(interval.start, zone)} – ${clock(interval.end, zone)}`).join(' · ')
           const remainingStart = night.darkIntervals[0]?.start
           const hasPassedHours = remainingStart !== undefined && fullDark.some(interval => interval.start < remainingStart)
           return <article className="forecast-night" key={night.date} aria-label={date}>
             <div className="forecast-night-heading"><div className="forecast-date"><MoonPhaseIcon instant={(night.start + night.end) / 2} size={46} /><h3>{date}</h3></div>
-              <p>{darkText ? <>Dark<br />{darkText}</> : night.darkness === 'none' ? 'No Astronomical Night' : 'Dark Hours Unavailable'}</p>
+              {fullDark.length === 0 && <p>{night.darkness === 'none' ? 'No Astronomical Night' : 'Dark Hours Unavailable'}</p>}
               {hasPassedHours && <small>Remaining From {clock(remainingStart, zone)}</small>}
               {night.coverage !== 'complete' && <small>{night.coverage === 'missing' ? 'Forecast Not Yet Available' : 'Partial Forecast'}</small>}
               {night.bestWindow && <div className="forecast-recommendation"><strong className="badge">{night.date === bestNightDate ? 'Best' : 'Good'}</strong><span>{clock(night.bestWindow.start, zone)} – {clock(night.bestWindow.end, zone)}</span></div>}

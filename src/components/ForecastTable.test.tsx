@@ -179,7 +179,7 @@ describe('Five-Track Night Cards', () => {
       moonEvents: [{ time: at(1), type: 'rise' }],
     })]} location={location} />)
     const card = screen.getByRole('article', { name: 'Wed, Dec 2' })
-    expect(within(card).getByText('Dark', { exact: false }).textContent).toBe('Dark6 PM – 12 AM')
+    expect(within(card).queryByText(/^Dark\s*\d/)).toBeNull()
     expect(within(card).getByText('Remaining From 9 PM')).toBeTruthy()
     expect(labels(track('Cloud'))).toEqual(['Cloud: 10%, 9 PM to 12 AM'])
     const strip = track('Cloud').querySelector<HTMLElement>('.forecast-dark-strip')!
