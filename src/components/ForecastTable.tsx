@@ -75,7 +75,11 @@ export function ForecastTable({ nights, location }: { nights: Night[]; location:
           const remainingStart = night.darkIntervals[0]?.start
           const hasPassedHours = remainingStart !== undefined && fullDark.some(interval => interval.start < remainingStart)
           return <article className="forecast-night" key={night.date} aria-label={date}>
-            <div className="forecast-night-heading"><div className="forecast-date"><MoonPhaseIcon instant={(night.start + night.end) / 2} size={46} /><h3><span>{weekday}</span><span>{monthDay}</span></h3></div>
+            <div className="forecast-night-heading">
+              <div className="forecast-date">
+                <h3><span>{weekday}</span><span>{monthDay}</span></h3>
+                <MoonPhaseIcon instant={(night.start + night.end) / 2} size={46} />
+              </div>
               {fullDark.length === 0 && <p>{night.darkness === 'none' ? 'No Astronomical Night' : 'Dark Hours Unavailable'}</p>}
               {hasPassedHours && <small>Remaining From {clock(remainingStart, zone)}</small>}
               {night.coverage !== 'complete' && <small>{night.coverage === 'missing' ? 'Forecast Not Yet Available' : 'Partial Forecast'}</small>}

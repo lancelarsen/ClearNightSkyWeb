@@ -57,3 +57,7 @@ Lance requested showing the weekday above the month and date to free horizontal 
 Coordinator compared the local Middleton forecast with version 18 in Chrome at 1440, 390, and 320 pixels. The pinned column shrank from 174 to 146 pixels on desktop and from 118 to 106 on phones. May 30, Sep 30, and Nov 30 fit without wrapping. The date and metric columns stayed aligned after scrolling the phone table. Lint, all 185 tests, and the production build passed.
 
 Sites version 19 published source 6972cab9fc0f29c24ed462f9436fb62c9d33696c. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_51b26afca888819195cbc3e4fab98c2e. Deployment appgdep_6b1351241eb881918a7348e60ed91d2b succeeded. The public Middleton forecast passed the same Chrome checks at 1440, 390, and 320 pixels.
+
+## Move Date Above the Moon
+
+Lance requested moving the two-line date above the Moon phase. The date and Moon now share a centered vertical layout. QA /root/qa reviewed the source. Lint, 185 tests, and the production build passed. Coordinator compared public version 19 with the local Middleton forecast in Chrome at 1440, 390, and 320 pixels. The date was centered above the Moon at all three widths, and the pinned columns stayed aligned after scrolling on phones.
