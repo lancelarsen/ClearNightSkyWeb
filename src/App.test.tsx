@@ -342,20 +342,14 @@ describe('Location and Forecast Interactions', () => {
 });
 
 describe('Device Preferences', () => {
-  it('clears a persisted recent location even when no favorites were saved', async () => {
-    const mounted = render(<App />); const user = await choose();
+  it('restores the recent location after remount even when no favorites were saved', async () => {
+    const mounted = render(<App />); await choose();
     await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
     mounted.unmount();
-    render(<App />);
-    await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
-    expect(screen.queryByText('Favorites', { exact: true })).toBeNull();
-    await user.click(screen.getByRole('button', { name: 'Clear Saved Locations' }));
-    expect(screen.queryByRole('button', { name: 'Clear Saved Locations' })).toBeNull();
-    cleanup();
     vi.mocked(fetchForecast).mockClear();
     render(<App />);
-    expect(screen.getByRole('heading', { name: /Your Next Night/ })).toBeTruthy();
-    expect(fetchForecast).not.toHaveBeenCalled();
+    await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
+    expect(fetchForecast).toHaveBeenCalledWith(milwaukee, expect.any(AbortSignal));
     expect(screen.queryByRole('button', { name: 'Clear Saved Locations' })).toBeNull();
   });
 
@@ -382,10 +376,7 @@ describe('Device Preferences', () => {
     await user.click(screen.getByRole('button', { name: 'Choose a Favorite Location' }));
     expect(screen.queryByRole('button', { name: madison.name })).toBeNull();
     expect(screen.getByRole('button', { name: milwaukee.name })).toBeTruthy();
-    await user.click(screen.getByRole('button', { name: 'Clear Saved Locations' }));
-    cleanup(); render(<App />);
     expect(screen.queryByRole('button', { name: 'Clear Saved Locations' })).toBeNull();
-    expect(screen.getByRole('heading', { name: /Your Next Night/ })).toBeTruthy();
   });
 
   it('keeps favorites usable for the visit when storage fails', async () => {

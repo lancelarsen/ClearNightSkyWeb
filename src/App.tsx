@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Compass, List, LoaderCircle, LocateFixed, MapPin, Moon, RefreshCw, Search, Star, Trash2 } from 'lucide-react';
+import { Compass, List, LoaderCircle, LocateFixed, MapPin, Moon, RefreshCw, Search, Star } from 'lucide-react';
 import type { Forecast, Location, Night, ViewingWindow } from './domain/types';
 import { buildForecast } from './domain/recommendations';
 import { ForecastTable } from './components/ForecastTable';
@@ -170,6 +170,6 @@ export default function App() {
 
       </>}
     </main>
-    <footer className="app-footer"><div><span><a href="https://www.weather.gov/" target="_blank" rel="noreferrer">National Weather Service</a></span>{forecast && <span className="freshness">Fetched {time(forecast.fetchedAt, zone)} · Issued {new Intl.DateTimeFormat('en-US', { timeZone: zone, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(forecast.issuedAt)}</span>}</div><p><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> / <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a></p><div className="footer-bottom"><InstallApp />{(preferences.favorites.length > 0 || preferences.recent || preferences.searchQuery) && <button onClick={() => { setQuery(''); setPreferences(current => ({ ...current, favorites: [], recent: null, searchQuery: '' })); }}><Trash2 size={12} /> Clear Saved Locations</button>}</div></footer>
+    <footer className="app-footer"><div><span><a href="https://www.weather.gov/" target="_blank" rel="noreferrer">National Weather Service</a></span>{forecast && <span className="freshness">Fetched {time(forecast.fetchedAt, zone)} · Issued {new Intl.DateTimeFormat('en-US', { timeZone: zone, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(forecast.issuedAt)}</span>}</div><p><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> / <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a></p><div className="footer-bottom"><InstallApp /></div></footer>
   </div>;
 }

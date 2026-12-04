@@ -31,3 +31,9 @@ QA /root/qa reviewed the source and identified existing App assertions that need
 Lance requested removing the cloud/precip explanation, astronomical-hours/Moon explanation, and horizontal-scroll instruction. Coordinator removed the footer and duplicate mobile hint, their unused CSS, and updated the existing hint assertion. QA /root/qa found no unintended changes: keyboard focus, the accessible scroll-region description, horizontal overflow, and forecast data remain intact. The existing night-card table is the reference.
 
 All 11 ForecastTable tests, lint, production client/Worker build, and diff checks passed. The browser-tool initialization failure recorded above still leaves visual comparison and publication pending.
+
+## Remove Clear Saved Locations
+
+Lance removed the need for the bulk clear action in the footer. The footer keeps Add to Home Screen, and users can manage individual favorites from the location bar. QA /root/qa confirmed the scope and persistent location coverage. Lint, all 184 tests, and the production build passed.
+
+Coordinator compared the public version 15 reference with the local build in Chrome at 1440 and 390 pixels. Both loaded live Middleton forecasts. The local build had no bulk clear button, repeated dark-hour ranges, Best or Good badges in day cards, or forecast guidance. The five bars touched with only the four outer corners rounded, rise times appeared inside the Moon bar, and the narrow table scrolled without widening the page. Removing and re-adding the test favorite worked in the local browser.

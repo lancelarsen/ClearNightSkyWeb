@@ -10,7 +10,7 @@ ClearNightSky is public without sign-in at [clearnightsky.ailabs.com](https://cl
 
 Use Node 24 and the commands in [Development](DEVELOPMENT.md#local-commands). `npm run dev` starts both the loopback NWS adapter and Vite; stopping that command stops both child processes. The adapter normally listens at 127.0.0.1:3001. Vite prints its actual URL and may choose another port when 5173 is occupied. This implementation session uses 5174. `npm run build` now produces the browser assets and the self-contained Worker. Vite preview still needs the local API adapter and does not exercise the Worker deployment.
 
-The adapter holds only bounded in-memory request/cache state. Restarting it drops that cache and pending requests without changing browser favorites or preferences. Browser preferences belong to the exact origin, including its port, so changing the Vite port can appear to lose saved locations. Clear Saved Locations removes recent and favorite locations through the app; clearing browser site data also removes display preferences. Do not erase site data as a routine provider-error fix.
+The adapter holds only bounded in-memory request/cache state. Restarting it drops that cache and pending requests without changing browser favorites or preferences. Browser preferences belong to the exact origin, including its port, so changing the Vite port can appear to lose saved locations. Remove individual favorites through the app. Clearing browser site data removes all saved locations and display preferences. Do not erase site data as a routine provider-error fix.
 
 ## Local Health and Recovery
 
