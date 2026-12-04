@@ -5,3 +5,11 @@ Lance requested rise/set times inside the horizon text, for example Below Horizo
 QA /root/qa updates the existing Moon tests and runs relevant checks. Coordinator inspected the supplied production screenshot and current owning sources. Primary browser validation is blocked by CUA kernel-assets initialization failure, including after reset. This is a tool failure, not an observed application failure. No visual acceptance or publication is claimed yet.
 
 QA passed lint, type checking, all 184 tests across 12 files, production build, and diff checks under Node 24.22.3. Existing tests verify inline rise/set text, unchanged segment geometry, and omission of events outside the displayed interval. QA has no CUA entry point, so it could not supply the missing browser check. Source is committed and pushed; publication remains pending the required real-browser comparison. No application logic or forecast calculation changed.
+
+## Continuous Forecast Stack
+
+Lance requested removing all gaps between the five metric bars and rounding only the stack's outside corners. Designer /root/designer made a CSS-only change: lane and bar heights both measure 26px; Cloud has the two rounded top corners, Moon has the two rounded bottom corners, and all internal corners are square. The first-lane selector excludes the optional DST time-axis row. Night-card separation, pinned icons, and inline Moon event labels remain unchanged.
+
+Coordinator retried the browser tool, which still fails during kernel-asset initialization before opening a page. Visual verification and publication of both the inline Moon labels and continuous-stack change remain pending. QA /root/qa is checking the CSS and production build; no browser result is implied by those checks.
+
+QA confirmed the 26px contiguous stack and DST-safe corner selection in source. Lint, TypeScript/client/Worker build, and diff checks passed under Node 24.22.3. No additional tests were introduced for the CSS-only change. Browser acceptance remains unverified, and publication remains pending.

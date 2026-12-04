@@ -16,6 +16,8 @@ Lance then selected the top layout from [concept 5, Observatory Ledger](docs/des
 
 Lance authorized implementation on December 3. The compact header and five-track Night Cards replace the earlier large forecast hero and expandable hourly cells. Retain location functionality, recommendation information, and all seven forecast nights.
 
+Lance subsequently requested a continuous five-bar stack with no vertical gaps. Only Cloud's top corners and Moon's bottom corners curve; all interior corners are square. This supersedes the earlier separate pill rounding for each lane. Moon rise/set labels sit inline with the corresponding horizon state, such as Below Horizon (Rise 5:10 AM), without a separate marker row. These follow-up changes await browser verification and publication.
+
 ## Five-Track Implementation Verification
 
 Coordinator compared the live production page with the selected five-track composite, then checked the implemented page at 1440, 390, and 320 pixels in the in-app browser. The compact header retains the approved brand and location controls. Night cards retain subtle outlines, continuous bars with rounded outer ends, Moon phases, and recommendation context. Date and metric columns stay pinned while the shared timeline scrolls horizontally. Desktop and narrow normal/red layouts were inspected; document width matched viewport width at both narrow sizes.
