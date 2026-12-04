@@ -43,7 +43,7 @@ describe('Five-Track Night Cards', () => {
     expect(within(card).queryByRole('button')).toBeNull()
     expect(within(card).getAllByRole('img', { name: /illuminated|Moon phase unavailable/ })).toHaveLength(1)
     expect(card.querySelector('img.weather-icon, .lucide-thermometer, .lucide-wind')).toBeNull()
-    expect(screen.getAllByText('Scroll Horizontally for Later Hours →').length).toBeGreaterThan(0)
+    expect(screen.queryByText(/Scroll Horizontally for Later Hours/)).toBeNull()
   })
 
   it('merges adjacent equal displayed values independently for each weather metric', () => {

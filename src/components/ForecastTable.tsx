@@ -58,7 +58,6 @@ export function ForecastTable({ nights, location }: { nights: Night[]; location:
   const position = (start: number, end: number, origin: number): CSSProperties => ({ left: `${(start - origin - axisStart) / span * 100}%`, width: `${(end - start) / span * 100}%` })
   const zone = location.timeZone
   return <section className="forecast-table" aria-label="Nightly Forecast">
-    <p className="forecast-scroll-hint forecast-scroll-hint-top">Scroll Horizontally for Later Hours →</p>
     <div className="forecast-scroll" role="region" aria-label="Hourly forecast. Scroll horizontally for later hours." tabIndex={0}>
       <div className="forecast-sheet" style={{ '--timeline-width': `${Math.max(720, span / HOUR * 70)}px` } as CSSProperties}>
         <div className="forecast-time-header">
@@ -98,6 +97,5 @@ export function ForecastTable({ nights, location }: { nights: Night[]; location:
         })}
       </div>
     </div>
-    <div className="forecast-table-notes"><p>Cloud = Sky Covered · Precip = Chance of Precipitation</p><p>Astronomical Dark Hours · Moon Rise/Set Shown Within Dark Hours</p><p className="forecast-scroll-hint">Scroll Horizontally for Later Hours →</p></div>
   </section>
 }

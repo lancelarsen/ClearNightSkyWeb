@@ -25,3 +25,9 @@ QA /root/qa reviewed the scoped source change and identified a weak existing-tes
 Lance requested removing Best and Good from day rows because the colored bars communicate conditions. Coordinator removed the badge-and-time recommendation line, unused table prop, and associated CSS. The header recommendation and forecast calculations remain unchanged. The selected reference remains the existing night-card table.
 
 QA /root/qa reviewed the source and identified existing App assertions that needed to follow the removal. Coordinator updated those assertions; all 184 tests across 12 files, lint, and the production client/Worker build passed. CUA was retried and again failed to initialize kernel assets, so desktop/narrow visual comparison and publication remain pending.
+
+## Remove Forecast Guidance Text
+
+Lance requested removing the cloud/precip explanation, astronomical-hours/Moon explanation, and horizontal-scroll instruction. Coordinator removed the footer and duplicate mobile hint, their unused CSS, and updated the existing hint assertion. QA /root/qa found no unintended changes: keyboard focus, the accessible scroll-region description, horizontal overflow, and forecast data remain intact. The existing night-card table is the reference.
+
+All 11 ForecastTable tests, lint, production client/Worker build, and diff checks passed. The browser-tool initialization failure recorded above still leaves visual comparison and publication pending.

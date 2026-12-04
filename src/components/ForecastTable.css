@@ -40,17 +40,12 @@
 .forecast-segment.unknown { background: repeating-linear-gradient(135deg, var(--surface-raised), var(--surface-raised) 5px, var(--surface-muted) 5px, var(--surface-muted) 10px); color: var(--muted); }
 .forecast-local-axis { display: flex; height: 24px; color: var(--subtle); }
 .forecast-local-axis > span { flex: 0 0 var(--metric-width); padding-left: 8px; font-size: 8px; }
-.forecast-table-notes { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; padding: 0 8px; }
-.forecast-table-notes p { font-size: 12px; color: var(--subtle); margin: 0; line-height: 1.6; }
-.forecast-scroll-hint { width: 100%; }
-.forecast-scroll-hint-top { display: none; color: var(--subtle); font-size: 12px; margin: 0 4px 10px; }
 :root[data-theme='red'] .forecast-segment { background: var(--surface-raised); color: var(--text); border-color: var(--border); }
 :root[data-theme='red'] .forecast-segment.moon-up { background: var(--border); }
 :root[data-theme='red'] .forecast-segment.moon-down { background: var(--surface); }
 :root[data-theme='red'] .forecast-segment.cloud-clear { background: var(--good-bg); }
 :root[data-theme='red'] .forecast-segment.cloud-high { background: var(--error-bg); }
 @media (max-width: 600px) {
-  .forecast-scroll-hint-top { display: block; }
   .forecast-sheet { --date-width: 118px; --metric-width: 60px; }
   .forecast-night-heading { padding: 14px 8px; }
   .forecast-date { gap: 2px; }
