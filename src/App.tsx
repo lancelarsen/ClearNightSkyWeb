@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Compass, List, LoaderCircle, LocateFixed, MapPin, Moon, RefreshCw, Search, Star } from 'lucide-react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Compass, Info, List, LoaderCircle, LocateFixed, MapPin, Moon, RefreshCw, Search, Star } from 'lucide-react';
 import type { Forecast, Location, Night, ViewingWindow } from './domain/types';
 import { buildForecast } from './domain/recommendations';
 import { ForecastTable } from './components/ForecastTable';
@@ -15,6 +15,29 @@ const duration = (minutes: number) => {
   return rounded % 60 === 0 ? `${rounded / 60} hours` : `${Math.floor(rounded / 60)}h ${rounded % 60}m`;
 };
 const message = (error: unknown) => error instanceof Error ? error.message : 'Something went wrong. Please try again.';
+
+function ForecastInformation({ forecast, zone }: { forecast: Forecast | null; zone: string }) {
+  const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
+
+  return <div className="forecast-info" onKeyDown={event => {
+    if (event.key !== 'Escape' || !open) return;
+    event.stopPropagation();
+    setOpen(false);
+    buttonRef.current?.focus();
+  }}>
+    <button ref={buttonRef} type="button" className="forecast-info-button" aria-label="Forecast Information"
+      aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(value => !value)}>
+      <Info size={18} aria-hidden="true" />
+    </button>
+    <div id={panelId} className="forecast-info-panel" role="region" aria-label="Forecast Information" hidden={!open}>
+      <a href="https://www.weather.gov/" target="_blank" rel="noreferrer">National Weather Service</a>
+      {forecast && <p>Fetched {time(forecast.fetchedAt, zone)} · Issued {new Intl.DateTimeFormat('en-US', { timeZone: zone, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(forecast.issuedAt)}</p>}
+      <p><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> / <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a></p>
+    </div>
+  </div>;
+}
 
 export default function App() {
   const [initial] = useState(readPreferences);
@@ -170,6 +193,11 @@ export default function App() {
 
       </>}
     </main>
-    <footer className="app-footer"><div><span><a href="https://www.weather.gov/" target="_blank" rel="noreferrer">National Weather Service</a></span>{forecast && <span className="freshness">Fetched {time(forecast.fetchedAt, zone)} · Issued {new Intl.DateTimeFormat('en-US', { timeZone: zone, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(forecast.issuedAt)}</span>}</div><p><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> / <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a></p><div className="footer-bottom"><InstallApp /></div></footer>
+    <footer className="app-footer">
+      <div className="footer-bottom">
+        <InstallApp />
+        <ForecastInformation forecast={forecast} zone={zone} />
+      </div>
+    </footer>
   </div>;
 }

@@ -53,6 +53,27 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.resetAllMocks(); });
 
 describe('Location and Forecast Interactions', () => {
+  it('shows forecast sources and timestamps only when the information panel is open', async () => {
+    render(<App />); const user = await choose();
+    await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
+    const info = screen.getByRole('button', { name: 'Forecast Information' });
+    expect(screen.queryByRole('link', { name: 'National Weather Service' })).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Forecast Information' })).toBeNull();
+
+    await user.click(info);
+    const panel = screen.getByRole('region', { name: 'Forecast Information' });
+    expect(within(panel).getByText(/^Fetched 12 PM .* Issued Dec 1, 11:00 AM$/)).toBeTruthy();
+    expect(within(panel).getAllByRole('link').map(link => link.getAttribute('href'))).toEqual([
+      'https://www.weather.gov/', 'https://open-meteo.com/', 'https://www.geonames.org/',
+    ]);
+
+    await user.tab();
+    expect(document.activeElement).toBe(within(panel).getByRole('link', { name: 'National Weather Service' }));
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('region', { name: 'Forecast Information' })).toBeNull();
+    expect(document.activeElement).toBe(info);
+  });
+
   it.each(['search', 'favorites'])('restores remembered %s location without requesting GPS', async locationMode => {
     const getCurrentPosition = vi.fn();
     Object.defineProperty(navigator, 'geolocation', { configurable: true, value: { getCurrentPosition } });
@@ -169,8 +190,6 @@ describe('Location and Forecast Interactions', () => {
       expect(screen.queryByText(text)).toBeNull();
     }
     expect(screen.getAllByText('Partial Forecast')).toHaveLength(7);
-    expect(screen.getByRole('link', { name: 'National Weather Service' })).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Open-Meteo' })).toBeTruthy();
   });
 
   it('shows known readings without filling missing weather data with clear conditions', async () => {

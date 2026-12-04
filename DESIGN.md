@@ -147,6 +147,8 @@ I inspected the production location controls before implementation and checked t
 
 ## Add to Home Screen
 
+The Forecast Information icon in the footer opens the provider links and the forecast's fetched and issued times in the observing location's time zone. The panel opens above the icon. Press Escape to close it and return focus to the icon.
+
 The footer includes an Add to Home Screen action. It hides in standalone display mode, for the iOS standalone flag, and after an `appinstalled` event. A retained browser installation event is consumed only on an explicit click and is never reused. Without that event, the action toggles a dismissible inline guide. iPhone/iPad guidance uses Share → Add to Home Screen → Add; other browsers receive menu-based guidance when available. No service worker or offline forecast behavior was added.
 
 The implementation follows the existing production footer action styling inspected at https://clearnightsky.ailabs.com/. I observed the new local footer action at desktop and narrow widths. Chrome automation did not produce a visible inline guide or verifiable native prompt after activation, but the Coordinator independently verified the inline guide opening, dismiss-focus return, and 390-pixel regular/red and 1440-pixel desktop layouts in the in-app browser. Component tests cover prompt lifecycle, fallback guidance, installed-state hiding, and listener cleanup; those tests do not establish physical iPhone installation behavior.

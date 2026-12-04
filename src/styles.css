@@ -231,16 +231,16 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
 .how-it-works[open] summary svg { transform: rotate(180deg); }
 .how-it-works p { max-width: 760px; padding: 0 0 14px; color: var(--subtle); font-size: 12px; line-height: 1.8; }
 
-.app-footer { margin-top: 28px; padding: 23px 0 32px; border-top: 1px solid var(--border-soft); color: var(--subtle); font-size: 11px; line-height: 1.8; }
-.app-footer > div:first-child { display: flex; justify-content: space-between; flex-wrap: wrap; column-gap: 18px; row-gap: 6px; }
-.app-footer > div:first-child > span:first-child { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; }
-.app-footer > div:first-child > span:first-child > svg { margin-right: 4px; }
+.app-footer { margin-top: 28px; padding: 12px 0 32px; border-top: 1px solid var(--border-soft); color: var(--subtle); font-size: 11px; line-height: 1.8; }
 .app-footer a { color: var(--muted); }
-.app-footer p { margin-top: 7px; }
-.footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; margin-top: 17px; padding-top: 15px; border-top: 1px solid var(--border-soft); font-size: 10px; }
-.footer-bottom > span { display: inline-flex; align-items: center; gap: 6px; }
+.footer-bottom { display: flex; align-items: flex-start; justify-content: flex-end; gap: 12px; }
 .footer-bottom button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 5px 0; background: transparent; color: var(--muted); font-size: 11px; }
 .footer-bottom button:hover { color: var(--text); }
+.forecast-info { position: relative; flex: 0 0 auto; }
+.footer-bottom .forecast-info-button { justify-content: center; width: 44px; border-radius: 10px; }
+.forecast-info-button[aria-expanded='true'] { background: var(--surface-hover); color: var(--text); }
+.forecast-info-panel { position: absolute; z-index: 5; right: 0; bottom: calc(100% + 4px); width: max-content; max-width: min(350px, calc(100vw - 32px)); padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 13px; line-height: 1.6; }
+.forecast-info-panel p { margin: 6px 0 0; }
 .spin { animation: spin 1.2s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -316,8 +316,6 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
   .forecast-legend { font-size: 10px; gap: 10px; }
   .time-explainer { font-size: 10px; }
   .app-footer { font-size: 10px; margin-top: 21px; }
-  .app-footer > div:first-child { flex-direction: column; }
-  .footer-bottom { align-items: flex-start; }
   .error-banner { align-items: flex-start; gap: 10px; padding: 14px; }
 }
 
