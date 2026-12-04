@@ -41,3 +41,9 @@ Coordinator compared the public version 15 reference with the local build in Chr
 ## Publication
 
 On December 4, Sites published version 16 for source d5e22977dfec689dfc84b6766fb31d77263a4286. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_fdc1cb95495c8191adbe6f6321d4a19e. Deployment appgdep_6b134e6fe1188191941d80e599a1e27e succeeded. After the update reached the public domains, Chrome verified a live Middleton forecast on clearnightsky.ailabs.com at 1440 and 390 pixels, including the simplified footer and individual favorite controls. This release resolves the pending verification and publication for the preceding changes in this handoff.
+
+## Remove Per-Night Viewing Notes
+
+Lance requested dropping the Darker Hours and Less-Clear Alternative notes from the day cards. The same row-level alternative block also rendered Shorter Clear Window, so removing it covers both alternative types and their times. The top recommendation still shows darker hours or an alternative when applicable.
+
+QA /root/qa reviewed the scoped change and identified an existing after-midnight assertion to move to the top recommendation. Lint, all 185 tests, and the production build passed. Coordinator compared the public version 17 night cards with the local Middleton forecast in Chrome at 1440 and 390 pixels. The former five notes were absent from the local cards. All seven dates and 35 tracks remained, the header still showed Darker Hours, and the narrow table scrolled without widening the page.

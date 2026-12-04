@@ -75,8 +75,6 @@ export function ForecastTable({ nights, location }: { nights: Night[]; location:
               {fullDark.length === 0 && <p>{night.darkness === 'none' ? 'No Astronomical Night' : 'Dark Hours Unavailable'}</p>}
               {hasPassedHours && <small>Remaining From {clock(remainingStart, zone)}</small>}
               {night.coverage !== 'complete' && <small>{night.coverage === 'missing' ? 'Forecast Not Yet Available' : 'Partial Forecast'}</small>}
-              {night.darkerWindows.length > 0 && <small><strong>Darker Hours</strong><br />{night.darkerWindows.map(window => `${clock(window.start, zone)} – ${clock(window.end, zone)}`).join(' · ')}</small>}
-              {!night.bestWindow && night.alternatives[0] && <small><strong>{night.alternatives[0].kind === 'shorter' ? 'Shorter Clear Window' : 'Less-Clear Alternative'}</strong><br />{clock(night.alternatives[0].start, zone)} – {clock(night.alternatives[0].end, zone)}</small>}
               {differentClock && <small>Clock Change · See Row Times</small>}
             </div>
             <div className="forecast-lanes">

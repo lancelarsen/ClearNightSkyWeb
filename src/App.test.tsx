@@ -222,7 +222,7 @@ describe('Location and Forecast Interactions', () => {
     expect(screen.queryByText('Dec 2')).toBeNull();
     const row = screen.getByRole('article', { name: 'Tue, Dec 1' });
     expect(row.textContent).toContain('Tue, Dec 1');
-    expect(row.textContent).toMatch(/2\s*AM – 4\s*AM/);
+    expect(screen.getByText(/^2\s*AM – 4\s*AM$/)).toBeTruthy();
     expect(row.textContent).not.toContain('(Dec');
   });
 
@@ -245,7 +245,8 @@ describe('Location and Forecast Interactions', () => {
       expect(within(row).queryByRole('button')).toBeNull();
     }
     expect(screen.getAllByText('Partial Forecast')).toHaveLength(7);
-    expect(within(rows[0]).getByText('Darker Hours')).toBeTruthy();
+    expect(screen.getByText(/^Darker Hours:/)).toBeTruthy();
+    expect(within(rows[0]).queryByText('Darker Hours')).toBeNull();
     expect(within(rows[0]).queryByText('Best')).toBeNull();
   });
 
@@ -354,7 +355,7 @@ describe('Location and Forecast Interactions', () => {
     expect(screen.queryByText('Other Good Nights')).toBeNull();
     expect(screen.getByText(/Below good-night criteria/)).toBeTruthy();
     const card = screen.getByRole('article', { name: 'Tue, Dec 1' });
-    expect(within(card).getByText(kind === 'shorter' ? 'Shorter Clear Window' : 'Less-Clear Alternative')).toBeTruthy();
+    expect(within(card).queryByText(kind === 'shorter' ? 'Shorter Clear Window' : 'Less-Clear Alternative')).toBeNull();
     expect(within(card).queryByText('Good', { exact: true })).toBeNull();
     expect(within(card).queryByText('Best', { exact: true })).toBeNull();
   });
