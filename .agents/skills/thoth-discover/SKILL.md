@@ -5,7 +5,15 @@ description: Inspect a new or existing project's working agreements, reuse known
 
 # Thoth Discovery
 
+For a direct top-level invocation, follow [Lightweight Update Notice](../thoth/SKILL.md#lightweight-update-notice) once; reuse a check already performed for this request. The advisory result never blocks the requested work or automatically installs an update.
+
 Turn project evidence and the user's intent into a usable understanding of the work. Keep the user's existing specification system, project rules, and prior decisions authoritative. Discovery does not install Thoth, edit application code, or activate a native goal.
+
+## Run a Standalone Interview
+
+For `$thoth interview` outside an install or plan, inspect the relevant project context and reuse settled answers. Ask about the user's chosen topic or the most consequential gap. If the project is new and its purpose is unknown, begin there. If the project has current answers and the user has neither named a topic nor supplied a change, ask which decision they want to revisit. Ask one focused question at a time and keep the scope tied to the user's current needs.
+
+Return a recap of confirmed answers, proposed changes, and open decisions. Use the existing handoff when a separate ongoing task authorizes it, and follow Thoth Learn for an explicit request to save a decision. A standalone interview may use read-only inspection without a helper. Keep setup, upgrades, policy edits, visual concept generation, and implementation outside a standalone interview unless the user requests that additional work. Full setup and planning retain their own discovery flow.
 
 ## Inspect Before Asking
 
@@ -32,6 +40,10 @@ Ask the highest-impact unresolved question that the available sources cannot ans
 Reuse actual prior answers without inventing a user statement or rationale. Treat a newly supplied free-text answer as input for reassessment before changing document choices, provider bindings, or proposed files. When evidence changes, review the affected decisions; retain independent answers that remain applicable. If the user defers a material question, retain the gap and continue work that does not depend on it.
 
 After incorporating an interview answer or saving a discovery checkpoint, continue the current discovery/plan or ask the next consequential question. Do not end merely with "recorded" while the agreed task still has authorized work. Return to the invoking planner when discovery is sufficient; use the [plan-to-goal transition](../thoth-plan/SKILL.md#transition-from-plan-to-goal) when the plan is ready. A setup-only request does not authorize application implementation.
+
+## Establish Hosting and Runtime Early
+
+After purpose and users, follow [Prioritize Hosting and Runtime](references/discovery-workflow.md#prioritize-hosting-and-runtime) before dependent architecture/service choices. Explicitly include Codex Sites in website hosting questions when the target is unsettled. For desktop products, establish Windows, macOS, both, or another required OS without inferring the target from the development machine. Ask only relevant follow-ups, reuse current answers, and verify selected-host capabilities before relying on them. Keep local prototype, preview, and production decisions distinct.
 
 ## Route Visual Design Choices
 

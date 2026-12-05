@@ -2,7 +2,7 @@
 
 ## Outcome
 
-Managed Thoth 0.1.0-dev.37 is installed for ClearNightSky. All 15 authority guides, ten role charters, and eight default capability procedures are available. The project root remains D:/Dev/AI/ClearNightSky and the repository is lancelarsen/ClearNightSkyWeb on main.
+Managed Thoth 0.1.0-dev.45 is installed for ClearNightSky. All 15 authority guides, ten role charters, and eight default capability procedures are available. The project root remains D:/Dev/AI/ClearNightSky and the repository is lancelarsen/ClearNightSkyWeb on main.
 
 ## Decisions and Evidence
 
@@ -57,3 +57,18 @@ Status shows no pending transactions. Supported memory recall has complete cover
 The first forecast implementation plan is complete. When execution is authorized, begin its runtime and reference-inspection slice. No application build or browser acceptance was applicable to this documentation-only update check. Fresh-session automatic routing remains unverified; delegation was exercised in this chat.
 
 Reuse the recorded helper, project identity, and existing external private storage. Setup receipts are retained there. Do not reinitialize or create another memory store. Raw conversation capture remains disabled.
+
+## Completed Update on December 5, 2026
+
+Lance requested the complete Thoth update. The forced trusted release check selected installer 5e66a3bb756813a3e7467c6c9b6c4ee6595d200b and helper source b582929d71c3f576ad77effa6259a984f1f61e68 for 0.1.0-dev.45. The scope is managed reconciliation, skill verification, preservation checks, and the authorized commit and push. Application changes and publication are outside this update.
+
+Coordinator exercised the host's collaboration.spawn_agent facility with separate children /root/gatekeeper and /root/documentation. Gatekeeper owns managed review and verification; Documentation owns the global skill comparison and guide review. Both returned substantive findings in this chat. This demonstrates delegated execution for this request, not native role-wrapper activation or fresh-session automatic routing.
+
+Documentation verified all 24 global Thoth skill directories and 72 published files, including all ten role entrypoints, against the selected installer. No missing, differing, or extra files were found. Existing project-owned guides already cover the applicable release guidance, so no policy rewrite is needed. Managed apply and preservation checks passed. Existing project/storage identities, module selections, product decisions, private history, and unrelated work were preserved.
+
+
+The first apply rejected a stale inventory after concurrent telescope-concept work was committed, before starting a transaction. Gatekeeper refreshed the inventory and confirmed every proposed artifact action matched the reviewed scope. Sync then applied 58 managed writes with no removals under review 865e2a2f031a1ac48cd87e1554c48cde43a06acabf68192069e496f7f4aa76b0 and transaction 13adb257-b718-42da-a66c-5683e648e9b6. The update adds command and role picker entries and refreshes procedures and selected charters. Project-owned guides required no compatibility edits.
+
+Post-apply status reports dev.45, installation revision 4, 92 artifacts, validated helper pin 1861d1e470cf4cd7a1281b64d39141937be0aae681c9e7941f881f37afac1b00, and no pending transactions. Doctor is healthy. Supported memory recall has complete coverage, one scanned record, and no read issues. All 19 preservation hashes match, covering fourteen project guides, the learning seed/index, approved design, and prior plan/handoff. Historical source freshness remains distinct from record readability. The original helpers and recovery receipts are retained.
+
+Private review, apply, status, Doctor, recall, and preservation evidence remains in the existing external storage under update4. The selected binding is 905e56fe76f8aa49e38aba764dcaa5b654bcc474ad1f09b58b5a69aae5998cae.json. The global skill comparison is retained outside the repository. No private capture was exposed, no memory store was replaced, and raw conversation capture remains disabled. Native role activation and fresh-session routing were not tested. Application tests and deployment were not applicable to this tooling-only update.

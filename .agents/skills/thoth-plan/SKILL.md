@@ -5,6 +5,8 @@ description: Turn a project request into a scoped, verifiable plan using current
 
 # Thoth Plan
 
+For a direct top-level invocation, follow [Lightweight Update Notice](../thoth/SKILL.md#lightweight-update-notice) once; reuse a check already performed for this request. The advisory result never blocks the requested work or automatically installs an update.
+
 Start the first authored progress message, including the message before source inspection or tool calls, with the actual active role in brackets and write in first person. Use [Coordinator] for primary intake or the assigned role for an already delegated specialist.
 
 Use the Coordinator responsibility to define the requested outcome and prepare work the current execution context or a later session can implement and verify. Reuse the project's existing specification and planning system. A small clear change needs a brief task plan; substantial work needs enough durable context to resume without guessing.
@@ -24,6 +26,8 @@ For a feature or small fix, discovery can return a scoped handoff. Do not force 
 For a new project or substantial feature, clarify the outcome, intended users, constraints, tradeoffs, and observable success where existing evidence leaves a real choice. Ask one focused question at a time unless the user requests another format. Explain the decision the answer affects and reuse answered questions instead of seeking repeated confirmation.
 
 Separate user decisions, source observations, reasoned proposals, and unknowns. Preserve known rationale without inventing it. If the user delegates a routine choice, make a supported choice within scope. A deferred required answer stays pending; silence is not a decision. A small unambiguous correction can proceed directly to its brief plan once context is usable.
+
+Before choosing frameworks, services, packaging, or target-dependent UI behavior, resolve the [hosting and runtime questions](../thoth-discover/references/discovery-workflow.md#prioritize-hosting-and-runtime). Reuse confirmed targets, distinguish development/preview/production, and include verification on the intended browser or native OS in acceptance. Unknown production hosting need not block an explicitly local prototype or independent work, but cannot be silently assumed before a dependent commitment.
 
 ## Explore Eight UI Concepts
 
