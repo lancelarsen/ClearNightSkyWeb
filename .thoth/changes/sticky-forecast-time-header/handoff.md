@@ -9,3 +9,5 @@ Sites version 22 published source a213c6858e80fd860ddf7d4f05e4dc9e226269fc. Save
 ## Transparent Space Around the Time Bar
 
 Lance pointed to the narrow strip below the pinned time bar. Removing the wrapper background lets rows show through that strip and around the rounded edges. The time bar itself still has a solid fill. QA /root/qa reviewed the one-line CSS change. Coordinator compared the live version 23 Middleton forecast and the local build in Chrome at 1440 and 390 pixels, confirming the transparent gap, solid labels, and same 10-pixel spacing and pinned position. Lint and the production build passed.
+
+Sites version 24 published source 1f2d7e2b13de1dc9346cc0c945a973eeb6c64ff0. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_8c53ba5843cc8191995c691ec1234f96. Deployment appgdep_6b136f3785f88191b77d1838814e7622 succeeded. Chrome confirmed transparent space below the solid time bar on the public Middleton forecast at 1440 and 390 pixels.
