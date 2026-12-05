@@ -45,7 +45,7 @@
 .forecast-dark-strip { position: absolute; top: 0; height: 26px; overflow: hidden; border-radius: 0; background: var(--surface-raised); }
 .forecast-lane:nth-child(1 of .forecast-lane) .forecast-dark-strip { border-radius: 13px 13px 0 0; }
 .forecast-lane:last-child .forecast-dark-strip { border-radius: 0 0 13px 13px; }
-.forecast-segment { position: absolute; top: 0; height: 100%; display: flex; align-items: center; justify-content: center; border-right: 1px solid rgb(8 14 22 / 60%); font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+.forecast-segment { position: absolute; top: 0; height: 100%; display: flex; align-items: center; justify-content: center; border-right: 1px solid rgb(8 14 22 / 60%); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
 .forecast-segment:last-child { border-right: 0; }
 .forecast-segment > span { padding: 0 5px; overflow: hidden; text-overflow: ellipsis; }
 :is(.forecast-segment, .forecast-night-cloud).cloud-clear { background: #52c98a; color: #08241b; }
