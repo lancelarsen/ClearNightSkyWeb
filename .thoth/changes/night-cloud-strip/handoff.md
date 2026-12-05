@@ -21,3 +21,9 @@ Lance found the white values difficult to read on bright yellow and asked for a 
 QA /root/qa reviewed the change. Lint and the production build passed. Coordinator compared version 33 with the updated Middleton forecast in Chrome at 1440 and 390 pixels. The gold fill matched its nightly strip, the label stayed plain white, and the Red Mode colors matched the reference.
 
 Sites version 34 published source c80aa3cf18a7bb5c62cf7b116bf942ad2f9483d9. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_ccf4e19fa8848191aa7590ac081b5954. Deployment appgdep_6b137ffbd01881918ed159f4e4eb686d succeeded. Chrome verified the live gold fill, matching strip, and plain white label at 1440 and 390 pixels.
+
+## Restore the Original Cloud Palette
+
+Lance rejected the darker gold and asked to restore all four colors from before the brighter palette. The cloud bars and nightly strips again use the original green #52c98a, yellow #e8c958, orange #e89a52, and red #b74250. The plain white labels and Red Mode colors stay as selected.
+
+QA /root/qa verified the exact values against the earlier source. Lint and the production build passed. Coordinator compared version 34 with the restored palette in Chrome at 1440 and 390 pixels, verifying all four fills, the matching nightly strips, and both themes.

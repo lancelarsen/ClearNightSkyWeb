@@ -48,10 +48,10 @@
 .forecast-segment { position: absolute; top: 0; height: 100%; display: flex; align-items: center; justify-content: center; border-right: 1px solid rgb(8 14 22 / 60%); font-size: 14px; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
 .forecast-segment:last-child { border-right: 0; }
 .forecast-segment > span { padding: 0 5px; overflow: hidden; text-overflow: ellipsis; }
-:is(.forecast-segment, .forecast-night-cloud).cloud-clear { background: #12d65d; }
-:is(.forecast-segment, .forecast-night-cloud).cloud-low { background: #8e7000; }
-:is(.forecast-segment, .forecast-night-cloud).cloud-mid { background: #ff7b16; }
-:is(.forecast-segment, .forecast-night-cloud).cloud-high { background: #e3263e; }
+:is(.forecast-segment, .forecast-night-cloud).cloud-clear { background: #52c98a; }
+:is(.forecast-segment, .forecast-night-cloud).cloud-low { background: #e8c958; }
+:is(.forecast-segment, .forecast-night-cloud).cloud-mid { background: #e89a52; }
+:is(.forecast-segment, .forecast-night-cloud).cloud-high { background: #b74250; }
 .forecast-segment.temp { background: #204d77; }
 .forecast-segment.wind { background: #294961; }
 .forecast-segment.precip { background: #253b53; }
