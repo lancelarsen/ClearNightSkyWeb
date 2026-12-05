@@ -19,3 +19,9 @@ Lance asked to make the time bar itself slightly transparent. The hour strip use
 Designer /root/designer reviewed the visual treatment. QA /root/qa flagged a CSS fallback issue, which Coordinator resolved with a feature check. Lint and the production build passed. Coordinator compared version 24 with the final local Middleton forecast in Chrome at 1440 and 390 pixels. Regular and Red Mode both retained pinning and alignment. The labels passed a 4.5:1 contrast check over representative bright bar colors and a white backdrop sample in both modes.
 
 Sites version 25 published source da48e747fdcabfd2d0eb802580344a50b7552bdb. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_3be7e70c44b481919f57a19c30b6c12d. Deployment appgdep_6b137190cb6c819198b5cdf53d9cba80 succeeded. Chrome verified the effect and label readability at 1440 and 390 pixels in both themes on the live custom domain.
+
+## Let Metric Icons Scroll
+
+Lance requested pinning only the date and Moon when scrolling sideways. The metric icons and their header spacer now move with the forecast bars. The shared time bar keeps its vertical pinning and horizontal alignment.
+
+QA /root/qa reviewed the CSS change. Lint, all 185 tests, and the production build passed. Coordinator compared version 25 with the local Middleton forecast in Chrome at 1440, 820, and 390 pixels. On both scrolling widths, a 110-pixel scroll moved the icons and spacer by 110 pixels while the date and Moon stayed at the left and the hours stayed aligned with the bars.
