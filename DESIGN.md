@@ -2,6 +2,12 @@
 
 Owner: Designer.
 
+## Current Guidance and Historical Evidence
+
+Read [Selected Forecast Table Direction](#selected-forecast-table-direction), [Forecast Presentation](#forecast-presentation), the current control sections, and the astronomy-highlight sections for the implemented design. Moonlit Horizon supplies the palette and decorative artwork; the authorized five-track refinement supersedes its original large hero, separate Other Good Nights panel, and expandable hourly rows. The [five-track handoff](.thoth/changes/forecast-table-concepts/handoff.md#authorized-implementation-december-3) and [green-window handoff](.thoth/changes/settings-green-windows/handoff.md) record those decisions.
+
+Earlier concept and verification notes below retain provenance. Their sample values, pending states, layouts, and test observations apply to the named historical revision; they do not override a later approved refinement or prove present runtime health. Existing heading anchors remain available for historical links. Record new run details in the task handoff and update the controlling guidance when a design decision changes.
+
 ## Selected Forecast Table Direction
 
 Lance selected [concept 4, Night Cards](docs/design/forecast-table-concepts/04-night-cards.png), as the forecast-table refinement base. Keep each observing night in its own rounded, oval-outline card. Give the day/date and hourly header strip the same outline and rounded treatment. Each cloud-percentage, temperature, and wind lane forms a continuous bar: only the outer left and right ends curve, while internal segment boundaries stay square and flush. Preserve independently merged adjacent equal values, the leading Moon/day/date, astronomical-night boundaries, and mobile horizontal scrolling.
@@ -40,13 +46,13 @@ Observed source patterns include a deep navy background (#0a0e1a in the mobile a
 
 On November 30, 2026, Lance chose to lead with a "Best Time to Stargaze" recommendation and show the seven-night forecast grid underneath. Use this order for the forecast view while retaining the reference styling and state behavior.
 
-The December 1 interview confirms the hierarchy: a "Best Time to Stargaze" hero, other good nights, then the seven-night grid. Select across the whole available overnight forecast, including after midnight, and highlight every good night. Expand hourly detail inline. Clear bright-moon nights remain good for general stargazing; distinguish darker windows as best for faint objects.
+The current hierarchy is the compact "Best Time to Stargaze" recommendation card, a collapsed disclosure for highlights shared by all displayed nights when applicable, and seven always-visible five-track Night Cards. The table displays full astronomical nights, including after midnight; recommendations use remaining time. This replaces the initial large hero, separate Other Good Nights panel, and inline hourly expansion. Clear bright-moon nights remain eligible; Moon information is planning context.
 
 Use green for 0% through 10% cloud cover and keep the broader cloud bands and percentages visible in the table. The Best Time card lists the best continuous green window per qualifying night in order of average cloud cover. A dark-green dot leads each window in the regular theme. Show the night’s Moon illumination beside the recommendation and in regular-weight text beneath its phase icon.
 
-Recommended windows require at least two continuous hours. Missing required data breaks continuity. The earlier one-hour requirement and clarity-only ranking order are superseded; see [Recommendation Defaults](.thoth/changes/forecast-plan/plan.md#recommendation-defaults) for the remaining technical choices.
+Recommended windows require at least two continuous hours. Missing required data breaks continuity. Rank by average cloud cover, then longer duration, then earlier start, as specified in [Recommendation Rules](ARCHITECTURE.md#recommendation-rules). The [original defaults](.thoth/changes/forecast-plan/plan.md#recommendation-defaults) retain historical rationale; the later green-window refinement controls current selection.
 
-Provide Open-Meteo city/state and ZIP lookup plus "Use My Location", with candidate selection or confirmation and no manual coordinate fields. Include multiple on-device favorites without an account. Geolocation permission denial or failure must leave manual place-name lookup available. [API](API.md#geocoding-and-astronomy) retains provider constraints and technical verification gaps.
+Provide Open-Meteo city/state and ZIP lookup plus "Use My Location", with no manual coordinate fields. A single search match or resolved device location loads directly; multiple matches require selection. Remember the selected mode and support multiple on-device favorites without an account. Geolocation permission denial or failure must leave place-name lookup available. [API](API.md#geocoding-and-astronomy) retains provider constraints and verification limits.
 
 Offer a regular dark-sky theme and a red-light night mode. Keep both modes readable and preserve the same hierarchy, controls, and state meaning; do not claim a physiological benefit without evidence.
 
@@ -56,9 +62,11 @@ When the forecast has nighttime coverage but no green window qualifies, use "No 
 
 ## Approved Visual Direction
 
-On December 1, 2026, Lance selected concept 5, **Moonlit Horizon**, from the eight delivered phone-first concepts. Use the [selected concept](docs/design/moonlit-horizon-concept.png) as the visual direction: a prominent starry mountain landscape behind the recommendation, cool silver typography, dark slate forecast surfaces, expandable night rows, and a matching red-light mode. Keep the recommendation prominent above other good nights and the seven-night grid. The landscape supports the forecast rather than competing with it.
+This section records the December 1 concept selection. Its palette, artwork, and red-light treatment remain approved; its large hero, Other Good Nights panel, and expandable-row layout are historical and replaced by [Selected Forecast Table Direction](#selected-forecast-table-direction). The later astronomy-highlight work supersedes the concept's original deferral of that feature.
 
-The concept's sample dates, viewing windows, weather values, and astronomy details are illustrative, not binding forecast logic or verified astronomical results. Preserve the confirmed product requirements when translating the image into components. The seven other concepts remain historical exploration, not competing specifications. "What's Visible Tonight" content belongs to a later milestone.
+On December 1, 2026, Lance selected concept 5, **Moonlit Horizon**, from the eight delivered phone-first concepts. The [selected concept](docs/design/moonlit-horizon-concept.png) showed a prominent starry mountain landscape, cool silver typography, dark slate forecast surfaces, expandable night rows, and a red-light mode. Its original recommendation/Other Good Nights hierarchy records the concept stage; current layout follows the five-track refinement above. The landscape remains decorative.
+
+The concept's sample dates, viewing windows, weather values, and astronomy details are illustrative, not binding forecast logic or verified astronomical results. Preserve the confirmed product requirements when translating the image into components. The seven other concepts remain historical exploration, not competing specifications. "What's Visible Tonight" was deferred at that concept stage and subsequently implemented through the astronomy-highlight work.
 
 Concept selection approves visual direction only. It does not authorize application implementation or establish browser, accessibility, or functional acceptance.
 
@@ -66,7 +74,7 @@ Concept selection approves visual direction only. It does not authorize applicat
 
 Before implementation, run or open the reference web page and inspect it at desktop and narrow widths. Reuse matching controls, spacing, typography, and state behavior. Preserve usable touch targets, keyboard navigation, focus visibility, contrast, and readable horizontal grid scrolling. Verify at representative desktop and narrow widths, including 320px where feasible. Record the compared page and screenshots or observations.
 
-Moonlit Horizon is the approved visual direction. The application now implements its silver outlined location and search controls, star brand, open mountain hero, separate Other Good Nights card, compact forecast rows, green Best panel, blue Good panels, and inline hourly cells. Keep the generated landscape decorative; it does not depict the selected location or actual astronomical conditions. Do not insert the concept's illustrative full Moon as a forecast fact.
+Current acceptance uses the silver/slate Moonlit Horizon language, compact controls, Best Time recommendations, and the five-track Night Cards described above. The initial open hero, separate Other Good Nights card, and expandable hourly cells are no longer acceptance requirements. Keep the generated landscape decorative; it does not depict the selected location or actual astronomical conditions. Do not insert the concept's illustrative full Moon as a forecast fact. Use [Testing](TESTING.md#acceptance-criteria) and the current task's criteria for actual checks.
 
 ## Reference Fidelity Review
 
@@ -99,14 +107,14 @@ The earlier Polar Glow fog symbol, a stack of luminous horizontal bars, was reje
 
 ## Tree-Focused App Icon Refinement
 
-Lance asked to refine the Soft Starlight app icon with more trees and less mountain scenery. Eight [tree-focused variations](docs/design/app-icon-tree-concepts/index.html) preserve its navy rounded square, silver-blue shading, and glowing stars. [Prompts and review notes](docs/design/app-icon-tree-concepts/README.md) accompany the images. Lance chose tree concept 4, Forest Horizon, as the next refinement base. The final variation remains pending; Soft Starlight supplies the color and shading language, not the mountain composition.
+Lance asked to refine the Soft Starlight app icon with more trees and less mountain scenery. Eight [tree-focused variations](docs/design/app-icon-tree-concepts/index.html) preserve its navy rounded square, silver-blue shading, and glowing stars. [Prompts and review notes](docs/design/app-icon-tree-concepts/README.md) accompany the images. Lance chose tree concept 4, Forest Horizon, as the next refinement base. At this stage the final variation was pending; the later catalog-corrected Silver Treeline selection below resolved that exploration.
 
 All eight images were individually generated and visually inspected. Their compositions range from a simple three-pine foreground to a canopy framing the sky. None contains text inside the icon, a fixed Moon, a Sun, or mountain peaks. Weather family 8 with the modified Clear stars and fog 8, Misty Pines, remain selected. These are artwork previews only; production sizing and actual browser icon checks follow selection.
 
 
 ## Forest Horizon Refinements
 
-Eight [Forest Horizon variations](docs/design/forest-horizon-variations/index.html) refine [tree concept 4](docs/design/app-icon-tree-concepts/04-forest-horizon.png), retaining its broad starry sky, low layered pines, navy rounded square, and silver-blue shading. The [review notes and prompts](docs/design/forest-horizon-variations/README.md) distinguish changes to tree density, depth, edge light, and star placement. All eight images were generated separately and inspected. Lance subsequently selected variation 5, Silver Treeline, as the base for the refinement below; no production asset is installed.
+Eight [Forest Horizon variations](docs/design/forest-horizon-variations/index.html) refine [tree concept 4](docs/design/app-icon-tree-concepts/04-forest-horizon.png), retaining its broad starry sky, low layered pines, navy rounded square, and silver-blue shading. The [review notes and prompts](docs/design/forest-horizon-variations/README.md) distinguish changes to tree density, depth, edge light, and star placement. All eight images were generated separately and inspected. Lance subsequently selected variation 5, Silver Treeline, as the base for the refinement below; no production asset had been installed at that refinement checkpoint.
 
 Weather family 8, its modified Clear-star arrangement, and fog 8, Misty Pines, remain selected and unchanged. The new images are app-icon refinements only.
 
@@ -125,13 +133,15 @@ Lance explicitly requested deterministic placement from actual star coordinates 
 
 The approved catalog-corrected Silver Treeline icon is exported at 32, 96, 180, 192, and 512 pixels under `public/icons`. A square crop followed by uniform scaling preserves the seven-star geometry. The Big Dipper remains decorative brand art, not a live forecast.
 
-Weather icons use the right-hand Polar Glow family in the [approved comparison](docs/design/icon-concepts/selected-2-and-8-comparison.png), including the modified three-star Clear arrangement. Fog uses [Misty Pines](docs/design/fog-concepts/08-misty-pines.png). Deterministic crops remove labels; a soft alpha extraction removes the presentation background without redrawing the artwork. The ten 96-pixel WebP exports total less than 40 KB. [Export provenance](public/icons/README.md) records the crop and extraction parameters.
+Weather icons use the right-hand Polar Glow family in the [approved comparison](docs/design/icon-concepts/selected-2-and-8-comparison.png), including the modified three-star Clear arrangement. Fog uses [Misty Pines](docs/design/fog-concepts/08-misty-pines.png). Deterministic crops remove labels; a soft alpha extraction removes the presentation background without redrawing the artwork. The ten 96-pixel WebP exports total less than 40 KB. [Export provenance](docs/design/production-icon-exports.md) records the crop and extraction parameters.
 
 `WeatherIcon` maps valid cloud cover to Clear (0–10%), Mostly Clear (over 10–25%), Partly Cloudy (over 25–50%), Mostly Cloudy (over 50–85%), and Overcast (over 85–100%). Missing or invalid cover uses Unknown. Rain, Snow, Thunderstorm, and Fog are available only through an explicit condition; cloud cover never infers those phenomena. Forecast images are decorative beside existing text; standalone usage can supply a condition label. Red Mode applies the existing red palette through a CSS filter.
 
 I compared the integrated local app with the production page at https://clearnightsky.ailabs.com/ at 320, 390, and 1440 pixels. Brand, nightly weather, separate Moon phase, and expanded hourly icons rendered correctly. The 320-pixel page had no horizontal overflow, and all loaded weather images decoded at 96 pixels. Desktop Red Mode recolored both brand and weather artwork. All ten exports were also inspected together on the slate card background. Precipitation and Fog assets are preserved for explicit future data support; this release continues to forecast cloud cover only.
 
 ## Phone Nightly Row Layout
+
+Historical December 1 layout and verification: the five-track refinement supersedes these expandable-row dimensions and arrangement.
 
 At phone widths through 600 pixels, each nightly row places a 48-pixel weather image and 36-pixel Moon phase together on the left, spanning the full text block. The date and Best/Good badge sit to their right; the weather condition always appears beneath the date, including good nights. Good-night viewing windows remain below the condition and wrap when needed. Desktop keeps its compact horizontal layout. Forecast logic and hourly Moon behavior are unchanged.
 
@@ -171,11 +181,15 @@ Designer compared the published forecast at `https://clearnightsky.ailabs.com/` 
 
 ## Single Row Forecast at Every Width
 
+Historical December 2 layout and verification: the subsequent five-track Night Cards replace these disclosure rows. Preserve this evidence without restoring the old chevron, badges, or sizing rules.
+
 The user's selected desktop arrangement now applies on phones too: weather and Moon icons, date with an inline Best or Good badge, a right-aligned condition for ordinary nights or viewing range for good nights, then the disclosure chevron. The earlier phone-only stacked arrangement is superseded. Dates and time ranges remain complete, without ellipses; the whole row retains its existing expansion behavior.
 
 Designer checked the published forecast as the reference and the updated local app at 320, 390, and 1440 pixels, including expanded hourly content and Red Mode at phone and desktop widths. A private stress fixture checked `Wed, Sep 30`, the Good badge, and `11:10 PM – 11:59 PM` together at 320 pixels with a scrollbar; the date and time boxes had a 3-pixel gap and no content overflow. To retain the selected arrangement at that narrow width, icons become 22 and 16 pixels, date and time text 11 pixels, and the badge 8 pixels; standard phone widths use larger icons and a 13-pixel date. Physical-device rendering remains unverified.
 
 ## Direct Hero-to-Forecast Flow
+
+Historical removal decision: the Other Good Nights panel remains removed. The subsequent five-track refinement replaces the row badges and disclosure layout described in this verification note.
 
 The separate Other Good Nights panel is removed at the user's request. Best Time to Stargaze now leads directly into the seven-night list; every qualifying night retains its Best or Good badge and viewing range there. Designer verified the resulting spacing in Chromium at 390 and 1440 pixels, with all seven rows and both badge types retained. This supersedes earlier guidance requiring a separate Other Good Nights card.
 
@@ -191,7 +205,7 @@ The comparison image is retained as selection provenance. These compact vectors 
 
 Date-specific highlights appear as a star-bulleted list beneath the night's Moon bar, inside its existing rounded card. The list stays in the visible right-hand section after the pinned date column while the hourly timeline moves sideways. Its text wraps without horizontal swiping. The existing card frame surrounds both the bar area and highlights; date, Moon, illumination, and cloud-summary strip remain beside the bars. Existing colors, bar spacing, and plain value text are preserved. Highlights shared by every forecast night follow the disclosure arrangement below.
 
-Use the established Moonlit Horizon slate surface, subtle divider, silver text, and small decorative star SVGs. Titles link directly to their primary sources with contextual accessible names and a new-tab announcement. Keep descriptions brief, show local viewing windows, identify meteor showers as active and suitable for unaided-eye viewing, and retain useful Vespera II framing notes for deep-sky targets. Peak dates and uncertainty ranges preserve the source precision; minimum planet-pair separation includes its calculated time. Missing information receives a concise unavailable message; normal empty nights receive no invented highlights.
+Use the established Moonlit Horizon slate surface, subtle divider, silver text, and small decorative star SVGs. Titles link directly to their primary sources with contextual accessible names and a new-tab announcement. Keep descriptions brief, show local viewing windows, identify meteor showers as active and suitable for unaided-eye viewing, and retain useful Vespera II framing notes for deep-sky targets. Peak dates and uncertainty ranges preserve the source precision; minimum planet-pair separation includes its calculated time. Missing information remains unknown. The later [visibility-copy cleanup](.thoth/changes/visibility-copy/handoff.md) removes repeated unavailable-timing paragraphs and empty shared date rows while preserving activity, published peaks, valid windows, and low-radiant warnings. Normal empty nights receive no invented highlights.
 
 Designer inspected the live production forecast before implementation and compared the local result in Chromium at 1440, 390, and 320 pixels, including horizontal extremes, keyboard navigation, Red Mode, and an actual NASA source-link opening. The list stayed fixed with no page or prose overflow. Coordinator separately verified WebKit at the same widths, including fixed date/frame/list positioning, moving tracks, Settings, Red Mode, and focus behavior. Physical iPhone behavior remains unverified. The [design review](.thoth/changes/nightly-highlights/design.md) records measurements, source behavior, and verification limits.
 

@@ -2,7 +2,7 @@
 
 ## Outcome
 
-Managed Thoth 0.1.0-dev.45 is installed for ClearNightSky. All 15 authority guides, ten role charters, and eight default capability procedures are available. The project root remains D:/Dev/AI/ClearNightSky and the repository is lancelarsen/ClearNightSkyWeb on main.
+Managed Thoth 0.1.0-dev.46 is installed for ClearNightSky. The [Doctor repair trial](../thoth-health/handoff.md#final-verification) records the latest update and repairs; earlier sections retain historical evidence. All 15 authority guides, ten role charters, and eight default capability procedures are available. The project root remains D:/Dev/AI/ClearNightSky and the repository is lancelarsen/ClearNightSkyWeb on main.
 
 ## Decisions and Evidence
 

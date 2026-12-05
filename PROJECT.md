@@ -1,5 +1,7 @@
 # ClearNightSky
 
+Owner: Coordinator. Read for product scope and priorities. Update when approved product decisions change.
+
 ClearNightSky helps casual stargazers and telescope users find the best nights and hours to view the sky using their location, weather, and cloud cover. Users should be able to scan upcoming nights and choose a viewing window.
 
 ## Confirmed Direction
@@ -10,7 +12,7 @@ The working project is D:/Dev/AI/ClearNightSky. Its repository is [ClearNightSky
 
 ## Starting Scope
 
-The December 1, 2026 interview confirms US-only coverage with NWS as the sole weather provider. The responsive web app leads with a "Best Time to Stargaze" recommendation selected across the upcoming seven nights, followed by other good nights and the forecast grid. Highlight all good nights and provide inline expansion for hourly detail. Include the entire overnight period, including hours after midnight, limited to available data. Location lookup, hourly cloud cover, astronomical darkness, lunar information, refresh, and freshness indicators are implemented in the local working tree.
+The December 1, 2026 interview confirms US-only coverage with NWS as the sole weather provider. The responsive web app leads with "Best Time to Stargaze" recommendations selected across the upcoming seven nights, followed by seven always-visible Night Cards. Each card aligns Cloud, Temp, Wind, Precip, and Moon tracks over the full astronomical night, including hours after midnight, with missing weather shown as unknown. The [authorized five-track refinement](.thoth/changes/forecast-table-concepts/handoff.md#authorized-implementation-december-3) replaced inline hourly expansion. Location lookup, astronomical darkness, lunar information, refresh, and freshness indicators remain part of the app.
 
 The recommendation lists the clearest window per qualifying observing night. Every hour of a window must be astronomically dark and have 10% cloud cover or less. Keep the two-hour continuous minimum, rank by average cloud cover, and prefer the longer window and then the earlier start on ties. Percent illumination, Moon horizon, precipitation, wind, and temperature remain visible for planning.
 
@@ -20,6 +22,8 @@ Provide a single-row Use My Location / Search / Favorites selector with no manua
 
 ## Boundaries and Open Decisions
 
-The local React/Vite application and minimal NWS API adapter are implemented; local functional and responsive acceptance passed on December 1, 2026. Lance selected concept 5, Moonlit Horizon, from the eight delivered phone-first UI concepts. Its mountain-and-stars header, cool silver and slate palette, expandable night rows, and red-light mode define the [approved visual direction](DESIGN.md#approved-visual-direction). Lance subsequently authorized implementation; the interview and visual selection alone did not grant that authority. The [forecast plan](.thoth/changes/forecast-plan/plan.md) records that sequence. Open-Meteo lookup runs in the browser; NWS requests use the shared server handler. Lance authorized public Codex Sites hosting and clearnightsky.ailabs.com on December 1, with publication after future verified app updates. Current deployment evidence is in the [publication handoff](.thoth/changes/sites-publication/handoff.md). Lance authorized nightly astronomy highlights on December 4, 2026. The [nightly-highlights handoff](.thoth/changes/nightly-highlights/handoff.md) records researched meteor activity, calculated Moon/planet pairings, and Vespera II targets beneath the Moon tracks. Accounts, notifications, global coverage, light pollution, and advanced seeing/transparency remain outside the initial milestone.
+The React/Vite application and shared NWS API adapter are implemented. The first local functional and responsive acceptance passed on December 1, 2026; that historical result does not verify later revisions. Lance selected concept 5, Moonlit Horizon, from eight phone-first UI concepts. Its mountain-and-stars artwork, cool silver and slate palette, and red-light mode remain the [approved visual direction](DESIGN.md#approved-visual-direction); the subsequent five-track refinement supersedes its expandable rows and large hero. Lance separately authorized implementation, as recorded in the [forecast plan](.thoth/changes/forecast-plan/plan.md).
+
+Open-Meteo lookup runs in the browser; NWS requests use the shared server handler. Lance authorized public Codex Sites hosting and clearnightsky.ailabs.com on December 1, with publication after future verified app updates. The [initial publication handoff](.thoth/changes/sites-publication/handoff.md) records first deployment; each later application task retains its own publication receipt. Lance authorized [nightly astronomy highlights](.thoth/changes/nightly-highlights/handoff.md) on December 4 and [automatic astronomy sources](.thoth/changes/automatic-astronomy/handoff.md) on December 5. These supply sourced meteor activity, calculated Moon/planet pairings, and [Vespera II target suggestions](.thoth/changes/vespera-suitability/handoff.md). Accounts, notifications, global coverage, light pollution, and advanced seeing/transparency remain outside the initial milestone.
 
 See [Roadmap](ROADMAP.md) for the first implementation milestone and [Architecture](ARCHITECTURE.md) for defaults.

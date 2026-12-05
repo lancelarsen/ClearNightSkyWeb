@@ -8,4 +8,4 @@ Follow established reference naming where it clarifies the domain: Location, Nig
 
 Use Title Case for headings and short labels, sentence case for explanatory text, straight quotes in authored prose, and the writing rules in [Agents](AGENTS.md). Do not invent an approved tagline.
 
-Developer will establish formatting and lint configuration with the first runtime scaffold. Prefer the selected stack's ordinary conventions and record exact commands in [Development](DEVELOPMENT.md).
+The existing [ESLint configuration](eslint.config.js) applies JavaScript, TypeScript, and React Hooks rules. TypeScript project configuration supplies type checks. Follow the established source style; no separate formatter requirement is established here. Use the canonical lint and type-check commands in [Development](DEVELOPMENT.md#local-commands), which match [package.json](package.json).

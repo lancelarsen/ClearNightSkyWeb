@@ -1,17 +1,5 @@
 # Testing
 
-## Shared Highlights Verification
-
-The shared-highlight refinement passes all 235 tests across 17 files, ESLint, TypeScript, and the production build. New cases cover intersection across every displayed night, partial/missing results, identity versus display names, immutability, accurate per-date windows and visibility, collapsed disclosure interaction, safe links, and shared-versus-unique placement in App. QA's partial-warning finding was corrected and verified. Designer checked desktop and 390/320-pixel layouts, keyboard toggling, Red Mode, actual new-tab navigation, and fixed forecast geometry; the final mobile spacing refinement was rebuilt. The [shared-highlights handoff](.thoth/changes/shared-highlights/handoff.md) records delivery separately.
-
-## Nightly Highlights Verification
-
-The nightly-highlight change passes lint, TypeScript checking, all 221 tests across 15 files, and the Vite/Sites Worker build under Node 24. The initial full run identified the old Settings assertion that allowed only four links; it was updated to require the newly authorized astronomy and Vaonis sources alongside all existing links. The final full run passed.
-
-Eleven domain regressions cover independent weather behavior, precession, local dark windows, DST, no-darkness and unavailable states, safe source links, activity versus peak, catalogue expiration, and close-pair geometry. A NASA JPL Horizons Moon/Jupiter reference independently checks both altitudes and separation within 0.01 degree. Seven catalogue tests preserve distinct annual IMO predictions, source precision, inclusive seasonal bounds, unknown future peaks, independently retrieved HEASARC coordinates, and coverage across year boundaries. Component checks cover title links, explicit local versus UTC peak labels, partial calculation failures, a single visible coverage notice, and stable calculation reuse across weather-only updates.
-
-Designer compared the feature with the live forecast at 1440, 390, and 320 pixels in Chromium, including Red Mode, keyboard focus, horizontal scrolling, and an actual NASA link opening in a new tab. Coordinator repeated the three widths in WebKit: no page overflow or runtime errors, fixed date/frame/highlight positions, moving hours and tracks, readable Settings, and retained horizontal position on link focus. A restored temporary tall-footer fixture verified the sticky header leaves with the forecast at its lower boundary; smooth scrolling was disabled only for that measurement. These are desktop browser-engine checks, not physical iPhone or Vespera hardware tests. The [handoff](.thoth/changes/nightly-highlights/handoff.md) records publication evidence separately.
-
 Owner: QA.
 
 ## Required Evidence
@@ -24,11 +12,11 @@ For material UI changes, compare against the selected reference page in a real b
 
 Define both quantitative and qualitative acceptance in each substantive plan before implementation. For each criterion, name the expected outcome, fixture or reference, concrete check, and responsible reviewer. Use relevant thresholds and observable pass/fail conditions; do not invent arbitrary performance targets. Planned checks are not results.
 
-For the first forecast milestone, quantitative checks include displaying seven nights when fixture data covers them, identifying a partial horizon when it does not, applying the documented cloud and lunar thresholds, and keeping missing data out of recommendations. Use deterministic domain fixtures and browser assertions against known data.
+Quantitative checks include displaying seven nights when fixture data covers them, identifying a partial horizon when it does not, applying the current green-window criteria, and keeping missing data out of recommendations. Use deterministic domain fixtures and browser assertions against known data.
 
 Use fixtures with opportunities on multiple nights to verify selection across the seven-night range and the ranked list in the Best Time card. Test 119-, 120-, and 121-minute windows, cloud cover at and just above 10%, missing data, and ties. Check that Moon illumination is visible without changing qualification or rank. See [Recommendation Rules](ARCHITECTURE.md#recommendation-rules).
 
-Verify US-only coverage handling and that all forecast weather data comes from NWS. Check Open-Meteo city/state and ZIP lookup, candidate selection, confirmation, attribution, and the absence of manual latitude/longitude fields. Test "Use My Location" success, denial, failure, and unsupported access, preserving place-name lookup in every case. The current source/policy review supports selection for the free non-commercial app; provider and server fixtures exist, while final live and browser evidence must be recorded separately.
+Verify US-only coverage handling and that all forecast weather data comes from NWS. Check Open-Meteo city/state and ZIP lookup, automatic selection of a single result, selection among multiple results, attribution, and the absence of manual latitude/longitude fields. Test first-launch automatic "Use My Location", successful resolution without another confirmation, denial, failure, and unsupported access, preserving place-name lookup in every case. Restored Search or Favorites mode must suppress automatic geolocation. The current source/policy review supports selection for the free non-commercial app; provider and server fixtures exist, while final live and browser evidence must be recorded separately.
 
 Qualitative review must confirm the phone-first hierarchy of ranked recommendations and the chronological grid, legible Moon percentages, and errors that explain the next action. Verify regular dark-sky and red-light modes, the "No Excellent Viewing Windows This Week" state, and unavailable nighttime data. At desktop and narrow widths, open Settings, verify sources and local timestamps, close with Escape and the Close button, and verify focus returns. Exercise both installation actions against a native prompt fixture and the platform fallback.
 
@@ -38,11 +26,27 @@ Test saving, selecting, and removing multiple favorites across a reload, with no
 
 Verify night grouping across midnight and daylight-saving changes, an observing time zone different from the browser, missing time-zone metadata, polar/no-darkness conditions, moon always above or below horizon, and rise/set events spanning dates.
 
-Test the reference-default cloud-cover thresholds at 0, 10, 25, 50, and 100, intermediate fractional values, nulls, and invalid values. The reference-derived, unapproved darker-window heuristic uses cloud cover <=10% AND (moon below the horizon OR illumination <25%). A clear night with a bright moon must remain a general stargazing opportunity, even when it fails the darker-window rule. Verify that the UI distinguishes these uses. Missing data must not qualify, and these defaults must not be described as newly approved user thresholds.
+Test the reference-default cloud-cover thresholds at 0, 10, 25, 50, and 100, intermediate fractional values, nulls, and invalid values. The reference-derived, unapproved darker-window heuristic uses cloud cover <=10% AND (moon below the horizon OR illumination <25%). A clear night with a bright moon must remain a general stargazing opportunity, even when it fails the darker-window rule. Keep that legacy derived value separate from the current Best Time qualification and ranking; Moon information remains context rather than a recommendation filter. Missing data must not qualify, and the legacy heuristic must not be described as a newly approved user threshold.
 
 Test forecast intervals with hours, days, mixed durations, gaps, overlaps, offsets, and invalid input. Validate temperature units before conversion. Preserve actual forecast horizon and upstream issue time separately from fetch time.
 
 Use deterministic fixtures for regression tests and a separately reported live provider smoke test. Confirm astronomical calculations against independently sourced known cases before relying on them.
+
+## Historical Verification
+
+The remaining sections retain results from their named feature revisions. Test counts, browser observations, pending publication notes, and superseded UI behavior are historical evidence, not current acceptance or a fresh test run. Use the linked task handoffs for source and delivery context. Record new individual runs in the active handoff and update the requirements above when approved behavior changes.
+
+## Shared Highlights Verification
+
+At its recorded revision, the shared-highlight refinement passed all 235 tests across 17 files, ESLint, TypeScript, and the production build. New cases cover intersection across every displayed night, partial/missing results, identity versus display names, immutability, accurate per-date windows and visibility, collapsed disclosure interaction, safe links, and shared-versus-unique placement in App. QA's partial-warning finding was corrected and verified. Designer checked desktop and 390/320-pixel layouts, keyboard toggling, Red Mode, actual new-tab navigation, and fixed forecast geometry; the final mobile spacing refinement was rebuilt. The [shared-highlights handoff](.thoth/changes/shared-highlights/handoff.md) records delivery separately.
+
+## Nightly Highlights Verification
+
+At its recorded revision, the nightly-highlight change passed lint, TypeScript checking, all 221 tests across 15 files, and the Vite/Sites Worker build under Node 24. The initial full run identified the old Settings assertion that allowed only four links; it was updated to require the newly authorized astronomy and Vaonis sources alongside all existing links. The final full run passed.
+
+Eleven domain regressions cover independent weather behavior, precession, local dark windows, DST, no-darkness and unavailable states, safe source links, activity versus peak, catalogue expiration, and close-pair geometry. A NASA JPL Horizons Moon/Jupiter reference independently checks both altitudes and separation within 0.01 degree. Seven catalogue tests preserve distinct annual IMO predictions, source precision, inclusive seasonal bounds, unknown future peaks, independently retrieved HEASARC coordinates, and coverage across year boundaries. Component checks cover title links, explicit local versus UTC peak labels, partial calculation failures, a single visible coverage notice, and stable calculation reuse across weather-only updates.
+
+Designer compared the feature with the live forecast at 1440, 390, and 320 pixels in Chromium, including Red Mode, keyboard focus, horizontal scrolling, and an actual NASA link opening in a new tab. Coordinator repeated the three widths in WebKit: no page overflow or runtime errors, fixed date/frame/highlight positions, moving hours and tracks, readable Settings, and retained horizontal position on link focus. A restored temporary tall-footer fixture verified the sticky header leaves with the forecast at its lower boundary; smooth scrolling was disabled only for that measurement. These are desktop browser-engine checks, not physical iPhone or Vespera hardware tests. The [handoff](.thoth/changes/nightly-highlights/handoff.md) records publication evidence separately.
 
 ## Single-Row Night Layout Verification
 

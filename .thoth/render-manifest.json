@@ -5,8 +5,8 @@
   "projectRoot": "D:\\Dev\\AI\\ClearNightSky",
   "package": {
     "name": "thoth-workspace",
-    "version": "0.1.0-dev.45",
-    "bundleDigest": "156e01387584d9c0d2ebe60249a8f5fa5f5e702ba721613496a827e53a039908"
+    "version": "0.1.0-dev.46",
+    "bundleDigest": "67cb93750fe85b60ea84b733e827cf3fd10a97a2d6bbaf63af2d8bab6195e869"
   },
   "host": {
     "conflictingRoleNames": [],
@@ -185,8 +185,8 @@
         "name": "Codex delegated coordinator",
         "source": {
           "kind": "project-file",
-          "path": ".thoth/changes/setup/handoff.md",
-          "sha256": "7fe86de459d90537601388a2674731e924aaa9e47a090f700ebadbb99a7030fe"
+          "path": ".thoth/changes/thoth-health/handoff.md",
+          "sha256": "d63dba1a02175e96b2278b43edd0fc632ef3bfafd8c6d1380e552b4dd3aca636"
         },
         "version": null
       },
@@ -208,8 +208,8 @@
         "name": "Codex delegated architect",
         "source": {
           "kind": "project-file",
-          "path": ".thoth/changes/setup/handoff.md",
-          "sha256": "7fe86de459d90537601388a2674731e924aaa9e47a090f700ebadbb99a7030fe"
+          "path": ".thoth/changes/thoth-health/handoff.md",
+          "sha256": "d63dba1a02175e96b2278b43edd0fc632ef3bfafd8c6d1380e552b4dd3aca636"
         },
         "version": null
       },
@@ -231,8 +231,8 @@
         "name": "Codex delegated designer",
         "source": {
           "kind": "project-file",
-          "path": ".thoth/changes/setup/handoff.md",
-          "sha256": "7fe86de459d90537601388a2674731e924aaa9e47a090f700ebadbb99a7030fe"
+          "path": ".thoth/changes/thoth-health/handoff.md",
+          "sha256": "d63dba1a02175e96b2278b43edd0fc632ef3bfafd8c6d1380e552b4dd3aca636"
         },
         "version": null
       },
@@ -254,8 +254,8 @@
         "name": "Codex delegated developer",
         "source": {
           "kind": "project-file",
-          "path": ".thoth/changes/setup/handoff.md",
-          "sha256": "7fe86de459d90537601388a2674731e924aaa9e47a090f700ebadbb99a7030fe"
+          "path": ".thoth/changes/thoth-health/handoff.md",
+          "sha256": "d63dba1a02175e96b2278b43edd0fc632ef3bfafd8c6d1380e552b4dd3aca636"
         },
         "version": null
       },
@@ -277,8 +277,8 @@
         "name": "Codex delegated qa",
         "source": {
           "kind": "project-file",
-          "path": ".thoth/changes/setup/handoff.md",
-          "sha256": "7fe86de459d90537601388a2674731e924aaa9e47a090f700ebadbb99a7030fe"
+          "path": ".thoth/changes/thoth-health/handoff.md",
+          "sha256": "d63dba1a02175e96b2278b43edd0fc632ef3bfafd8c6d1380e552b4dd3aca636"
         },
         "version": null
       },
@@ -300,8 +300,8 @@
         "name": "Codex delegated documentation",
         "source": {
           "kind": "project-file",
-          "path": ".thoth/changes/setup/handoff.md",
-          "sha256": "7fe86de459d90537601388a2674731e924aaa9e47a090f700ebadbb99a7030fe"
+          "path": ".thoth/changes/thoth-health/handoff.md",
+          "sha256": "d63dba1a02175e96b2278b43edd0fc632ef3bfafd8c6d1380e552b4dd3aca636"
         },
         "version": null
       },
@@ -323,8 +323,8 @@
         "name": "Codex delegated scribe",
         "source": {
           "kind": "project-file",
-          "path": ".thoth/changes/setup/handoff.md",
-          "sha256": "7fe86de459d90537601388a2674731e924aaa9e47a090f700ebadbb99a7030fe"
+          "path": ".thoth/changes/thoth-health/handoff.md",
+          "sha256": "d63dba1a02175e96b2278b43edd0fc632ef3bfafd8c6d1380e552b4dd3aca636"
         },
         "version": null
       },
@@ -346,8 +346,8 @@
         "name": "Codex delegated researcher",
         "source": {
           "kind": "project-file",
-          "path": ".thoth/changes/setup/handoff.md",
-          "sha256": "7fe86de459d90537601388a2674731e924aaa9e47a090f700ebadbb99a7030fe"
+          "path": ".thoth/changes/thoth-health/handoff.md",
+          "sha256": "d63dba1a02175e96b2278b43edd0fc632ef3bfafd8c6d1380e552b4dd3aca636"
         },
         "version": null
       },
@@ -369,8 +369,8 @@
         "name": "Codex delegated security",
         "source": {
           "kind": "project-file",
-          "path": ".thoth/changes/setup/handoff.md",
-          "sha256": "7fe86de459d90537601388a2674731e924aaa9e47a090f700ebadbb99a7030fe"
+          "path": ".thoth/changes/thoth-health/handoff.md",
+          "sha256": "d63dba1a02175e96b2278b43edd0fc632ef3bfafd8c6d1380e552b4dd3aca636"
         },
         "version": null
       },
@@ -392,8 +392,8 @@
         "name": "Codex delegated gatekeeper",
         "source": {
           "kind": "project-file",
-          "path": ".thoth/changes/setup/handoff.md",
-          "sha256": "7fe86de459d90537601388a2674731e924aaa9e47a090f700ebadbb99a7030fe"
+          "path": ".thoth/changes/thoth-health/handoff.md",
+          "sha256": "d63dba1a02175e96b2278b43edd0fc632ef3bfafd8c6d1380e552b4dd3aca636"
         },
         "version": null
       },
@@ -437,7 +437,7 @@
           "resources": [
             {
               "path": "skills/thoth-goal/SKILL.md",
-              "sha256": "5605bff492b79acaaafcde27b4910c7e58a6b64f5b6a2c30e40f49f56cef9cc5"
+              "sha256": "a62c805575b55b6eddc45e0634e814116fdea25e43c6abb47465c7c10b52a223"
             },
             {
               "path": "skills/thoth-goal/references/context-continuity.md",
@@ -448,7 +448,7 @@
               "sha256": "cca7c1be33215b8f26ebbc9c323fda8a0bd0351fd09dd0842eec9f5fd4b5c5ff"
             }
           ],
-          "sourceDigest": "d51a6e8fac1058ff96b775ed34bdfb6d1f9edee88f3fd12cdf5bb8118e6727ce"
+          "sourceDigest": "e992eaff90fb2405a87894abb72f65d1ea506281559eb6678267979156f53706"
         }
       },
       {
@@ -485,14 +485,14 @@
           "resources": [
             {
               "path": "skills/thoth-goal/SKILL.md",
-              "sha256": "5605bff492b79acaaafcde27b4910c7e58a6b64f5b6a2c30e40f49f56cef9cc5"
+              "sha256": "a62c805575b55b6eddc45e0634e814116fdea25e43c6abb47465c7c10b52a223"
             },
             {
               "path": "skills/thoth-goal/references/systematic-debugging.md",
               "sha256": "9d4cd3b6009860959159a0bc7a919e01dac55dcd6795529a14ab23f344d12e5a"
             }
           ],
-          "sourceDigest": "70e1b0ff2aae135fe8fee3ce273ebd2cc0903df85afecf2831e3185ad6b769e6"
+          "sourceDigest": "fbe94e70afecd104866eac49be9b62425c17ac00d1fc9df31e14960a07f804fa"
         }
       },
       {
@@ -507,10 +507,10 @@
             },
             {
               "path": "skills/thoth-review/references/review-modes.md",
-              "sha256": "2ceb9c6335a7693074fc364118fc43b307227f91f5ad465ef078ed1558721176"
+              "sha256": "e046e48b8ff6d4bc922b9a8a591819ff2afb7fe1fcdd731b906589c6e0446407"
             }
           ],
-          "sourceDigest": "57b30404008014487baa0b30d09c3fa3c6b0524174a105e8fd815210b42e1eea"
+          "sourceDigest": "23bd39d60fbff77632d7b751db4817405241024444a12ecdd85beb018d007180"
         }
       },
       {
@@ -539,7 +539,7 @@
           "resources": [
             {
               "path": "skills/thoth-goal/SKILL.md",
-              "sha256": "5605bff492b79acaaafcde27b4910c7e58a6b64f5b6a2c30e40f49f56cef9cc5"
+              "sha256": "a62c805575b55b6eddc45e0634e814116fdea25e43c6abb47465c7c10b52a223"
             },
             {
               "path": "skills/thoth-goal/references/context-continuity.md",
@@ -558,7 +558,7 @@
               "sha256": "75e49087155b8f8f56add06d6654972bbe84cfd21773c535874ab9acc63a1d27"
             }
           ],
-          "sourceDigest": "761ec663483a811c9a152c94d3dff9797fbfbe0a993eb57e9c63d65cf8eb0f0c"
+          "sourceDigest": "300cb2fc8e9b317a82ebb33269a360d5da857684aced1dcc9f25913f1af90ead"
         }
       },
       {
@@ -569,7 +569,7 @@
           "resources": [
             {
               "path": "skills/thoth-goal/SKILL.md",
-              "sha256": "5605bff492b79acaaafcde27b4910c7e58a6b64f5b6a2c30e40f49f56cef9cc5"
+              "sha256": "a62c805575b55b6eddc45e0634e814116fdea25e43c6abb47465c7c10b52a223"
             },
             {
               "path": "skills/thoth-review/SKILL.md",
@@ -577,10 +577,10 @@
             },
             {
               "path": "skills/thoth-review/references/review-modes.md",
-              "sha256": "2ceb9c6335a7693074fc364118fc43b307227f91f5ad465ef078ed1558721176"
+              "sha256": "e046e48b8ff6d4bc922b9a8a591819ff2afb7fe1fcdd731b906589c6e0446407"
             }
           ],
-          "sourceDigest": "f090ef7e3ca7fe7b94fdccc8ce66cad5de3b517861028d337651ff875daf089f"
+          "sourceDigest": "4e412b0ffbf8c1179c6a02ad2e1513c8d847119d869bc74d3e2d6bbeb805418b"
         }
       }
     ],
@@ -659,7 +659,7 @@
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth/SKILL.md",
-      "sha256": "5447e7e86d518a394e7c9f8e0cb7a2d57e80398a97a68eb78374166b76f8cd0f"
+      "sha256": "c5ccede1b6e4b80436dba8cf52a4220fe2f04a28a42166732312bcf11cd2b116"
     },
     {
       "path": ".agents/skills/thoth/references/detach.md",
@@ -708,7 +708,7 @@
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-goal/SKILL.md",
-      "sha256": "5605bff492b79acaaafcde27b4910c7e58a6b64f5b6a2c30e40f49f56cef9cc5"
+      "sha256": "a62c805575b55b6eddc45e0634e814116fdea25e43c6abb47465c7c10b52a223"
     },
     {
       "path": ".agents/skills/thoth-goal/references/context-continuity.md",
@@ -750,14 +750,14 @@
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-review/references/review-modes.md",
-      "sha256": "2ceb9c6335a7693074fc364118fc43b307227f91f5ad465ef078ed1558721176"
+      "sha256": "e046e48b8ff6d4bc922b9a8a591819ff2afb7fe1fcdd731b906589c6e0446407"
     },
     {
       "path": ".agents/skills/thoth-doctor/SKILL.md",
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-doctor/SKILL.md",
-      "sha256": "0602b3c592c79c1002eb5f3e835cb25143da5ca03d31b305ff15ff5b2c67c989"
+      "sha256": "c84ae7c102673a734a1de2257b8900f1e4adc7f1b3bd90c29cc4d12eb3334b48"
     },
     {
       "path": ".agents/skills/thoth-learn/SKILL.md",
@@ -806,7 +806,7 @@
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-sync/references/update-workflow.md",
-      "sha256": "c2219b2a2fdd4c003a0ec3e72f3c9535427104fce872b8969e4cb3937545ac4e"
+      "sha256": "e97ed396bdee78e39285db0e70943eade2e8990ba914a8cb2233272c8736c95e"
     },
     {
       "path": ".agents/skills/thoth-commands/SKILL.md",
@@ -1177,7 +1177,7 @@
       "ownership": "managed",
       "kind": "record",
       "source": null,
-      "sha256": "7fad549e61d7efa6fbeaca0d7a9f4bbd7825885b84fb14bc1b4314821af6b5ad"
+      "sha256": "717c7d6bc1a398eef85edaaa764cd3bfdeec49605979a9b5ca0215cfb6fc4a4d"
     }
   ],
   "routing": {
@@ -1189,10 +1189,10 @@
   "helperBinding": {
     "status": "proposed",
     "path": ".thoth/helper-pin.json",
-    "pinDigest": "1861d1e470cf4cd7a1281b64d39141937be0aae681c9e7941f881f37afac1b00"
+    "pinDigest": "bd92c6ee449d395e1736b71494eda6a972552c7cfba8f4becdcc6dd543b0b59e"
   },
   "hostActivation": "not-run",
   "capture": "not-configured",
   "applied": false,
-  "configurationDigest": "5adde8524ce94f64767d108ee9c05d97ed5c594a271f478430c97c658cd5ed37"
+  "configurationDigest": "c3cc8c0fa5d8c8996cf815fb7f950dfefbdd7ea879c47f57f920585829c585a1"
 }
