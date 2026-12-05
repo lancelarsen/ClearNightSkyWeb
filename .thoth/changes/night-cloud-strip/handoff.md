@@ -19,3 +19,5 @@ Sites version 32 published source 6403c5345a1c292ec659e70bf7bca43df59a8f3e. Save
 Lance found the white values difficult to read on bright yellow and asked for a darker fill with no outline. The shared yellow fill is now deep gold (#8e7000), which has 4.70:1 contrast with white. The bar and nightly strip use that same color.
 
 QA /root/qa reviewed the change. Lint and the production build passed. Coordinator compared version 33 with the updated Middleton forecast in Chrome at 1440 and 390 pixels. The gold fill matched its nightly strip, the label stayed plain white, and the Red Mode colors matched the reference.
+
+Sites version 34 published source c80aa3cf18a7bb5c62cf7b116bf942ad2f9483d9. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_ccf4e19fa8848191aa7590ac081b5954. Deployment appgdep_6b137ffbd01881918ed159f4e4eb686d succeeded. Chrome verified the live gold fill, matching strip, and plain white label at 1440 and 390 pixels.
