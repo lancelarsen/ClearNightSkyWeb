@@ -27,3 +27,5 @@ Sites version 34 published source c80aa3cf18a7bb5c62cf7b116bf942ad2f9483d9. Save
 Lance rejected the darker gold and asked to restore all four colors from before the brighter palette. The cloud bars and nightly strips again use the original green #52c98a, yellow #e8c958, orange #e89a52, and red #b74250. The plain white labels and Red Mode colors stay as selected.
 
 QA /root/qa verified the exact values against the earlier source. Lint and the production build passed. Coordinator compared version 34 with the restored palette in Chrome at 1440 and 390 pixels, verifying all four fills, the matching nightly strips, and both themes.
+
+Sites version 35 published source 07dfb75fa01d672c723d67d40689b8fdecad0c90. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_83166e55ae148191806312fe0062ea11. Deployment appgdep_6b138102cc108191a9cf3c1f5f67b3d3 succeeded. Chrome verified the restored palette and plain white values on the live forecast at 1440 and 390 pixels.
