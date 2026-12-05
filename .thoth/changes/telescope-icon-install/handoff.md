@@ -19,3 +19,18 @@ Designer inspected the existing live production page, then the updated applicati
 ## Publication
 
 The scoped release is prepared for the existing public Site `appgprj_6b0f2ff610ac8191889c30874fe38c56`. Deployment results are recorded after the supported source/package workflow completes.
+
+## Deployed Result
+
+Sites version 54 deployed successfully from source commit fa268358366ce13a7e398fa2843da570cfaac62f.
+
+- Saved version: appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_a794b17be46481918629db97e1500744
+- Deployment: appgdep_6b1474a0e1fc8191ade4065f4863282c
+- Platform URL: https://clearnightsky.lancel2.chatgpt.site
+- Custom domain: https://clearnightsky.ailabs.com
+
+The initial source push exceeded the service's 64 MiB per-push limit because concept-image commits had accumulated. Coordinator used the supported helper to transfer an intermediate source commit first, without deploying it, then transferred and packaged the exact final release. Publication used an isolated worktree so unrelated edits were excluded. The copied verified Worker retained SHA-256 f6c4caca3ab8e082301b615e08c0c057e7a2ddbf1678cf65af76ae30c255652c.
+
+All five icon URLs on the custom domain returned HTTP 200 with bytes identical to the verified local PNGs. Live HTML contains the new favicon revision, and the live manifest contains both versioned installation icon URLs.
+
+Designer then reloaded the custom domain and confirmed the selected telescope icon, a loaded Middleton forecast, and normal/Red Mode rendering at 1440 and 390 pixels. No page overflow or browser console warnings/errors were observed. Normal mode and viewport were restored. Physical home-screen icon refresh remains untested.
