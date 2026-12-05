@@ -27,3 +27,9 @@ Lance requested pinning only the date and Moon when scrolling sideways. The metr
 QA /root/qa reviewed the CSS change. Lint, all 185 tests, and the production build passed. Coordinator compared version 25 with the local Middleton forecast in Chrome at 1440, 820, and 390 pixels. On both scrolling widths, a 110-pixel scroll moved the icons and spacer by 110 pixels while the date and Moon stayed at the left and the hours stayed aligned with the bars.
 
 Sites version 26 published source 3bcda21b7d224193b28752f369340ffb4eacbd99. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_512b643a3620819199dc182878bc8dc2. Deployment appgdep_6b137489255881919cb138fb0cdff716 succeeded. Chrome verified the date/Moon pinning, moving metric icons, and hour alignment on the live Middleton forecast at 1440, 820, and 390 pixels.
+
+## Start the Time Bar Above the Tracks
+
+Lance asked to remove Day / Date from the time bar and shift the bar right. The rounded time bar now starts above the first data column with no header block above the date or metric icons. As the icons scroll away, the time bar moves with the tracks and clips at the pinned date edge.
+
+QA /root/qa reviewed the width and scroll math. Lint, all 185 tests, and the production build passed. Coordinator compared version 26 and the updated Middleton forecast in Chrome at 1440, 820, 390, and 320 pixels. The time bar stayed pinned vertically, and both edges of its time axis matched the forecast tracks at the start and end of horizontal scrolling.

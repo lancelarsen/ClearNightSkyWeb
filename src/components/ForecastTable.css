@@ -1,10 +1,11 @@
-.forecast-table { --date-width: 84px; --metric-width: 58px; min-width: 0; margin: 22px 0; }
+.forecast-table { --date-width: 84px; --metric-width: 58px; --forecast-min-width: calc(var(--date-width) + var(--metric-width) + var(--timeline-width) + 28px); min-width: 0; margin: 22px 0; }
 .forecast-sticky-header { position: sticky; top: 0; z-index: 5; padding: 2px 0 10px; }
-.forecast-header-scroll { overflow-x: auto; scrollbar-width: none; border-radius: 24px; }
+.forecast-header-scroll { margin-inline-start: var(--date-width); overflow-x: auto; scrollbar-width: none; border-radius: 24px; }
 .forecast-header-scroll::-webkit-scrollbar { display: none; }
 .forecast-scroll { overflow-x: auto; padding-bottom: 12px; scrollbar-width: thin; scrollbar-color: var(--border) var(--canvas); border-radius: 22px; }
 .forecast-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-.forecast-sheet { min-width: calc(var(--date-width) + var(--metric-width) + var(--timeline-width) + 28px); }
+.forecast-sheet { min-width: var(--forecast-min-width); }
+.forecast-header-scroll .forecast-sheet { min-width: calc(var(--forecast-min-width) - var(--date-width)); padding-inline-start: var(--metric-width); }
 .forecast-time-header {
   display: flex;
   align-items: center;
@@ -22,8 +23,6 @@
     backdrop-filter: blur(3px);
   }
 }
-.forecast-date-header { position: sticky; left: 0; z-index: 4; flex: 0 0 var(--date-width); height: 40px; display: flex; align-items: center; justify-content: center; background: var(--surface-muted); border-radius: 24px 0 0 24px; color: var(--text); font-size: 12px; font-weight: 650; }
-.forecast-metric-spacer { height: 40px; background: var(--surface-muted); flex: 0 0 var(--metric-width); }
 .forecast-axis { flex: 1; position: relative; height: 24px; min-width: 0; }
 .forecast-axis > span { position: absolute; top: 5px; transform: translateX(-50%); white-space: nowrap; font-size: 12px; }
 .forecast-axis > span:first-child { transform: none; }
@@ -72,5 +71,4 @@
   .forecast-date svg { width: 34px; height: 34px; }
   .forecast-date h3 { font-size: 14px; }
   .forecast-night-heading p { font-size: 10px; }
-  .forecast-date-header { font-size: 11px; }
 }

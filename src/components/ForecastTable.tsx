@@ -69,7 +69,6 @@ export function ForecastTable({ nights, location }: { nights: Night[]; location:
       <div className="forecast-header-scroll" ref={headerScroll} tabIndex={-1} onScroll={event => syncScroll(event.currentTarget, rowScroll.current)}>
         <div className="forecast-sheet">
           <div className="forecast-time-header">
-            <div className="forecast-date-header">Day / Date</div><div className="forecast-metric-spacer" />
             <div className="forecast-axis">{ticks.map(offset => <span key={offset} style={{ left: `${(offset - axisStart) / span * 100}%` }}>{clock(base + offset, zone)}</span>)}</div>
           </div>
         </div>
