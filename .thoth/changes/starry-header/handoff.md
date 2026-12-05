@@ -17,3 +17,9 @@ Lance requested centering the location bar and Best Time card and reducing the s
 QA /root/qa found no source blockers. Lint and the production build passed. Coordinator compared Sites version 40 with the Middleton forecast in Chrome at 1440, 768, 390, and 320 pixels. Chrome and WebKit measured the centered panels, exact 15px gap, and sticky time bar at those widths. The narrow horizontal scroll still kept the hours in sync.
 
 Gatekeeper /root/gatekeeper cleared source 5af6129456415745c5c7d2ba360ca086eeba7930 for publication. Sites version 41 (appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_88f1464f94048191879538d9feffe210) published with deployment appgdep_6b138ac06b648191be930b9da1cfe546. Chrome confirmed the centered panels, 15px gap, and sticky time bar on the live forecast at 1440, 768, 390, and 320 pixels.
+
+## iPhone Search Focus
+
+Lance reported that iPhone Safari zoomed when he tapped the location search input. The input now uses 16px type, matching the standard size in the iOS focus-zoom calculation. The page viewport stays unchanged. [WebKit iOS source](https://github.com/WebKit/WebKit/blob/main/Source/WebKit/UIProcess/API/ios/WKWebViewIOS.mm#L1669-L1676)
+
+QA /root/qa confirmed the one-rule scope. Coordinator measured 14px on Sites version 41 and 16px in the updated WebKit build. Focus and field geometry passed at 320, 393, 852, and 1440 pixels. A live Madison lookup returned selectable results at 393 pixels. Lint and production build passed. Windows WebKit emulation does not exercise the native iOS keyboard, and no physical iPhone was tested.
