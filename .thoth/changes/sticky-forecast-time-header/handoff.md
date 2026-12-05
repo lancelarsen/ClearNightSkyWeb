@@ -41,3 +41,5 @@ Sites version 27 published source 995eaf8e8a87370bc65fd2c194c05e817f40b02f. Save
 Lance asked for the left edge of the time bar to line up with the icon column. The rounded bar now extends over that column while the first time label stays above the forecast data. No Day / Date label is shown.
 
 QA /root/qa reviewed the two CSS padding changes. Lint and the production build passed. Coordinator compared version 27 with the local Middleton forecast at 1440, 820, 390, and 320 pixels. The time bar moved left by one icon-column width and aligned with the date divider. Both time-axis edges retained their exact track positions, including at the far end of horizontal scrolling.
+
+Sites version 28 published source 3e9079fe8c22119dd67554f848cb8cd3e59022a4. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_0321bb166a4c8191b1936655a8befd6e. Deployment appgdep_6b1377d82ea08191bab9b34fe3352664 succeeded. Chrome confirmed the time-bar edge and aligned hours on the live Middleton forecast at 1440, 820, 390, and 320 pixels.
