@@ -31,3 +31,5 @@ Gatekeeper /root/gatekeeper cleared source a9d697a51d7947d2442363aa85cf2764be48f
 Lance requested removing the divider and the space above it beneath the last forecast row. The footer follows the last row with only the existing 12px padding above its controls. Night rows keep their 10px separation, and the scroll area follows the same corner radius as the cards.
 
 QA /root/qa found no source blockers. Lint and the production build passed. Coordinator compared Site version 42 with the Middleton forecast in Chrome at 1440, 390, and 320 pixels. Chrome and WebKit confirmed the divider and trailing gap were gone, both footer actions opened and closed, and the time bar still synchronized on narrow screens.
+
+Gatekeeper /root/gatekeeper cleared source 02e2f973b01aa19b6037ed089878feb06297ab72. Sites version 43 (appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_3893687d1cb481918bed4bbe7029cf3d) published with deployment appgdep_6b138c44ee28819191f8439e81d07461. Chrome confirmed no divider or trailing gap and exercised both footer controls on the live forecast at 1440, 390, and 320 pixels.
