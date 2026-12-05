@@ -31,4 +31,10 @@ QA independently passed lint, TypeScript and all 279 tests across 22 files on th
 
 Designer compared production v49's established highlight and Settings presentation with local 1440/390/320-pixel layouts, including long names, mosaic and unknown-data fixtures. A final actual-data refresh after calibration selected Great Orion Nebula (M42) and IC1805 at desktop and 390 pixels, with no page or prose overflow. Physical iPhone/telescope behavior and captured image quality were not tested. See the adjacent architecture, design and QA records for exact evidence and remaining model limits.
 
-Publication is pending; a matching receipt and hosted smoke evidence will be appended after delivery.
+## Publication Receipt
+
+Source `5857513aa0478e3c0fe6e6890244a3cafbb0e1aa` was committed and pushed to origin/main and the existing Sites source repository. The supported helper packaged the tested output outside the checkout. Sites accepted archive SHA-256 `53a2ded2acaa8be9fde04eca844ce1660e93c9ce3751fa2d86fc291cb1037c94` (8,898,560 bytes), saved version 50 as `appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_6d845919b8e0819195c70565b9b695bd`, and deployment `appgdep_6b1450d4b5588191b0d9babe7af035a9` succeeded at 2026-12-05T17:58:50.065859+00:00.
+
+The custom domain returned HTTP 200, the matching `index-DoxGy8NM.js`, and app version `2026.12.05.115705`. The hosted catalogue returned 12,094 targets and two meteor showers; both source caches were current and not stale. NWS point lookup returned grid MKX 38,64 and America/Chicago. An initial shell probe used incorrect top-level catalogue fields; inspection of the actual nested `catalog.deepSky` and `catalog.meteors` fields confirmed the counts above.
+
+Designer independently checked the hosted real forecast at 1440 and 390 pixels: M42 and IC1805, frame/pixel assessments, distinct Suggested/Potential windows, nightly clear/Moon reasons and Settings criteria all populated. The newer NWS issue changed the December 7 suggested windows compared with the earlier local snapshot. No page/prose overflow, console errors or page errors were observed. Public access, the existing domain and free sources are preserved. Version 49 remains the documented rollback target; no rollback was needed or exercised.

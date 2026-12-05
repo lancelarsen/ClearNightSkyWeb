@@ -27,3 +27,9 @@ Temporary evidence under `C:/Users/lance/AppData/Local/Temp` includes `cns-vespe
 ## Final Calibration Refresh
 
 After the domain ranking calibration, I loaded fresh real local data at 1440 and 390px. The shared deep-sky picks became Great Orion Nebula (M42) and IC1805, with native-frame assessments of about 2,259 and 1,506 pixels across. M42's December 7 suggested window was 9:50 PM to 3:02 AM with 5h 11m continuous clear sky; IC1805's was 6:05 PM to 4:31 AM with 10h 26m. Each date retained its own best-placed time and weather/Moon explanation. Both viewport widths had zero page, highlight-copy or daily-value overflow. I inspected `cns-vespera-calibrated-390.png`; the longer Orion title and new reasons wrap cleanly. Earlier NGC examples above record the pre-calibration review, not the final picks.
+
+## Hosted Release Receipt
+
+I checked the published site in a fresh `cns-vespera-hosted` Chromium session with real responses and no fixtures. Settings reported version `2026.12.05.115705`. The Middleton forecast populated shared M42 and IC1805 assessments with 2,259 and 1,506 estimated pixels across. Individual dates retained Suggested/Potential labels and clear/Moon reasons. The newer weather issue changed December 7 to a 9:50 PM to midnight suggested M42 window and an 8 PM to midnight IC1805 window, demonstrating that the displayed reasons follow the current forecast rather than the earlier local snapshot.
+
+At 1440 and 390px, document width matched the viewport and no highlight or daily-value overflow occurred. Settings included the native/mosaic framing criteria, image-footprint and brightness priority, unknown-data qualifications and clear-window cautions. No console errors or page errors were observed during the exercised search, expanded highlights and Settings flow. No hosted presentation blocker remains.
