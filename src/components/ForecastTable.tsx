@@ -133,6 +133,7 @@ export function ForecastTable({ nights, location }: { nights: Night[]; location:
                 </div>
               </div>)}
             </div>
+            <div className="forecast-night-frame" aria-hidden="true" />
           </article>
         })}
       </div>
