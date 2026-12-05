@@ -146,9 +146,17 @@ export default function App() {
   }
 
   return <div className="app-shell">
-    <header className="app-header observatory-header hero-landscape">
+    <header className="app-header observatory-header">
       <a href="#" className="brand" aria-label="Clear Night Sky Home"><img className="brand-icon" src="/icons/app-96.png" width="40" height="40" alt="" /><span>Clear Night Sky</span></a>
-      <button className="mode-toggle" aria-label="Red Mode" title="Red Mode" aria-pressed={preferences.redMode} onClick={() => setPreferences(current => ({ ...current, redMode: !current.redMode }))}><Moon size={15} /><span>Red Mode</span><span className="switch" aria-hidden="true" /></button>
+      <button
+        className="mode-toggle"
+        aria-label="Red Mode"
+        title="Red Mode"
+        aria-pressed={preferences.redMode}
+        onClick={() => setPreferences(current => ({ ...current, redMode: !current.redMode }))}
+      >
+        <Moon size={15} aria-hidden="true" />
+      </button>
       <section className="location-panel" aria-label="Choose an observing location">
         <form className="location-bar" onSubmit={search}>
           <div className="location-modes" aria-label="Location Mode">
@@ -178,9 +186,9 @@ export default function App() {
 
       {forecastError && <div className="error-banner" role="alert"><div><strong>{forecast ? 'Refresh Unavailable' : 'Forecast Unavailable'}</strong><p>{forecastError}{forecast && ' The previously loaded forecast is shown below.'}</p></div><button onClick={() => setRefresh(value => value + 1)} disabled={loading}>Retry</button></div>}
 
-      {!location && <section className="welcome hero-landscape"><div className="eyebrow"><Compass size={15} /> A Little Planning. A Clearer Night.</div><h1>Your Next Night<br />Under the Stars</h1><p>Find the best nights and hours to go out.<br />Clear skies, darker windows, and a full week ahead.</p><div className="welcome-prompt"><Search size={18} /><span>Search a US city or ZIP above to begin.</span></div></section>}
+      {!location && <section className="welcome"><div className="eyebrow"><Compass size={15} /> A Little Planning. A Clearer Night.</div><h1>Your Next Night<br />Under the Stars</h1><p>Find the best nights and hours to go out.<br />Clear skies, darker windows, and a full week ahead.</p><div className="welcome-prompt"><Search size={18} /><span>Search a US city or ZIP above to begin.</span></div></section>}
 
-      {loading && !forecast && <section className="loading-panel hero-landscape" role="status"><LoaderCircle size={30} className="spin" /><h1>Looking for Clear Skies</h1><p>Checking the next seven nights and calculating dark hours for {location?.name}.</p></section>}
+      {loading && !forecast && <section className="loading-panel" role="status"><LoaderCircle size={30} className="spin" /><h1>Looking for Clear Skies</h1><p>Checking the next seven nights and calculating dark hours for {location?.name}.</p></section>}
 
       {outlook && forecast && <>
 

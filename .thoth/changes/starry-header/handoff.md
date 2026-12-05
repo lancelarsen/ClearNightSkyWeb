@@ -1,0 +1,9 @@
+# Starry Page Header
+
+Lance requested a page-wide star background, no outer header frame, the brand at the upper left, and the small circular Red Mode button at the upper right. The location bar sits above the Best Time to Stargaze card at every width. The two panels align with the brand and fill the available width up to 600px.
+
+The page reuses the approved Moonlit Horizon artwork and Red Mode filter. The forecast rows use rounded stationary surfaces and separate outlines so the stars show through their corners. The vertical corner radius matches the existing lane padding, preserving row heights and the native shared horizontal scroll.
+
+Designer /root/designer reviewed the layout and the captured desktop and phone results. QA /root/qa identified the corner masks and menu stacking as browser risks. Architect /root/architect reviewed the stationary surface approach. Coordinator compared the Middleton forecast with live Sites version 39 in Chrome at 1440, 768, 390, and 320 pixels. Chrome checked the header without a loaded forecast, the keyboard-operable Red Mode control, the long favorites menu, and the narrow synchronized forecast. WebKit checked the stationary outlines and pinned date, moon, and cloud strip at the start, middle, end, and return to start at 320 and 393 pixels, including Red Mode at 393. A physical iPhone was not tested.
+
+Lint, all 190 tests, and the production build passed.

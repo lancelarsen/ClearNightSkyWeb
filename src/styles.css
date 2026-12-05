@@ -28,8 +28,6 @@
   --error-bg: #322027;
   --focus: #a9d7f6;
   --art-filter: none;
-  --hero-overlay: linear-gradient(90deg, rgb(8 14 22 / 67%), rgb(8 14 22 / 10%));
-  --hero-fade: linear-gradient(180deg, transparent 35%, #0b141f 99%);
   --shadow: 0 18px 64px rgb(0 0 0 / 16%);
   color-scheme: dark;
 }
@@ -60,8 +58,6 @@
   --error-bg: #341113;
   --focus: #f3b0a4;
   --art-filter: grayscale(1) sepia(1) saturate(4) hue-rotate(315deg) brightness(.45);
-  --hero-overlay: linear-gradient(90deg, rgb(18 3 4 / 75%), rgb(18 3 4 / 30%));
-  --hero-fade: linear-gradient(180deg, transparent 25%, #170708 99%);
 }
 
 * { box-sizing: border-box; }
@@ -90,10 +86,6 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
 .brand-soft { font-weight: 450; }
 .mode-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 8px 11px; border: 1px solid var(--border); border-radius: 30px; background: var(--surface); font-size: 12px; font-weight: 550; white-space: nowrap; }
 .mode-toggle:hover { background: var(--surface-hover); }
-.switch { width: 28px; height: 17px; position: relative; border-radius: 20px; background: var(--border); }
-.switch::after { content: ''; position: absolute; width: 11px; height: 11px; top: 3px; left: 3px; border-radius: 50%; background: var(--muted); transition: transform 160ms ease; }
-.mode-toggle[aria-pressed='true'] .switch { background: var(--accent-bg); box-shadow: inset 0 0 0 1px var(--border); }
-.mode-toggle[aria-pressed='true'] .switch::after { transform: translateX(11px); background: var(--text); }
 
 .location-panel { margin-bottom: 25px; }
 .location-current { display: flex; align-items: center; gap: 10px; color: var(--text); min-height: 44px; margin-bottom: 8px; font-size: 16px; font-weight: 550; }
@@ -139,9 +131,6 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
 .error-banner p { margin-top: 5px; font-size: 13px; line-height: 1.6; }
 .error-banner button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 
-.hero-landscape { position: relative; isolation: isolate; overflow: hidden; border: 1px solid var(--border-soft); border-radius: 18px; background: var(--surface-muted); box-shadow: var(--shadow); }
-.hero-landscape::before { content: ''; position: absolute; z-index: -2; inset: 0; background: url('/horizon.svg') center bottom / cover no-repeat; filter: var(--art-filter); pointer-events: none; }
-.hero-landscape::after { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--hero-overlay), var(--hero-fade); pointer-events: none; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; line-height: 1.5; }
 .welcome { min-height: 470px; padding: 54px 48px 42px; display: flex; align-items: flex-start; flex-direction: column; }
 .welcome h1 { margin: 26px 0 16px; font-size: clamp(34px, 5vw, 56px); line-height: 1.12; letter-spacing: -.045em; }
@@ -268,7 +257,6 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
   .search-field { flex: 1 1 0; }
   .search-submit { min-width: 76px; padding: 10px 14px; }
   .locate-button { flex: 1 0 100%; min-height: 44px; justify-content: center; font-size: 12px; }
-  .hero-landscape { border-radius: 14px; }
   .welcome { min-height: 440px; padding: 30px 24px 28px; }
   .welcome h1 { margin-top: 28px; font-size: 36px; }
   .welcome > p { font-size: 14px; line-height: 1.8; }
@@ -360,8 +348,6 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
   --blue-panel: #172d43;
   --blue-border: #536f8a;
   --blue-badge: #a9c8e7;
-  --hero-overlay: linear-gradient(90deg, rgb(3 9 17 / 25%), transparent 85%);
-  --hero-fade: linear-gradient(180deg, var(--canvas), transparent 14%, transparent 83%, var(--canvas));
 }
 :root[data-theme='red'] {
   --surface: #1c090b;
@@ -371,8 +357,6 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
   --blue-panel: #2b1011;
   --blue-border: #a45a52;
   --blue-badge: #d98c82;
-  --hero-overlay: linear-gradient(90deg, rgb(18 3 4 / 25%), transparent);
-  --hero-fade: linear-gradient(180deg, var(--canvas), transparent 14%, transparent 83%, var(--canvas));
 }
 .app-shell { max-width: 900px; }
 .brand { font-size: 29px; letter-spacing: -.045em; }
@@ -390,8 +374,6 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
 .favorite-toggle { width: 46px; min-width: 46px; height: 46px; border-radius: 11px; margin-left: 0; }
 .favorite-toggle.saved { color: var(--warning); }
 .location-panel { margin-bottom: 0; position: relative; z-index: 1; }
-.hero-landscape { border: 0; border-radius: 0; box-shadow: none; background: var(--canvas); }
-.hero-landscape::before { background-image: url('/moonlit-horizon.png'); background-size: cover; background-position: center bottom; }
 .recommendation { min-height: 385px; padding: 46px 32px 30px; }
 .recommendation::before { background-position: center bottom; background-size: cover; }
 .recommendation-topline { position: absolute; right: 16px; top: 17px; margin: 0; }
@@ -439,13 +421,10 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
   .brand { font-size: 25px; gap: 7px; }
   .brand > svg { width: 27px; height: 32px; }
   .mode-toggle { font-size: 10px; padding: 6px 8px; gap: 5px; }
-  .switch { width: 25px; }
-  .mode-toggle[aria-pressed='true'] .switch::after { transform: translateX(8px); }
   .location-current { font-size: 16px; }
   .search-form { gap: 7px; }
   .search-field { border-radius: 11px; }
   .locate-button { flex: 1 1 auto; width: 100%; min-height: 44px; background: transparent; border: 0; color: var(--muted); }
-  .hero-landscape { margin-inline: -16px; }
   .recommendation { min-height: 343px; padding: 34px 23px 24px; }
   .recommendation h1 { font-size: 21px; }
   .recommendation-topline { top: 17px; right: 9px; }
@@ -482,7 +461,6 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
   .brand { font-size: 21px; gap: 5px; }
   .brand > svg { width: 22px; height: 29px; }
   .mode-toggle { font-size: 9px; gap: 4px; padding: 6px; }
-  .mode-toggle .switch { display: none; }
   .recommendation { padding-inline: 18px; }
   .recommendation h1 { font-size: 19px; }
   .best-date { font-size: 28px; }
