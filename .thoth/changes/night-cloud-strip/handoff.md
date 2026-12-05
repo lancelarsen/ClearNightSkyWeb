@@ -37,3 +37,9 @@ Lance selected the earlier vibrant green #12d65d, yellow #ffda1a, orange #ff7b16
 QA /root/qa verified the values and scope against the earlier commit. Lint and the production build passed. Coordinator compared the Middleton forecast against Sites version 36 in Chrome at 1440 and 390 pixels, verifying the shared fills, plain white labels, and Red Mode.
 
 Gatekeeper /root/gatekeeper cleared source 0df7fd26e0a321b6f8ee12f45abbf00bf26bd5ee for publication. Sites version 37 (appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_ba11c6a8a18c8191aa59dd226d381823) published with deployment appgdep_6b1383dfc1148191a34d1dce219eee63. Chrome confirmed the vibrant fills, matching nightly strips, plain white labels, and Red Mode on the public forecast at 1440 and 390 pixels.
+
+## Standard Red and Green
+
+Lance requested CSS red (#ff0000) and green (#008000) for the forecast bars and nightly strips, keeping orange #ff7b16 and yellow #ffda1a.
+
+QA /root/qa confirmed the two-fill scope. Lint and the production build passed. Coordinator compared the Middleton forecast with Sites version 37 in Chrome at 1440 and 390 pixels, checking the fills and matching strips, plain white labels, and Red Mode.
