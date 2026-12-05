@@ -45,3 +45,7 @@ Lance requested CSS red (#ff0000) and green (#008000) for the forecast bars and 
 QA /root/qa confirmed the two-fill scope. Lint and the production build passed. Coordinator compared the Middleton forecast with Sites version 37 in Chrome at 1440 and 390 pixels, checking the fills and matching strips, plain white labels, and Red Mode.
 
 Gatekeeper /root/gatekeeper cleared source 8c572f926c482b2385e22ba9ac78dee892457321 for publication. Sites version 38 (appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_f0fee24c52488191b06590a16ea094d2) published with deployment appgdep_6b13850b66fc8191b1a1dadd54944176. The live Middleton forecast matched the expected palette, strips, labels, and Red Mode at 1440 and 390 pixels in Chrome.
+
+## Dark Gray Labels on Yellow
+
+Lance selected dark gray (#333) for the cloud percentages on yellow. QA /root/qa confirmed the scoped rule and Red Mode override. Lint and the production build passed. Coordinator compared with Sites version 38 in Chrome at 1440 and 390 pixels. Both widths showed dark gray on yellow, white on the other cloud fills, and the same background colors and Red Mode styling.

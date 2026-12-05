@@ -103,6 +103,7 @@
 .forecast-segment > span { padding: 0 5px; overflow: hidden; text-overflow: ellipsis; }
 :is(.forecast-segment, .forecast-night-cloud).cloud-clear { background: green; }
 :is(.forecast-segment, .forecast-night-cloud).cloud-low { background: #ffda1a; }
+.forecast-segment.cloud-low { color: #333; }
 :is(.forecast-segment, .forecast-night-cloud).cloud-mid { background: #ff7b16; }
 :is(.forecast-segment, .forecast-night-cloud).cloud-high { background: red; }
 .forecast-segment.temp { background: #204d77; }
