@@ -1,5 +1,5 @@
-.forecast-table { --date-content-width: 84px; --night-cloud-width: 15px; --date-width: calc(var(--date-content-width) + var(--night-cloud-width)); --metric-width: 58px; --forecast-radius: 24px; --forecast-min-width: calc(var(--date-width) + var(--metric-width) + var(--timeline-width) + 28px); min-width: 0; margin: 22px 0; }
-.forecast-sticky-header { position: sticky; top: 0; z-index: 5; padding: 2px 0 10px; }
+.forecast-table { --date-content-width: 84px; --night-cloud-width: 15px; --date-width: calc(var(--date-content-width) + var(--night-cloud-width)); --metric-width: 58px; --forecast-radius: 24px; --forecast-min-width: calc(var(--date-width) + var(--metric-width) + var(--timeline-width) + 28px); min-width: 0; margin-bottom: 22px; }
+.forecast-sticky-header { position: sticky; top: 2px; z-index: 5; padding-bottom: 10px; }
 .forecast-header-scroll {
   margin-inline-start: var(--date-width);
   overflow-x: auto;
