@@ -63,3 +63,5 @@ Sites version 31 published source 2327ca44456f7a2fa940f5bfc1fa10db71f82ea3. Save
 Lance requested plain white forecast values without the outline, including Above Horizon. The regular theme keeps its white labels and removes the text shadow. Red Mode retains its red labels.
 
 QA /root/qa confirmed the final change is limited to the outline. Lint and the production build passed. Coordinator compared version 32 with the local Middleton forecast in Chrome at 1440 and 390 pixels. All hourly text in the regular theme was white with no shadow, and the silver Moon fill and Red Mode colors remained intact.
+
+Sites version 33 published source 9399de092bf83bdfff6c6de79a4409678f3694e0. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_60fe81b6cec481919d2389e3ec21edd5. Deployment appgdep_6b137e26348c81919eb9db010c92af69 succeeded. Chrome verified white text without shadow on the live forecast at 1440 and 390 pixels.
