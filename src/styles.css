@@ -220,7 +220,7 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
 .how-it-works[open] summary svg { transform: rotate(180deg); }
 .how-it-works p { max-width: 760px; padding: 0 0 14px; color: var(--subtle); font-size: 12px; line-height: 1.8; }
 
-.app-footer { margin-top: 28px; padding: 12px 0 32px; border-top: 1px solid var(--border-soft); color: var(--subtle); font-size: 11px; line-height: 1.8; }
+.app-footer { padding: 12px 0 32px; color: var(--subtle); font-size: 11px; line-height: 1.8; }
 .app-footer a { color: var(--muted); }
 .footer-bottom { display: flex; align-items: flex-start; justify-content: flex-end; gap: 12px; }
 .footer-bottom button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 5px 0; background: transparent; color: var(--muted); font-size: 11px; }
@@ -301,7 +301,7 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
   .hour .cloud-value { font-size: 17px; }
   .forecast-legend { font-size: 10px; gap: 10px; }
   .time-explainer { font-size: 10px; }
-  .app-footer { font-size: 10px; margin-top: 21px; }
+  .app-footer { font-size: 10px; }
   .error-banner { align-items: flex-start; gap: 10px; padding: 14px; }
 }
 

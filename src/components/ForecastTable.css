@@ -1,4 +1,4 @@
-.forecast-table { --date-content-width: 84px; --night-cloud-width: 15px; --date-width: calc(var(--date-content-width) + var(--night-cloud-width)); --metric-width: 58px; --forecast-radius: 24px; --forecast-min-width: calc(var(--date-width) + var(--metric-width) + var(--timeline-width) + 28px); min-width: 0; margin-bottom: 22px; }
+.forecast-table { --date-content-width: 84px; --night-cloud-width: 15px; --date-width: calc(var(--date-content-width) + var(--night-cloud-width)); --metric-width: 58px; --forecast-radius: 24px; --lane-inset: 14px; --forecast-min-width: calc(var(--date-width) + var(--metric-width) + var(--timeline-width) + 28px); min-width: 0; }
 .forecast-sticky-header { position: sticky; top: 2px; z-index: 5; padding-bottom: 10px; }
 .forecast-header-scroll {
   margin-inline-start: var(--date-width);
@@ -10,7 +10,7 @@
   background: var(--surface-muted);
 }
 .forecast-header-scroll::-webkit-scrollbar { display: none; }
-.forecast-scroll { container-type: inline-size; overflow-x: auto; overscroll-behavior-x: none; padding-bottom: 12px; scrollbar-width: thin; scrollbar-color: var(--border) var(--canvas); border-radius: 22px; }
+.forecast-scroll { container-type: inline-size; overflow-x: auto; overscroll-behavior-x: none; scrollbar-width: thin; scrollbar-color: var(--border) var(--canvas); border-radius: var(--forecast-radius) / var(--lane-inset); }
 .forecast-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 .forecast-sheet { min-width: var(--forecast-min-width); }
 .forecast-header-scroll .forecast-sheet { min-width: calc(var(--forecast-min-width) - var(--date-width) - 2px); }
@@ -33,12 +33,11 @@
 .forecast-axis > span:first-child { transform: none; }
 .forecast-axis > span:last-child { transform: translateX(-100%); }
 .forecast-night {
-  --lane-inset: 14px;
   display: grid;
   grid-template-columns: 1px var(--date-width) minmax(0, 1fr) 15px;
   padding-block: 1px;
-  margin-bottom: 10px;
 }
+.forecast-night + .forecast-night { margin-top: 10px; }
 .forecast-night-heading {
   grid-area: 1 / 2 / 2 / -1;
   justify-self: start;

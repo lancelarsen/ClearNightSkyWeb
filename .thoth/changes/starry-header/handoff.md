@@ -25,3 +25,9 @@ Lance reported that iPhone Safari zoomed when he tapped the location search inpu
 QA /root/qa confirmed the one-rule scope. Coordinator measured 14px on Sites version 41 and 16px in the updated WebKit build. Focus and field geometry passed at 320, 393, 852, and 1440 pixels. A live Madison lookup returned selectable results at 393 pixels. Lint and production build passed. Windows WebKit emulation does not exercise the native iOS keyboard, and no physical iPhone was tested.
 
 Gatekeeper /root/gatekeeper cleared source a9d697a51d7947d2442363aa85cf2764be48fcdf. Sites version 42 (appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_40e51ddfdd6c8191b57ce5f95b6b8d20) published with deployment appgdep_6b138b7b94ac81919bf0139eb9ff358f. WebKit confirmed focus, field dimensions, 16px text, and the unchanged viewport on the public site. The Madison search returned live results.
+
+## Forecast Footer Spacing
+
+Lance requested removing the divider and the space above it beneath the last forecast row. The footer follows the last row with only the existing 12px padding above its controls. Night rows keep their 10px separation, and the scroll area follows the same corner radius as the cards.
+
+QA /root/qa found no source blockers. Lint and the production build passed. Coordinator compared Site version 42 with the Middleton forecast in Chrome at 1440, 390, and 320 pixels. Chrome and WebKit confirmed the divider and trailing gap were gone, both footer actions opened and closed, and the time bar still synchronized on narrow screens.
