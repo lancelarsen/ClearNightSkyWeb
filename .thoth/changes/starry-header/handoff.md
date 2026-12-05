@@ -15,3 +15,5 @@ Gatekeeper /root/gatekeeper cleared source e5b92de30cf7bd84bf2bdf8ff99573d9257bb
 Lance requested centering the location bar and Best Time card and reducing the space below the card to 15px. Both panels align to the page center. The time bar starts 15px below the card in the loaded forecast and still pins 2px below the viewport edge when scrolling.
 
 QA /root/qa found no source blockers. Lint and the production build passed. Coordinator compared Sites version 40 with the Middleton forecast in Chrome at 1440, 768, 390, and 320 pixels. Chrome and WebKit measured the centered panels, exact 15px gap, and sticky time bar at those widths. The narrow horizontal scroll still kept the hours in sync.
+
+Gatekeeper /root/gatekeeper cleared source 5af6129456415745c5c7d2ba360ca086eeba7930 for publication. Sites version 41 (appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_88f1464f94048191879538d9feffe210) published with deployment appgdep_6b138ac06b648191be930b9da1cfe546. Chrome confirmed the centered panels, 15px gap, and sticky time bar on the live forecast at 1440, 768, 390, and 320 pixels.
