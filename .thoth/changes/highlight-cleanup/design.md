@@ -19,3 +19,7 @@ I compared real production and local M42 blocks at matching widths. At 390px the
 I inspected local Chromium captures at 1440, 390 and 320px. No page or table-cell overflow occurred. Space collapsed and Enter reopened the existing disclosure. Red Mode retains the same filled/outlined distinction using its established good-state token. The final mobile Best Near label was verified at 12px with no cell overflow. These checks do not establish physical iPhone or screen-reader behavior.
 
 Temporary evidence: `C:/Users/lance/AppData/Local/Temp/cns-clean-reference.png`, `cns-clean-final-1440.png`, `cns-clean-final-390.png`, `cns-clean-final-320.png` and `cns-clean-red-320.png`. I inspected the relevant captures. QA separately reported 30 affected component tests and scoped ESLint passing. Coordinator owns full integration checks and publication.
+
+## Hosted Receipt
+
+I checked the published site at 390px using real Middleton data in a fresh Chromium session. Settings reported version `2026.12.05.122029`, and the loaded script was `index-DgjWJ7JN.js`. Both compact tables displayed Date / Window / Best Near headers and retained 14 total date rows. The truly common Moon note appeared once with its All Listed Windows qualification. Document width remained 390px and table cells had zero horizontal overflow. The hosted smoke check found no presentation blocker.
