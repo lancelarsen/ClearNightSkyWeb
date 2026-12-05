@@ -49,7 +49,7 @@
 .forecast-segment:last-child { border-right: 0; }
 .forecast-segment > span { padding: 0 5px; overflow: hidden; text-overflow: ellipsis; }
 :is(.forecast-segment, .forecast-night-cloud).cloud-clear { background: #12d65d; }
-:is(.forecast-segment, .forecast-night-cloud).cloud-low { background: #ffda1a; }
+:is(.forecast-segment, .forecast-night-cloud).cloud-low { background: #8e7000; }
 :is(.forecast-segment, .forecast-night-cloud).cloud-mid { background: #ff7b16; }
 :is(.forecast-segment, .forecast-night-cloud).cloud-high { background: #e3263e; }
 .forecast-segment.temp { background: #204d77; }

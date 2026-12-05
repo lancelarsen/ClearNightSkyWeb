@@ -13,3 +13,9 @@ Lance asked to try more vibrant red, orange, yellow, and green. The regular pale
 Designer /root/designer reviewed the palette and QA /root/qa reviewed the CSS scope. Lint and the production build passed. Coordinator compared version 31 with the updated Middleton forecast in Chrome at 1440 and 390 pixels. All four fills matched their nightly strips, white text remained readable, and the Red Mode palette matched the reference.
 
 Sites version 32 published source 6403c5345a1c292ec659e70bf7bca43df59a8f3e. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_2c39391b6ff8819197cbef3df4833f66. Deployment appgdep_6b137d27d1b88191b79bf2a3e853f0ba succeeded. Chrome confirmed the live palette, white values, nightly strip matches, and Red Mode at 1440 and 390 pixels.
+
+## Darker Yellow With White Text
+
+Lance found the white values difficult to read on bright yellow and asked for a darker fill with no outline. The shared yellow fill is now deep gold (#8e7000), which has 4.70:1 contrast with white. The bar and nightly strip use that same color.
+
+QA /root/qa reviewed the change. Lint and the production build passed. Coordinator compared version 33 with the updated Middleton forecast in Chrome at 1440 and 390 pixels. The gold fill matched its nightly strip, the label stayed plain white, and the Red Mode colors matched the reference.
