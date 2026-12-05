@@ -58,4 +58,14 @@ Research credible astronomy event services, APIs, MCPs, and Vaonis resources, th
 
 Meteor coverage is selected, not exhaustive, and expires at 2028-01-01 UTC until reviewed data is added. Rounded near-peak radiants do not model seasonal drift, and short events can fall between calculation samples. Weather, moonlight, local obstructions, and framing still affect actual viewing. Physical iPhone and Vespera operation were not tested. The app links to Singularity guidance and does not control the telescope.
 
-Final source check-in, Sites publication, and hosted verification are pending. Retain the existing public Site and its v45 deployment for rollback.
+## Publication Receipt
+
+- Application source: `b61e38cff20bd9850276a89800bda4659491eabb`, committed and pushed to origin/main and the existing Sites source repository. The final staged whitespace check passed after removing one extra trailing blank line from the meteor catalogue.
+- The supported Sites helper packaged the verified client/Worker build for that exact source. Archive SHA-256: `6850946ad6e33c061bdf476fb624804fcae6ea340d163d5002d58e420b5d310b`.
+- Sites version 46: `appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_3fd819a419388191886156a1278685f5`.
+- Deployment `appgdep_6b14391e579c819195f6a3e5d4a93fbe` reached `succeeded` at December 5, 2026, 16:17:40 UTC. Existing public URLs remain [Clear Night Sky](https://clearnightsky.ailabs.com/) and the [platform URL](https://clearnightsky.lancel2.chatgpt.site).
+- Hosted Chromium checks at 1440, 390, and 320 pixels loaded actual Middleton weather and the new highlights. Fixed date/frame/highlight geometry, sliding weather lanes, Settings dismissal, Red Mode, keyboard focus, and safe new-tab attributes passed with zero document overflow or runtime errors.
+- Live app and Settings version both matched `2026.12.05.101006`; the served module matched `/assets/index-Bwh5v2bW.js`. Clicking the Andromeda source opened the actual NASA Messier 31 page in a separate tab and retained the forecast tab. Desktop and 390-pixel captures were visually inspected against the approved forecast design.
+- Hosted screenshots are local temporary artifacts prefixed `cns-events-live`. Version 45 identifiers in release.md remain the rollback reference. No rollback or physical-device/telescope test was claimed.
+
+All agreed implementation, research, review, check-in, publication, and hosted verification work is complete. This receipt is documentation only and does not require another application publication.
