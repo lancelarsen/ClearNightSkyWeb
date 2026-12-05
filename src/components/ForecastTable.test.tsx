@@ -46,6 +46,20 @@ describe('Five-Track Night Cards', () => {
     expect(screen.queryByText(/Scroll Horizontally for Later Hours/)).toBeNull()
   })
 
+  it.each([
+    [0, 'cloud-clear'], [10.1, 'cloud-low'], [25.1, 'cloud-mid'], [50.1, 'cloud-high'], [null, 'unknown'],
+  ] as const)('matches the hourly color for a nighttime minimum of %s', (cloudCover, tone) => {
+    render(<ForecastTable nights={[night({ rows: [
+      row(at(-1), at(0), { cloudCover: 0 }),
+      row(at(0), at(1), { cloudCover }),
+      row(at(1), at(2), { cloudCover: cloudCover === null ? null : 98 }),
+      row(at(2), at(6), { cloudCover: null }),
+    ] })]} location={location} />)
+    const summary = cloudCover === null ? 'Nighttime Cloud Cover Unavailable' : `Clearest Forecast: ${cloudCover}% Cloud Cover`
+    expect(screen.getByRole('img', { name: summary }).classList.contains(tone)).toBe(true)
+    expect(track('Cloud').querySelector(`.forecast-segment.${tone}`)).toBeTruthy()
+  })
+
   it('merges adjacent equal displayed values independently for each weather metric', () => {
     const rows = [10.1, 10.4, 20, 20, 20, 20].map((cloudCover, index) => row(at(index), at(index + 1), {
       cloudCover, temperatureC: index < 3 ? 0 : 10,

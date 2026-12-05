@@ -11,16 +11,36 @@ const metrics: Metric[] = ['Cloud', 'Temp', 'Wind', 'Precip', 'Moon']
 const clock = (instant: number, zone: string) => formatTime(instant, zone).replace(':00', '')
 const percent = (value: number | null | undefined) => value == null || !Number.isFinite(value) ? null : Math.round(value)
 
+const validCloudCover = (cloud: number | null): cloud is number => cloud !== null && Number.isFinite(cloud) && cloud >= 0 && cloud <= 100
+
+function cloudTone(cloud: number | null): string {
+  if (!validCloudCover(cloud)) return 'unknown'
+  if (cloud <= 10) return 'cloud-clear'
+  if (cloud <= 25) return 'cloud-low'
+  if (cloud <= 50) return 'cloud-mid'
+  return 'cloud-high'
+}
+
+function lowestCloudCover(night: Night, darkIntervals: TimeInterval[]): number | null {
+  let lowest: number | null = null
+  for (const { cloudCover, start, end } of night.rows) {
+    if (!validCloudCover(cloudCover)) continue
+    if (!darkIntervals.some(dark => Math.max(start, dark.start) < Math.min(end, dark.end))) continue
+    lowest = lowest === null ? cloudCover : Math.min(lowest, cloudCover)
+  }
+  return lowest
+}
+
 function segments(night: Night, interval: TimeInterval, metric: Metric, zone: string): Segment[] {
   const source = metric === 'Moon' ? night.moonHorizonIntervals.map(row => ({
     ...row, label: row.aboveHorizon === null ? 'Unavailable' : row.aboveHorizon ? 'Above Horizon' : 'Below Horizon',
     tone: row.aboveHorizon === null ? 'unknown' : row.aboveHorizon ? 'moon-up' : 'moon-down',
   })) : night.rows.map(row => {
-    const value = metric === 'Cloud' ? percent(row.cloudCover) : metric === 'Precip' ? percent(row.precipitationProbability)
+    const value = metric === 'Cloud' ? percent(validCloudCover(row.cloudCover) ? row.cloudCover : null) : metric === 'Precip' ? percent(row.precipitationProbability)
       : metric === 'Temp' ? row.temperatureC == null ? null : Math.round(row.temperatureC * 9 / 5 + 32)
         : row.windSpeedKmh == null ? null : Math.round(row.windSpeedKmh / 1.609344)
     return { ...row, label: value === null ? '—' : `${value}${metric === 'Temp' ? '°F' : metric === 'Wind' ? ' mph' : '%'}`,
-      tone: value === null ? 'unknown' : metric === 'Cloud' ? row.cloudCover! <= 10 ? 'cloud-clear' : row.cloudCover! <= 25 ? 'cloud-low' : row.cloudCover! <= 50 ? 'cloud-mid' : 'cloud-high' : metric.toLowerCase() }
+      tone: metric === 'Cloud' ? cloudTone(row.cloudCover) : value === null ? 'unknown' : metric.toLowerCase() }
   })
   const edges = [...new Set([interval.start, interval.end, ...source.flatMap(row => [row.start, row.end])
     .filter(edge => edge > interval.start && edge < interval.end)])].sort((a, b) => a - b)
@@ -82,6 +102,8 @@ export function ForecastTable({ nights, location }: { nights: Night[]; location:
           const date = `${weekday}, ${monthDay}`
           const differentClock = ticks.some(offset => clock(night.start + offset, zone) !== clock(base + offset, zone))
           const fullDark = night.astronomicalDarkIntervals ?? night.darkIntervals
+          const lowestCloud = lowestCloudCover(night, fullDark)
+          const cloudSummary = lowestCloud === null ? 'Nighttime Cloud Cover Unavailable' : `Clearest Forecast: ${lowestCloud}% Cloud Cover`
           return <article className="forecast-night" key={night.date} aria-label={date}>
             <div className="forecast-night-heading">
               <div className="forecast-date">
@@ -90,6 +112,7 @@ export function ForecastTable({ nights, location }: { nights: Night[]; location:
               </div>
               {fullDark.length === 0 && <p>{night.darkness === 'none' ? 'No Astronomical Night' : 'Dark Hours Unavailable'}</p>}
               {night.coverage !== 'complete' && <small>{night.coverage === 'missing' ? 'Forecast Not Yet Available' : 'Partial Forecast'}</small>}
+              <span className={`forecast-night-cloud ${cloudTone(lowestCloud)}`} role="img" aria-label={cloudSummary} title={cloudSummary} />
               {differentClock && <small>Clock Change · See Row Times</small>}
             </div>
             <div className="forecast-lanes">

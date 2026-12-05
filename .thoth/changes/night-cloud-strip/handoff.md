@@ -1,0 +1,5 @@
+# Nightly Cloud Color Strip
+
+Lance requested a narrow colored strip beside the date and Moon that reflects the clearest forecast for that night. A 15-pixel strip stays with the pinned date and uses the hourly cloud palette. The calculation considers valid cloud cover that overlaps astronomical darkness, including earlier hours supplied by the forecast. Gray hatching indicates no known cloud cover. The strip's description gives the minimum percentage. The stargazing recommendation still follows its own duration and ranking rules.
+
+Designer /root/designer and Architect /root/architect reviewed the visual and data boundaries. QA /root/qa found no source blockers. Lint, all 190 tests, and the production build passed. Coordinator compared version 28 with the updated Middleton forecast in Chrome at 1440, 390, and 320 pixels. All four cloud colors matched the applicable hourly bars, the strip measured 15 pixels, the date content kept its width, and the time axis and pinned strip stayed aligned during horizontal scrolling. Phone-width Red Mode matched its existing cloud-bar colors.
