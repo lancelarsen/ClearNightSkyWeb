@@ -58,9 +58,6 @@
 .forecast-segment.moon-up { background: #97a6b7; font-size: 12px; }
 .forecast-segment.moon-down { background: #253142; font-size: 12px; }
 :is(.forecast-segment, .forecast-night-cloud).unknown { background: repeating-linear-gradient(135deg, #34363a 0 5px, #292b2e 5px 10px); }
-:root:not([data-theme='red']) .forecast-segment:is(.cloud-clear, .cloud-low, .cloud-mid, .moon-up) {
-  text-shadow: -1px 0 #15202b, 1px 0 #15202b, 0 -1px #15202b, 0 1px #15202b;
-}
 .forecast-local-axis { display: flex; height: 24px; color: var(--subtle); }
 .forecast-local-axis > span { flex: 0 0 var(--metric-width); padding-left: 8px; font-size: 8px; }
 :root[data-theme='red'] :is(.forecast-segment, .forecast-night-cloud) { background: var(--surface-raised); color: var(--text); border-color: var(--border); }
