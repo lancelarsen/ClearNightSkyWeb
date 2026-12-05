@@ -22,6 +22,8 @@ const open = async (container: HTMLElement) => {
   return details
 }
 const datedValue = (label: string) => screen.getByText(label, { selector: 'dt' }).nextElementSibling as HTMLElement
+const datedRow = (label: string) => screen.getByRole('rowheader', { name: label }).closest('tr')!
+const datedWindow = (label: string) => within(datedRow(label)).getAllByRole('cell')[0]
 
 describe('Shared Highlights', () => {
   it('renders no panel when nothing is common', () => {
@@ -52,8 +54,8 @@ describe('Shared Highlights', () => {
     expect(links[0].getAttribute('target')).toBe('_blank')
     expect(links[0].getAttribute('rel')).toContain('noreferrer')
     expect(screen.getAllByText('Frame the bright core.')).toHaveLength(1)
-    expect(datedValue('Sat, Dec 5').textContent).toBe('8 PM – 2 AM')
-    expect(datedValue('Sun, Dec 6').textContent).toBe('9 PM – 12 AM')
+    expect(datedWindow('Sat, Dec 5').textContent).toBe('8 PM – 2 AM')
+    expect(datedWindow('Sun, Dec 6').textContent).toBe('9 PM – 12 AM')
     expect(screen.queryByText(/next day|Dec 5 night|Dec 6 night/i)).toBeNull()
     expect(container.querySelectorAll('svg:not([aria-hidden="true"])')).toHaveLength(0)
   })
@@ -94,15 +96,61 @@ describe('Shared Highlights', () => {
     expect(screen.getAllByText(/Native Frame Candidate · About 1,506 Pixels Across/)).toHaveLength(1)
     expect(screen.getAllByRole('link', { name: /Learn more about Orion Nebula/ })).toHaveLength(1)
     expect(screen.getAllByText('Frame the bright core.')).toHaveLength(1)
-    const firstDate = within(datedValue('Sat, Dec 5'))
-    const secondDate = within(datedValue('Sun, Dec 6'))
-    expect(firstDate.getByText('Suggested Window: 9 PM – 11 PM · Best Placed Near 10 PM')).toBeTruthy()
-    expect(firstDate.getByText('2h Continuous Clear Sky · Moon Below Horizon Throughout')).toBeTruthy()
+    const firstDate = within(datedRow('Sat, Dec 5'))
+    const secondDate = within(datedRow('Sun, Dec 6'))
+    expect(screen.getByRole('columnheader', { name: 'Window' })).toBeTruthy()
+    expect(screen.getByRole('columnheader', { name: 'Best Near' })).toBeTruthy()
+    expect(firstDate.getByText('Suggested Window:')).toBeTruthy()
+    expect(firstDate.getByText('9 PM – 11 PM')).toBeTruthy()
+    expect(firstDate.getByText('10 PM')).toBeTruthy()
+    expect(firstDate.getByText('2h Clear')).toBeTruthy()
+    expect(firstDate.getByText('Moon Below Horizon Throughout')).toBeTruthy()
     expect(firstDate.queryByText(/Unconfirmed|Potential Window/)).toBeNull()
-    expect(secondDate.getByText('Potential Window: 9 PM – 12 AM · Best Placed Near 11 PM')).toBeTruthy()
-    expect(secondDate.getByText('Clear Forecast Unconfirmed')).toBeTruthy()
+    expect(secondDate.getByText('Potential Window:')).toBeTruthy()
+    expect(secondDate.getByText('9 PM – 12 AM')).toBeTruthy()
+    expect(secondDate.getByText('11 PM')).toBeTruthy()
+    expect(secondDate.getByText('Clear Sky Unconfirmed')).toBeTruthy()
     expect(secondDate.queryByText(/Moon Below|Suggested Window/)).toBeNull()
     expect(screen.queryByText(/8 PM – 2 AM|next day/i)).toBeNull()
+  })
+
+  it('shares a Moon note only when every dated session contains it', async () => {
+    const note = 'Moon Below Horizon Throughout'
+    const occurrence = (offsetHours: number): DeepSkyHighlight => ({ ...target,
+      selection: { window: { start: start + offsetHours * 3600000, end: start + (offsetHours + 2) * 3600000 },
+        weather: 'uncertain', durationMinutes: 120, moonlessMinutes: 120, reasons: ['Clear Forecast Unconfirmed', note] },
+      bestTime: start + (offsetHours + 1) * 3600000 })
+    const first = occurrence(0), second = occurrence(25), third = occurrence(50)
+    const entry: SharedHighlight = { item: first, nights: [
+      { date: '2026-12-05', item: first }, { date: '2026-12-06', item: second }, { date: '2026-12-07', item: third },
+    ] }
+    const { container, rerender } = render(<SharedHighlights highlights={[entry]} timeZone="America/Chicago" />)
+    await open(container)
+    expect(screen.getAllByText(`${note} · All Listed Windows`)).toHaveLength(1)
+    expect(within(screen.getByRole('table')).queryByText(/Moon Below/)).toBeNull()
+    expect(within(datedRow('Mon, Dec 7')).getByText('10 PM – 12 AM')).toBeTruthy()
+    expect(within(datedRow('Mon, Dec 7')).getByText('11 PM')).toBeTruthy()
+
+    const partial: DeepSkyHighlight = { ...third, selection: { ...third.selection!, moonlessMinutes: 45,
+      reasons: ['Clear Forecast Unconfirmed', '45m With Moon Below Horizon'] } }
+    const changed = { ...entry, nights: [...entry.nights.slice(0, 2), { date: '2026-12-07', item: partial }] }
+    rerender(<SharedHighlights highlights={[changed]} timeZone="America/Chicago" />)
+    expect(screen.queryByText(/All Listed Windows/)).toBeNull()
+    for (const date of ['Sat, Dec 5', 'Sun, Dec 6']) expect(within(datedRow(date)).getByText(note)).toBeTruthy()
+    expect(within(datedRow('Mon, Dec 7')).getByText('45m With Moon Below Horizon')).toBeTruthy()
+    expect(within(datedRow('Mon, Dec 7')).queryByText(/Throughout/)).toBeNull()
+
+    changed.nights[2].item = { ...partial, selection: { ...partial.selection!, moonlessMinutes: 0, reasons: ['Clear Forecast Unconfirmed'] } }
+    rerender(<SharedHighlights highlights={[changed]} timeZone="America/Chicago" />)
+    expect(screen.queryByText(/All Listed Windows/)).toBeNull()
+    expect(within(datedRow('Mon, Dec 7')).queryByText(/Moon Below/)).toBeNull()
+    expect(screen.getAllByText(note)).toHaveLength(2)
+
+    changed.nights[2].item = { ...third, windows: [], selection: undefined, bestTime: null }
+    rerender(<SharedHighlights highlights={[changed]} timeZone="America/Chicago" />)
+    expect(screen.queryByRole('rowheader', { name: 'Mon, Dec 7' })).toBeNull()
+    expect(screen.queryByText(/All Listed Windows/)).toBeNull()
+    expect(screen.getAllByText(note)).toHaveLength(2)
   })
 
   it('keeps each pair separation and closest sampled time with its own dated window', async () => {
@@ -124,8 +172,8 @@ describe('Shared Highlights', () => {
     ] }
     const { container } = render(<SharedHighlights highlights={[entry]} timeZone="America/New_York" />)
     await open(container)
-    expect(datedValue('Sat, Oct 31').textContent).toBe('12 AM – 4 AM')
-    expect(datedValue('Sun, Nov 1').textContent).toBe('12 AM – 4 AM')
+    expect(datedWindow('Sat, Oct 31').textContent).toBe('12 AM – 4 AM')
+    expect(datedWindow('Sun, Nov 1').textContent).toBe('12 AM – 4 AM')
     expect(screen.queryByText(/Nov 2/)).toBeNull()
   })
 })

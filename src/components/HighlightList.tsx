@@ -30,6 +30,32 @@ function NightTiming({ item, timeZone, showLabel = true }: { item: NightHighligh
   </p>
 }
 
+function SharedTargetTimes({ nights, timeZone }: { nights: SharedHighlight['nights']; timeZone: string }) {
+  const timedNights = nights.filter(night => hasNightTiming(night.item))
+  if (!timedNights.length) return null
+  const moonNotes = (item: NightHighlight) => item.kind === 'deep-sky' ? item.selection?.reasons.filter(reason => /moon/i.test(reason)) ?? [] : []
+  const commonMoon = moonNotes(nights[0].item).filter(note => nights.every(night => moonNotes(night.item).includes(note)))
+  return <>
+    <p className="shared-target-key"><span className="shared-target-dot" aria-hidden="true" /> Clear <span className="shared-target-dot is-conditional" aria-hidden="true" /> Clear Sky Unconfirmed</p>
+    <table className="shared-target-times" aria-label="Nightly Viewing Windows">
+      <thead><tr><th scope="col">Date</th><th scope="col">Window</th><th scope="col">Best Near</th></tr></thead>
+      <tbody>{timedNights.map(night => {
+        const item = night.item
+        const selection = item.kind === 'deep-sky' ? item.selection : undefined
+        return <tr key={night.date} className={selection?.weather === 'clear' ? 'is-clear' : ''}>
+          <th scope="row">{observingDate(night.date)}</th>
+          <td>{selection ? <>
+            <span className="shared-target-window"><span className="shared-target-dot" aria-hidden="true" /><span className="sr-only">{selection.weather === 'clear' ? 'Suggested Window: ' : 'Potential Window: '}</span>{time(selection.window.start, timeZone)} – {time(selection.window.end, timeZone)}</span>
+            {selection.reasons.filter(reason => !commonMoon.includes(reason)).map(reason => <span key={reason} className={reason === 'Clear Forecast Unconfirmed' ? 'sr-only' : /moon/i.test(reason) ? 'shared-target-reasons' : 'shared-target-duration'}>{reason.replace('Continuous Clear Sky', 'Clear').replace('Clear Forecast Unconfirmed', 'Clear Sky Unconfirmed')}</span>)}
+          </> : <NightTiming item={item} timeZone={timeZone} showLabel={false} />}</td>
+          <td className="shared-target-best"><span className="shared-target-mobile-label">Best Near </span>{item.bestTime === null ? 'Unknown' : time(item.bestTime, timeZone)}</td>
+        </tr>
+      })}</tbody>
+    </table>
+    {commonMoon.length > 0 && <p className="night-highlight-note shared-target-common">{commonMoon.join(' · ')} · All Listed Windows</p>}
+  </>
+}
+
 export function HighlightList({ entries, timeZone }: { entries: { item: NightHighlight; nights?: SharedHighlight['nights'] }[]; timeZone: string }) {
   const peakRange = (start: number, end: number) => `${date(start, timeZone)}, ${time(start, timeZone)}${end > start ? ` – ${date(end, timeZone) !== date(start, timeZone) ? `${date(end, timeZone)}, ` : ''}${time(end, timeZone)}` : ''}`
   return <ul>{entries.map(({ item, nights }) => {
@@ -48,7 +74,7 @@ export function HighlightList({ entries, timeZone }: { entries: { item: NightHig
         {!!timedNights?.length && !(item.kind === 'deep-sky' && item.suitability) && <>{' · '}<span className="night-highlight-note">{windowLabel(item)}</span></>}
         </p>
         {item.kind === 'deep-sky' && item.suitability && item.suitability.cautions.length > 0 && <p className="night-highlight-note">{item.suitability.cautions.join(' · ')}</p>}
-        {nights ? !!timedNights?.length && <>
+        {nights && item.kind === 'deep-sky' ? <SharedTargetTimes nights={nights} timeZone={timeZone} /> : nights ? !!timedNights?.length && <>
           <dl className="shared-highlight-times">{timedNights.map(night => <div key={night.date}>
             <dt>{observingDate(night.date)}</dt><dd><NightTiming item={night.item} timeZone={timeZone} showLabel={false} /></dd>
           </div>)}</dl>
