@@ -1,5 +1,9 @@
 # Testing
 
+## Shared Highlights Verification
+
+The shared-highlight refinement passes all 235 tests across 17 files, ESLint, TypeScript, and the production build. New cases cover intersection across every displayed night, partial/missing results, identity versus display names, immutability, accurate per-date windows and visibility, collapsed disclosure interaction, safe links, and shared-versus-unique placement in App. QA's partial-warning finding was corrected and verified. Designer checked desktop and 390/320-pixel layouts, keyboard toggling, Red Mode, actual new-tab navigation, and fixed forecast geometry; the final mobile spacing refinement was rebuilt. The [shared-highlights handoff](.thoth/changes/shared-highlights/handoff.md) records delivery separately.
+
 ## Nightly Highlights Verification
 
 The nightly-highlight change passes lint, TypeScript checking, all 221 tests across 15 files, and the Vite/Sites Worker build under Node 24. The initial full run identified the old Settings assertion that allowed only four links; it was updated to require the newly authorized astronomy and Vaonis sources alongside all existing links. The final full run passed.

@@ -6,6 +6,7 @@ import App from './App';
 import { StrictMode } from 'react';
 import { fetchForecast, resolveCoordinates, searchLocations } from './services/providers';
 import { buildForecast } from './domain/recommendations';
+import * as sky from './domain/night-highlights';
 import type { Forecast, ForecastOutlook, Location, Night, ViewingWindow } from './domain/types';
 
 vi.mock('./services/providers');
@@ -58,6 +59,30 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.resetAllMocks(); });
 
 describe('Location and Forecast Interactions', () => {
+  it('moves shared highlights below Best Time while keeping a one-day event in its own card', async () => {
+    vi.spyOn(sky, 'buildNightHighlights').mockImplementation((_location, night) => {
+      const item: sky.NightHighlight = { id: 'shared-target', kind: 'deep-sky', targetKind: 'galaxy', title: 'Shared Galaxy',
+        summary: 'An imaging candidate.', sources: [{ label: 'NASA', url: 'https://science.nasa.gov/' }],
+        windows: night.darkIntervals, bestTime: null, maxAltitudeDegrees: 50 };
+      return { nightDate: night.date, status: 'ready', meteorCoverage: 'covered', warnings: [],
+        items: night.date === '2026-12-02' ? [item, { ...item, id: 'unique-target', title: 'One-Day Target' }] : [item] };
+    });
+    const { container } = render(<App />); const user = await choose();
+    await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
+    const disclosure = container.querySelector<HTMLDetailsElement>('.shared-highlights')!;
+    expect(disclosure.open).toBe(false);
+    expect(container.querySelector('.compact-recommendation')?.nextElementSibling).toBe(disclosure);
+    expect(disclosure.querySelectorAll('.night-highlight-title')).toHaveLength(1);
+    expect(container.querySelector('.forecast-section')?.textContent).not.toContain('Shared Galaxy');
+    expect(within(screen.getByRole('region', { name: 'Sky Highlights for 2026-12-02' })).getByRole('link', { name: /One-Day Target/ })).toBeTruthy();
+    await user.click(disclosure.querySelector('summary')!);
+    expect(disclosure.open).toBe(true);
+    expect(within(disclosure).getByRole('link', { name: /Shared Galaxy/ })).toBeTruthy();
+    expect(disclosure.querySelectorAll('dt')).toHaveLength(7);
+    await user.click(screen.getByRole('button', { name: 'Search Locations' }));
+    expect(container.querySelector('.shared-highlights')).toBeNull();
+  });
+
   it('shows forecast sources and timestamps in Settings and restores focus on close', async () => {
     render(<App />); const user = await choose();
     await screen.findByRole('heading', { name: 'Best Time to Stargaze' });

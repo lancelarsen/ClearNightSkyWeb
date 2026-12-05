@@ -1,0 +1,24 @@
+.observatory-header .shared-highlights { grid-column: 1 / -1; justify-self: center; width: min(100%, 600px); min-width: 0; border: 1px solid var(--border); border-radius: 12px; background: color-mix(in srgb, var(--surface-raised) 85%, transparent); }
+.shared-highlights > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 11px 16px; color: var(--text); font-size: 13px; font-weight: 600; line-height: 1.4; cursor: pointer; list-style: none; border-radius: 11px; }
+.shared-highlights > summary::-webkit-details-marker { display: none; }
+.shared-highlights > summary > svg { flex: 0 0 auto; color: var(--accent); }
+.shared-highlights > summary > span:first-of-type { min-width: 0; }
+.shared-highlights-count { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--muted); }
+.shared-highlights > summary:hover { background: var(--surface-hover); }
+.shared-highlights > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.shared-highlights[open] > summary .shared-highlights-chevron { transform: rotate(180deg); }
+.shared-highlights .shared-highlights-content { padding: 12px 16px 16px; }
+.shared-highlights-content > ul { gap: 16px; }
+.shared-highlight-times { margin: 5px 0 0; display: grid; gap: 3px; font-size: 12px; }
+.shared-highlight-times > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 3px 8px; }
+.shared-highlight-times dt { color: var(--muted); }
+.shared-highlight-times dd { margin: 0; min-width: 0; }
+.shared-highlight-times dd .night-highlight-window, .shared-highlight-times dd .night-highlight-note { margin: 0; }
+@media (max-width: 420px) {
+  .shared-highlights > summary { padding-inline: 12px; }
+  .shared-highlights .shared-highlights-content { padding-inline: 12px; }
+}
+@media (max-width: 340px) {
+  .shared-highlight-times > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .shared-highlight-times { gap: 6px; }
+}

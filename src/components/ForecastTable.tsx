@@ -1,11 +1,10 @@
-import { useMemo, useRef, type CSSProperties } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import type { Location, Night, TimeInterval } from '../domain/types'
 import { GREEN_CLOUD_COVER_MAX } from '../domain/recommendations'
 import { HOUR, formatTime } from '../domain/time'
 import { MoonPhaseIcon } from './MoonPhaseIcon'
 import { ForecastLaneIcon, type ForecastMetric } from './ForecastLaneIcon'
-import { buildNightHighlights } from '../domain/night-highlights'
-import { skyCatalog } from '../data/sky-catalog'
+import type { NightHighlights as Highlights } from '../domain/night-highlights'
 import { NightHighlights } from './NightHighlights'
 import './ForecastTable.css'
 
@@ -67,17 +66,12 @@ function segments(night: Night, interval: TimeInterval, metric: Metric, zone: st
 }
 
 /** Shared elapsed-time axis preserves actual interval lengths, including DST nights. */
-export function ForecastTable({ nights, location }: { nights: Night[]; location: Location }) {
-  // Weather refreshes and the minute clock replace Night objects, but do not change the sky.
-  const skyRequest = JSON.stringify({ latitude: location.latitude, longitude: location.longitude, timeZone: location.timeZone,
-    nights: nights.map(night => ({ date: night.date, darkness: night.darkness, darkIntervals: night.astronomicalDarkIntervals ?? night.darkIntervals })) })
-  const highlights = useMemo(() => {
-    const request = JSON.parse(skyRequest) as Pick<Location, 'latitude' | 'longitude' | 'timeZone'> & {
-      nights: Pick<Night, 'date' | 'darkness' | 'darkIntervals'>[]
-    }
-    return request.nights.map(night => buildNightHighlights(request, night, skyCatalog))
-  }, [skyRequest])
-  const coverageNoteIndex = highlights.findIndex(result => result.status !== 'no-darkness' && result.meteorCoverage !== 'covered')
+export function ForecastTable({ nights, location, highlights = [], hasSharedHighlights = false }: { nights: Night[]; location: Location; highlights?: Highlights[]; hasSharedHighlights?: boolean }) {
+  const highlightsByDate = new Map(highlights.map(result => [result.nightDate, result]))
+  const coverageNoteDate = nights.find(night => {
+    const result = highlightsByDate.get(night.date)
+    return result && result.status !== 'no-darkness' && result.meteorCoverage !== 'covered'
+  })?.date
   const headerScroll = useRef<HTMLDivElement>(null)
   const rowScroll = useRef<HTMLDivElement>(null)
   const offsets = nights.flatMap(night => (night.astronomicalDarkIntervals ?? night.darkIntervals).map(interval => ({ start: interval.start - night.start, end: interval.end - night.start })))
@@ -110,7 +104,8 @@ export function ForecastTable({ nights, location }: { nights: Night[]; location:
     </div>
     <div className="forecast-scroll" ref={rowScroll} role="region" aria-label="Hourly forecast. Scroll horizontally for later hours." tabIndex={0} onScroll={event => syncScroll(event.currentTarget, headerScroll.current)}>
       <div className="forecast-sheet">
-        {nights.map((night, nightIndex) => {
+        {nights.map(night => {
+          const highlightsForNight = highlightsByDate.get(night.date)
           const weekday = weekdayFormat.format(night.start)
           const monthDay = monthDayFormat.format(night.start)
           const date = `${weekday}, ${monthDay}`
@@ -150,7 +145,7 @@ export function ForecastTable({ nights, location }: { nights: Night[]; location:
                 </div>
               </div>)}
             </div>
-            <div className="forecast-night-highlights"><NightHighlights highlights={highlights[nightIndex]} timeZone={zone} showCoverageNote={nightIndex === coverageNoteIndex} /></div>
+            {highlightsForNight && <div className="forecast-night-highlights"><NightHighlights highlights={highlightsForNight} timeZone={zone} showCoverageNote={night.date === coverageNoteDate} hasSharedHighlights={hasSharedHighlights} /></div>}
             <div className="forecast-night-frame" aria-hidden="true" />
           </article>
         })}

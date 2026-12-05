@@ -7,6 +7,7 @@ import type { Location, Night } from '../domain/types'
 import { nightBounds } from '../domain/time'
 import { NightHighlights } from './NightHighlights'
 import { ForecastTable } from './ForecastTable'
+import { useNightHighlights } from '../hooks/useNightHighlights'
 
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
 const start = Date.parse('2026-12-04T02:00:00Z')
@@ -49,6 +50,9 @@ describe('Night Highlights', () => {
     expect(screen.getByText(/Meteor shower information is unavailable/)).toBeTruthy()
     expect(screen.queryByText('Internal detail')).toBeNull()
     expect(screen.getByText('Sky highlights are unavailable for this night.')).toBeTruthy()
+    rerender(<NightHighlights timeZone="UTC" hasSharedHighlights highlights={{ ...base, warnings: ['Internal detail'] }} />)
+    expect(screen.getByText('Some sky highlights are unavailable.')).toBeTruthy()
+    expect(screen.queryByText('Sky highlights are unavailable for this night.')).toBeNull()
     rerender(<NightHighlights timeZone="UTC" showCoverageNote highlights={{ ...base, status: 'no-darkness' }} />)
     expect(screen.queryByRole('region')).toBeNull()
     rerender(<NightHighlights timeZone="UTC" highlights={{ ...base, status: 'unavailable' }} />)
@@ -69,6 +73,10 @@ describe('Night Highlights', () => {
   })
 
   it('warns on the first visible coverage gap and caches skies across weather-only night updates', () => {
+    function ForecastWithHighlights({ nights, location }: { nights: Night[]; location: Location }) {
+      const results = useNightHighlights(nights, location)
+      return <ForecastTable nights={nights} location={location} highlights={results.nights} />
+    }
     const location: Location = { id: 'test', name: 'Madison', latitude: 43, longitude: -89, timeZone: 'America/Chicago' }
     const makeNight = (date: string, noDark = false): Night => {
       const bounds = nightBounds(date, location.timeZone)
@@ -78,13 +86,13 @@ describe('Night Highlights', () => {
     const calculate = vi.spyOn(sky, 'buildNightHighlights').mockImplementation((_location, night) => ({ ...base, nightDate: night.date,
       status: night.darkness === 'none' ? 'no-darkness' : 'ready', meteorCoverage: night.date < '2028' ? 'covered' : 'unavailable' }))
     const nights = [makeNight('2027-12-31'), makeNight('2028-01-01', true), makeNight('2028-01-02'), makeNight('2028-01-03')]
-    const { rerender } = render(<ForecastTable nights={nights} location={location} />)
+    const { rerender } = render(<ForecastWithHighlights nights={nights} location={location} />)
     expect(screen.getAllByText(/Meteor shower information is unavailable/)).toHaveLength(1)
     expect(within(screen.getByRole('region', { name: 'Sky Highlights for 2028-01-02' })).getByText(/Meteor shower information is unavailable/)).toBeTruthy()
     expect(calculate).toHaveBeenCalledTimes(4)
-    rerender(<ForecastTable nights={nights.map(night => ({ ...night, rows: [], darkIntervals: [] }))} location={{ ...location }} />)
+    rerender(<ForecastWithHighlights nights={nights.map(night => ({ ...night, rows: [], darkIntervals: [] }))} location={{ ...location }} />)
     expect(calculate).toHaveBeenCalledTimes(4)
-    rerender(<ForecastTable nights={nights} location={{ ...location, latitude: 44 }} />)
+    rerender(<ForecastWithHighlights nights={nights} location={{ ...location, latitude: 44 }} />)
     expect(calculate).toHaveBeenCalledTimes(8)
   })
 })

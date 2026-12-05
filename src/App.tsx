@@ -5,6 +5,8 @@ import { buildForecast, GREEN_CLOUD_COVER_MAX } from './domain/recommendations';
 import { ForecastTable } from './components/ForecastTable';
 import { InstallGuidance, useAppInstall } from './components/InstallApp';
 import { Settings } from './components/Settings';
+import { SharedHighlights } from './components/SharedHighlights';
+import { useNightHighlights } from './hooks/useNightHighlights';
 import { fetchForecast, resolveCoordinates, searchLocations } from './services/providers';
 import { readPreferences, savePreferences, type LocationMode } from './services/storage';
 
@@ -64,6 +66,7 @@ export default function App() {
   }, [location, refresh]);
 
   const outlook = useMemo(() => forecast ? buildForecast(forecast, clock) : null, [forecast, clock]);
+  const highlights = useNightHighlights(outlook?.nights ?? [], forecast?.location ?? null);
   const zone = forecast?.location.timeZone ?? location?.timeZone ?? 'UTC';
   const recommendations = outlook?.goodNights.flatMap(night => night.bestWindow ? [{ night, window: night.bestWindow }] : []) ?? [];
   const noDarkness = outlook?.nights.every(night => night.darkness === 'none');
@@ -249,6 +252,7 @@ export default function App() {
           </p>}
         </section>
       }
+      <SharedHighlights key={forecast?.location.id} highlights={highlights.shared} timeZone={zone} />
     </header>
 
     <main>
@@ -265,7 +269,7 @@ export default function App() {
         <section className="forecast-section" aria-labelledby="forecast-title">
           <h2 id="forecast-title" className="sr-only">Nightly Forecast</h2>
           {(stale || forecastError) && <p className="stale-note" role="status">This forecast may be out of date. Refresh before heading out.</p>}
-          <ForecastTable nights={outlook.nights} location={forecast.location} />
+          <ForecastTable nights={outlook.nights} location={forecast.location} highlights={highlights.nights} hasSharedHighlights={highlights.shared.length > 0} />
         </section>
 
       </>}

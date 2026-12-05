@@ -54,6 +54,8 @@ Close pairs include the Moon and five bright planets, require topocentric separa
 
 Calculations sample every 2.5 minutes, refine threshold crossings to within 30 seconds, and never bridge separate darkness intervals. Very brief events between samples can be missed. Memoization follows stable full-night astronomy inputs rather than weather or the minute clock. The [architecture handoff](.thoth/changes/nightly-highlights/architecture.md) records the independent JPL reference and measured desktop calculation time.
 
+`useNightHighlights` calculates the full forecast once for both the header and table. `groupNightHighlights` moves an identity into the shared disclosure only when it occurs on every displayed night, with at least two nights and all results ready. It preserves each occurrence's local viewing data and leaves distinct items, coverage states, and calculation warnings on their dates. Forecast rows join results by observing date rather than array position. Shared identity never implies identical viewing times, separation, or visibility.
+
 ## Calculation Evidence
 
 The domain tests cover 119/120/121-minute boundaries, gaps and nulls, interval overlaps, fractional cloud thresholds, deterministic ranking, comfort-independent scores, seven-night selection, elapsed-time clipping, incomplete coverage, DST, polar darkness, and explicit unknown astronomy. A USNO astronomical-twilight table independently supplies Madison's December 1, 2026 dusk at 18:05 CST and December 2 dawn at 05:29 CST; calculated boundaries agree within the table's minute precision. NASA's published lunar and solar eclipse cases independently verify near-full and near-new Moon fractions. These checks verify calculation behavior, not the UI or live forecast accuracy.
