@@ -41,6 +41,12 @@ The original web project uses SunCalc. The current application dependency is Ast
 
 Precipitation probability uses NWS wmoUnit:percent and is normalized to precipitationProbability in the 0 to 100 range. Missing, malformed, or unsupported precipitation data remains unknown without rejecting otherwise usable sky forecasts. Precip includes all precipitation types and is not an amount or a rain-only prediction.
 
+## Astronomy Sources
+
+Nightly highlights use the existing local Astronomy Engine dependency plus a bundled, dated IMO meteor catalog and NASA HEASARC target coordinates. Source pages open in a new tab through reviewed HTTPS links; no external prose or HTML is injected. No new network adapter, secret, storage service, or MCP connection is needed. NASA JPL Horizons is used for independent development validation, not called by visitors' browsers. The [source comparison](.thoth/changes/nightly-highlights/research.md#source-comparison) records other API and MCP options and their limits.
+
+Vaonis support currently documents no public API. The app offers Vespera II target suggestions and official Singularity/Plan My Night links. It does not control the telescope or claim to import an observation plan. Revisit this boundary if Vaonis publishes a supported integration.
+
 ## Error and Compatibility Rules
 
 Validate coordinates and provider shapes. Use bounded retry/backoff for transient failures, cancellation for superseded searches, and explicit errors for unsupported coverage. Preserve missing values and forecast horizon. Do not invent data after the provider's last interval.

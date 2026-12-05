@@ -18,7 +18,7 @@ The runtime is verified locally. The milestone handoff records acceptance and Gi
 
 ## Later Milestones
 
-"What's Visible Tonight", including the Moon, planets, and events, is explicitly later. Notifications, global coverage, light pollution, advanced atmospheric conditions, and location comparison remain follow-up possibilities. Refresh and stale-data behavior belong to the first usable forecast.
+Lance authorized nightly astronomy highlights on December 4, 2026. The [nightly-highlights handoff](.thoth/changes/nightly-highlights/handoff.md) tracks researched meteor activity and peaks, locally calculated Moon/planet pairings, and Vespera II imaging suggestions beneath the Moon bars. This advances the earlier "What's Visible Tonight" idea. Notifications, global coverage, light pollution, advanced atmospheric conditions, and location comparison remain follow-up possibilities. Transient alerts, eclipse contacts, and direct telescope control need their own source and visibility contracts.
 
 ## Deferred Decisions
 

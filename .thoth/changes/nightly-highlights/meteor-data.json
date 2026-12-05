@@ -1,0 +1,616 @@
+{
+  "version": "2026-12-04",
+  "meteorCoverage": {
+    "start": 1767225600000,
+    "end": 1830297600000
+  },
+  "notes": [
+    "Selected major showers plus Draconids, December Monocerotids, and Sigma Hydrids; not an exhaustive meteor inventory.",
+    "Active dates use UTC day boundaries with the source's final date included. Those dates are approximate seasonal bounds, not measured onset and end instants.",
+    "Nominal published peak instants have start=end. Day-only predictions retain day precision. Perseid ranges are the published nodal maximum ranges.",
+    "Hour precision does not imply a physical hour-long peak or precision better than the source. Shower peaks and rates can vary.",
+    "Radiants use rounded near-peak directions, adopting J2000 as an approximation. The calendar explicitly states J2000 for solar longitude but does not explicitly label its radiant equinox. Seasonal radiant drift is not represented; use only for rough visibility.",
+    "For 2026 Draconids, the detailed description (263, +56) is used rather than the discrepant table 5 (262, +54). The 2027 text and table agree at 263, +56.",
+    "The 2026 Geminid nominal peak at 14:00 UT has a historically observed maximum spread from Dec 13 at 21:00 UT to Dec 14 at 18:00 UT. Do not promise an instantaneous burst.",
+    "2027 Leonid extra dust-trail predictions/outbursts are not in this baseline.",
+    "The final record preserves late-December 2027 Quadrantid activity mentioned in the 2027 calendar without inventing a 2028 maximum. Coverage still expires at 2028-01-01 UTC."
+  ],
+  "meteors": [
+    {
+      "id": "2026-qua",
+      "name": "Quadrantids",
+      "active": {
+        "start": 1766880000000,
+        "end": 1768262400000
+      },
+      "peak": {
+        "start": 1767474000000,
+        "end": 1767474000000
+      },
+      "peakPrecision": "hour",
+      "radiant": {
+        "raHours": 15.333333333333334,
+        "decDegrees": 49,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2026 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2026.pdf#page=3"
+        }
+      ]
+    },
+    {
+      "id": "2026-lyr",
+      "name": "April Lyrids",
+      "active": {
+        "start": 1776124800000,
+        "end": 1777593600000
+      },
+      "peak": {
+        "start": 1776886800000,
+        "end": 1776886800000
+      },
+      "peakPrecision": "hour",
+      "radiant": {
+        "raHours": 18.066666666666666,
+        "decDegrees": 34,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2026 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2026.pdf#page=7"
+        }
+      ]
+    },
+    {
+      "id": "2026-eta",
+      "name": "Eta Aquariids",
+      "active": {
+        "start": 1776556800000,
+        "end": 1780012800000
+      },
+      "peak": {
+        "start": 1778025600000,
+        "end": 1778112000000
+      },
+      "peakPrecision": "day",
+      "radiant": {
+        "raHours": 22.533333333333335,
+        "decDegrees": -1,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2026 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2026.pdf#page=25"
+        }
+      ]
+    },
+    {
+      "id": "2026-sda",
+      "name": "Southern Delta Aquariids",
+      "active": {
+        "start": 1783814400000,
+        "end": 1787529600000
+      },
+      "peak": {
+        "start": 1785456000000,
+        "end": 1785542400000
+      },
+      "peakPrecision": "day",
+      "radiant": {
+        "raHours": 22.666666666666668,
+        "decDegrees": -16,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2026 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2026.pdf#page=25"
+        }
+      ]
+    },
+    {
+      "id": "2026-per",
+      "name": "Perseids",
+      "active": {
+        "start": 1784246400000,
+        "end": 1787616000000
+      },
+      "peak": {
+        "start": 1786586400000,
+        "end": 1786593600000
+      },
+      "peakPrecision": "range",
+      "radiant": {
+        "raHours": 3.2,
+        "decDegrees": 58,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2026 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2026.pdf#page=11"
+        }
+      ]
+    },
+    {
+      "id": "2026-dra",
+      "name": "Draconids",
+      "active": {
+        "start": 1791244800000,
+        "end": 1791676800000
+      },
+      "peak": {
+        "start": 1791507600000,
+        "end": 1791507600000
+      },
+      "peakPrecision": "hour",
+      "radiant": {
+        "raHours": 17.533333333333335,
+        "decDegrees": 56,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2026 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2026.pdf#page=15"
+        }
+      ]
+    },
+    {
+      "id": "2026-ori",
+      "name": "Orionids",
+      "active": {
+        "start": 1790899200000,
+        "end": 1794096000000
+      },
+      "peak": {
+        "start": 1792540800000,
+        "end": 1792627200000
+      },
+      "peakPrecision": "day",
+      "radiant": {
+        "raHours": 6.333333333333333,
+        "decDegrees": 16,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2026 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2026.pdf#page=16"
+        }
+      ]
+    },
+    {
+      "id": "2026-leo",
+      "name": "Leonids",
+      "active": {
+        "start": 1793923200000,
+        "end": 1796083200000
+      },
+      "peak": {
+        "start": 1794959100000,
+        "end": 1794959100000
+      },
+      "peakPrecision": "hour",
+      "radiant": {
+        "raHours": 10.133333333333333,
+        "decDegrees": 22,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2026 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2026.pdf#page=18"
+        }
+      ]
+    },
+    {
+      "id": "2026-mon",
+      "name": "December Monocerotids",
+      "active": {
+        "start": 1796083200000,
+        "end": 1797724800000
+      },
+      "peak": {
+        "start": 1796774400000,
+        "end": 1796860800000
+      },
+      "peakPrecision": "day",
+      "radiant": {
+        "raHours": 6.666666666666667,
+        "decDegrees": 8,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2026 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2026.pdf#page=19"
+        }
+      ]
+    },
+    {
+      "id": "2026-hyd",
+      "name": "Sigma Hydrids",
+      "active": {
+        "start": 1796256000000,
+        "end": 1797811200000
+      },
+      "peak": {
+        "start": 1796774400000,
+        "end": 1796860800000
+      },
+      "peakPrecision": "day",
+      "radiant": {
+        "raHours": 8.333333333333334,
+        "decDegrees": 2,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2026 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2026.pdf#page=20"
+        }
+      ]
+    },
+    {
+      "id": "2026-gem",
+      "name": "Geminids",
+      "active": {
+        "start": 1796342400000,
+        "end": 1797811200000
+      },
+      "peak": {
+        "start": 1797256800000,
+        "end": 1797256800000
+      },
+      "peakPrecision": "hour",
+      "radiant": {
+        "raHours": 7.466666666666667,
+        "decDegrees": 33,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2026 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2026.pdf#page=20"
+        }
+      ]
+    },
+    {
+      "id": "2026-urs",
+      "name": "Ursids",
+      "active": {
+        "start": 1797465600000,
+        "end": 1798329600000
+      },
+      "peak": {
+        "start": 1797976800000,
+        "end": 1797976800000
+      },
+      "peakPrecision": "hour",
+      "radiant": {
+        "raHours": 14.466666666666667,
+        "decDegrees": 76,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2026 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2026.pdf#page=14"
+        }
+      ]
+    },
+    {
+      "id": "2027-qua",
+      "name": "Quadrantids",
+      "active": {
+        "start": 1798416000000,
+        "end": 1799798400000
+      },
+      "peak": {
+        "start": 1799033100000,
+        "end": 1799033100000
+      },
+      "peakPrecision": "hour",
+      "radiant": {
+        "raHours": 15.333333333333334,
+        "decDegrees": 49,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2027 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf#page=4"
+        }
+      ]
+    },
+    {
+      "id": "2027-lyr",
+      "name": "April Lyrids",
+      "active": {
+        "start": 1807660800000,
+        "end": 1809129600000
+      },
+      "peak": {
+        "start": 1808444400000,
+        "end": 1808444400000
+      },
+      "peakPrecision": "hour",
+      "radiant": {
+        "raHours": 18.066666666666666,
+        "decDegrees": 34,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2027 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf#page=6"
+        }
+      ]
+    },
+    {
+      "id": "2027-eta",
+      "name": "Eta Aquariids",
+      "active": {
+        "start": 1808092800000,
+        "end": 1811548800000
+      },
+      "peak": {
+        "start": 1809594000000,
+        "end": 1809594000000
+      },
+      "peakPrecision": "hour",
+      "radiant": {
+        "raHours": 22.533333333333335,
+        "decDegrees": -1,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2027 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf#page=7"
+        }
+      ]
+    },
+    {
+      "id": "2027-sda",
+      "name": "Southern Delta Aquariids",
+      "active": {
+        "start": 1815350400000,
+        "end": 1819065600000
+      },
+      "peak": {
+        "start": 1816992000000,
+        "end": 1817078400000
+      },
+      "peakPrecision": "day",
+      "radiant": {
+        "raHours": 22.666666666666668,
+        "decDegrees": -16,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2027 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf#page=10"
+        }
+      ]
+    },
+    {
+      "id": "2027-per",
+      "name": "Perseids",
+      "active": {
+        "start": 1815782400000,
+        "end": 1819152000000
+      },
+      "peak": {
+        "start": 1818144000000,
+        "end": 1818151200000
+      },
+      "peakPrecision": "range",
+      "radiant": {
+        "raHours": 3.2,
+        "decDegrees": 58,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2027 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf#page=11"
+        }
+      ]
+    },
+    {
+      "id": "2027-dra",
+      "name": "Draconids",
+      "active": {
+        "start": 1822780800000,
+        "end": 1823212800000
+      },
+      "peak": {
+        "start": 1823065200000,
+        "end": 1823065200000
+      },
+      "peakPrecision": "hour",
+      "radiant": {
+        "raHours": 17.533333333333335,
+        "decDegrees": 56,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2027 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf#page=15"
+        }
+      ]
+    },
+    {
+      "id": "2027-ori",
+      "name": "Orionids",
+      "active": {
+        "start": 1822435200000,
+        "end": 1825632000000
+      },
+      "peak": {
+        "start": 1824163200000,
+        "end": 1824249600000
+      },
+      "peakPrecision": "day",
+      "radiant": {
+        "raHours": 6.333333333333333,
+        "decDegrees": 16,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2027 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf#page=25"
+        }
+      ]
+    },
+    {
+      "id": "2027-leo",
+      "name": "Leonids",
+      "active": {
+        "start": 1825459200000,
+        "end": 1827619200000
+      },
+      "peak": {
+        "start": 1826517600000,
+        "end": 1826517600000
+      },
+      "peakPrecision": "hour",
+      "radiant": {
+        "raHours": 10.133333333333333,
+        "decDegrees": 22,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2027 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf#page=17"
+        }
+      ]
+    },
+    {
+      "id": "2027-mon",
+      "name": "December Monocerotids",
+      "active": {
+        "start": 1827619200000,
+        "end": 1829260800000
+      },
+      "peak": {
+        "start": 1828310400000,
+        "end": 1828396800000
+      },
+      "peakPrecision": "day",
+      "radiant": {
+        "raHours": 6.666666666666667,
+        "decDegrees": 8,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2027 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf#page=25"
+        }
+      ]
+    },
+    {
+      "id": "2027-hyd",
+      "name": "Sigma Hydrids",
+      "active": {
+        "start": 1827792000000,
+        "end": 1829347200000
+      },
+      "peak": {
+        "start": 1828310400000,
+        "end": 1828396800000
+      },
+      "peakPrecision": "day",
+      "radiant": {
+        "raHours": 8.333333333333334,
+        "decDegrees": 2,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2027 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf#page=25"
+        }
+      ]
+    },
+    {
+      "id": "2027-gem",
+      "name": "Geminids",
+      "active": {
+        "start": 1827878400000,
+        "end": 1829347200000
+      },
+      "peak": {
+        "start": 1828814400000,
+        "end": 1828814400000
+      },
+      "peakPrecision": "hour",
+      "radiant": {
+        "raHours": 7.466666666666667,
+        "decDegrees": 33,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2027 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf#page=14"
+        }
+      ]
+    },
+    {
+      "id": "2027-urs",
+      "name": "Ursids",
+      "active": {
+        "start": 1829001600000,
+        "end": 1829865600000
+      },
+      "peak": {
+        "start": 1829534400000,
+        "end": 1829534400000
+      },
+      "peakPrecision": "hour",
+      "radiant": {
+        "raHours": 14.466666666666667,
+        "decDegrees": 76,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2027 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf#page=20"
+        }
+      ]
+    },
+    {
+      "id": "2027-qua-early",
+      "name": "Quadrantids",
+      "active": {
+        "start": 1829952000000,
+        "end": 1831334400000
+      },
+      "peakPrecision": "unknown",
+      "radiant": {
+        "raHours": 15.333333333333334,
+        "decDegrees": 49,
+        "epoch": "J2000"
+      },
+      "sources": [
+        {
+          "label": "IMO 2027 Calendar",
+          "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf#page=14"
+        }
+      ]
+    }
+  ]
+}

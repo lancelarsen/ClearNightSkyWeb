@@ -10,6 +10,14 @@ A Night is an observing-location evening date and local-noon-to-next-noon interv
 
 Keep forecast and astronomical inputs traceable. Normalize intervals without changing their absolute timing. Distinguish absent, invalid, stale, and valid values. Never coerce missing cloud cover to zero.
 
+## Highlight Catalogs
+
+`src/data/meteor-showers.ts` holds a selected set of year-specific IMO meteor facts for 2026 and 2027. Activity dates include the published final calendar date and are represented as half-open UTC intervals. A nominal peak can be a single instant; day-only and range predictions retain their uncertainty. Rounded radiants use an explicit approximate J2000 convention without seasonal drift. Do not extrapolate these annual peaks into later years. Extend the verified coverage only after reviewing the next source calendar.
+
+`src/data/sky-catalog.ts` holds twelve curated Messier imaging candidates with NASA HEASARC positions and angular sizes, original descriptions, source links, and Vespera II framing notes. RA is in hours and declination in degrees. Catalog review date is separate from forecast fetch/issue time and app publication version.
+
+`NightHighlights` is separate from `Night` and never mutates weather or recommendations. It carries local observing windows, source precision, safe HTTPS links, calculation state, and meteor coverage. A missing or expired source does not mean the sky has no events. See the [research record](.thoth/changes/nightly-highlights/research.md) for source provenance and the [calculation contract](ARCHITECTURE.md#nightly-sky-highlights) for filtering.
+
 ## Storage and Privacy
 
 src/services/storage.ts uses the versioned localStorage key clearnightsky.preferences.v1 with favorites, recent, redMode, locationMode, and searchQuery fields. locationMode is geolocation, search, or favorites; searchQuery preserves at most 100 characters. Existing v1 data remains compatible: absent or invalid modes default to geolocation, absent or non-text queries become empty, and valid favorites, recent location, and red mode are preserved. Fresh preferences default to geolocation without inventing a saved location.

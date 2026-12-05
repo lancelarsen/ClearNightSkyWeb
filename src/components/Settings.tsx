@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
-import { Clock3, Code2, Download, Info, Settings as SettingsIcon, Telescope, X } from 'lucide-react'
+import { Clock3, Code2, Download, Info, Settings as SettingsIcon, Star, Telescope, X } from 'lucide-react'
 import type { Forecast, Location } from '../domain/types'
+import { localDate } from '../domain/time'
+import { HEASARC_MESSIER_URL, SKY_CATALOG_REVIEWED, VAONIS_DECEMBER_2026_URL, VAONIS_PLANNING_URL } from '../data/sky-catalog'
 import './Settings.css'
 
 interface SettingsProps {
@@ -56,6 +58,26 @@ export function Settings({ open, onClose, forecast, location, version, installAc
           <li><a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a><span>Place Names</span></li></ul>
         {forecast ? <dl><div><dt>Fetched</dt><dd><time dateTime={new Date(forecast.fetchedAt).toISOString()}>{timestamp(forecast.fetchedAt)}</time></dd></div>
           <div><dt>Issued</dt><dd><time dateTime={new Date(forecast.issuedAt).toISOString()}>{timestamp(forecast.issuedAt)}</time></dd></div></dl> : <p>Choose a location to load a forecast and its update times.</p>}
+      </section>
+      <section className="settings-card"><h3><Star size={19} aria-hidden="true" />Sky Highlights</h3>
+        <p>Find meteor showers, close pairings of the Moon and planets, and two deep-sky targets for your Vespera II. Times follow your observing location and astronomical darkness.</p>
+        <ul className="settings-links">
+          <li><a href="https://www.imo.net/files/meteor-shower/cal2026.pdf" target="_blank" rel="noreferrer">IMO 2026 Calendar</a><span>Meteor Activity and Peaks</span></li>
+          <li><a href="https://www.imo.net/files/meteor-shower/cal2027.pdf" target="_blank" rel="noreferrer">IMO 2027 Calendar</a><span>Meteor Activity and Peaks</span></li>
+          <li><a href={HEASARC_MESSIER_URL} target="_blank" rel="noreferrer">NASA HEASARC</a><span>Target Coordinates</span></li>
+          <li><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noreferrer">Astronomy Engine</a><span>Local Sky Calculations</span></li>
+        </ul>
+        <p>Deep-sky picks spend at least 30 minutes above 30° altitude and favor the highest targets. Close pairs come within 5° of one another while both are above 10°.</p>
+        <p>Meteor windows estimate when the radiant is above 20° for at least 30 minutes. Radiants move through the season, and predicted peaks can vary. Watch meteors with the unaided eye.</p>
+        <p>Selected meteor calendars cover 2026 and 2027. Catalog reviewed {SKY_CATALOG_REVIEWED}. Clouds, moonlight, light pollution, and obstructions still affect what you can see.</p>
+      </section>
+      <section className="settings-card"><h3><Telescope size={19} aria-hidden="true" />Your Vespera II</h3>
+        <p>Find the suggested object by its M number in Singularity, then build a session with Plan My Night. Check framing there, especially for larger objects that need Mosaic Mode.</p>
+        <ul className="settings-links">
+          <li><a href={VAONIS_PLANNING_URL} target="_blank" rel="noreferrer">Vaonis Plan My Night</a><span>Observation Planning</span></li>
+          {localDate(now, zone).startsWith('2026-12') && <li><a href={VAONIS_DECEMBER_2026_URL} target="_blank" rel="noreferrer">Vaonis December 2026 Guide</a><span>Seasonal Imaging Ideas</span></li>}
+        </ul>
+        <p>These suggestions help you plan. Connect to and control your telescope in Singularity.</p>
       </section>
       <section className="settings-card"><h3><Code2 size={19} aria-hidden="true" />About Clear Night Sky</h3>
         <p className="settings-signoff"><Telescope size={18} aria-hidden="true" /><span>Your telescope deserves a night out. Let's find a time when the clouds have other plans.</span></p>

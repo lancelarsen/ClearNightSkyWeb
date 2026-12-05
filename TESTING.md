@@ -1,5 +1,13 @@
 # Testing
 
+## Nightly Highlights Verification
+
+The nightly-highlight change passes lint, TypeScript checking, all 221 tests across 15 files, and the Vite/Sites Worker build under Node 24. The initial full run identified the old Settings assertion that allowed only four links; it was updated to require the newly authorized astronomy and Vaonis sources alongside all existing links. The final full run passed.
+
+Eleven domain regressions cover independent weather behavior, precession, local dark windows, DST, no-darkness and unavailable states, safe source links, activity versus peak, catalogue expiration, and close-pair geometry. A NASA JPL Horizons Moon/Jupiter reference independently checks both altitudes and separation within 0.01 degree. Seven catalogue tests preserve distinct annual IMO predictions, source precision, inclusive seasonal bounds, unknown future peaks, independently retrieved HEASARC coordinates, and coverage across year boundaries. Component checks cover title links, explicit local versus UTC peak labels, partial calculation failures, a single visible coverage notice, and stable calculation reuse across weather-only updates.
+
+Designer compared the feature with the live forecast at 1440, 390, and 320 pixels in Chromium, including Red Mode, keyboard focus, horizontal scrolling, and an actual NASA link opening in a new tab. Coordinator repeated the three widths in WebKit: no page overflow or runtime errors, fixed date/frame/highlight positions, moving hours and tracks, readable Settings, and retained horizontal position on link focus. A restored temporary tall-footer fixture verified the sticky header leaves with the forecast at its lower boundary; smooth scrolling was disabled only for that measurement. These are desktop browser-engine checks, not physical iPhone or Vespera hardware tests. The [handoff](.thoth/changes/nightly-highlights/handoff.md) records publication evidence separately.
+
 Owner: QA.
 
 ## Required Evidence

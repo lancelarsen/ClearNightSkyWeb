@@ -1,0 +1,90 @@
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, render, screen, within } from '@testing-library/react'
+import type { NightHighlights as Highlights } from '../domain/night-highlights'
+import * as sky from '../domain/night-highlights'
+import type { Location, Night } from '../domain/types'
+import { nightBounds } from '../domain/time'
+import { NightHighlights } from './NightHighlights'
+import { ForecastTable } from './ForecastTable'
+
+afterEach(() => { cleanup(); vi.restoreAllMocks() })
+const start = Date.parse('2026-12-04T02:00:00Z')
+const end = Date.parse('2026-12-04T08:00:00Z')
+const base: Highlights = { nightDate: '2026-12-03', status: 'ready', items: [], meteorCoverage: 'covered', warnings: [] }
+const source = { label: 'Astronomy Source', url: 'https://science.nasa.gov/' }
+
+describe('Night Highlights', () => {
+  it('shows observing-zone windows, contextual source links, and equipment limits for each kind', () => {
+    render(<NightHighlights timeZone="America/Chicago" highlights={{ ...base, warnings: ['Internal source failure'], items: [
+      { id: 'dso', kind: 'deep-sky', targetKind: 'nebula', title: 'Orion Nebula', summary: 'An imaging candidate.',
+        windows: [{ start, end }], bestTime: start, maxAltitudeDegrees: 45, sources: [source], equipmentNote: 'Vespera II: frame the bright core.' },
+      { id: 'meteor', kind: 'meteor-shower', title: 'Geminids', summary: 'An active shower.', windows: [{ start, end }],
+        bestTime: start, maxAltitudeDegrees: 50, sources: [source], activity: { start, end }, peak: { start, end }, peakPrecision: 'day',
+        peakStatus: 'outside-darkness', visibility: 'usable' },
+      { id: 'pair', kind: 'planet-pair', title: 'Venus and Saturn', summary: 'A close pair.', bodies: ['Venus', 'Saturn'],
+        windows: [{ start, end }], bestTime: start, maxAltitudeDegrees: 30, sources: [source], separationDegrees: 4.25, altitudesDegrees: [30, 35] },
+    ] }} />)
+    expect(screen.getByText('Vespera II · Above 30°: 8 PM – 2 AM')).toBeTruthy()
+    expect(screen.getByText(/Radiant Window \(Approx\.\): 8 PM/)).toBeTruthy()
+    expect(screen.getByText(/Both Above 10°: 8 PM.*About 4.3° Apart/)).toBeTruthy()
+    expect(screen.getByText('Frame the bright core.')).toBeTruthy()
+    expect(screen.getByText(/Watch with the unaided eye/)).toBeTruthy()
+    expect(screen.getByText('Peak Around Dec 4 (UTC Date)')).toBeTruthy()
+    expect(screen.getAllByRole('link')).toHaveLength(3)
+    const link = screen.getByRole('link', { name: /Learn more about Orion Nebula.*opens in a new tab/ })
+    expect(link.getAttribute('target')).toBe('_blank')
+    expect(link.getAttribute('rel')).toBe('noreferrer')
+    expect(screen.queryByRole('button')).toBeNull()
+    expect(screen.queryByText(/next day/i)).toBeNull()
+    expect(screen.getByText('Some sky highlights are unavailable.')).toBeTruthy()
+    expect(screen.queryByText('Internal source failure')).toBeNull()
+    expect(screen.getByText(/About 4.3° Apart Near 8 PM/)).toBeTruthy()
+  })
+
+  it('distinguishes missing coverage from no selected highlights without exposing raw warnings', () => {
+    const { rerender } = render(<NightHighlights timeZone="UTC" highlights={{ ...base, meteorCoverage: 'unavailable' }} />)
+    expect(screen.queryByRole('region')).toBeNull()
+    rerender(<NightHighlights timeZone="UTC" showCoverageNote highlights={{ ...base, meteorCoverage: 'unavailable', warnings: ['Internal detail'] }} />)
+    expect(screen.getByText(/Meteor shower information is unavailable/)).toBeTruthy()
+    expect(screen.queryByText('Internal detail')).toBeNull()
+    expect(screen.getByText('Sky highlights are unavailable for this night.')).toBeTruthy()
+    rerender(<NightHighlights timeZone="UTC" showCoverageNote highlights={{ ...base, status: 'no-darkness' }} />)
+    expect(screen.queryByRole('region')).toBeNull()
+    rerender(<NightHighlights timeZone="UTC" highlights={{ ...base, status: 'unavailable' }} />)
+    expect(screen.getByText('Sky highlights are unavailable for this night.')).toBeTruthy()
+  })
+
+  it('preserves a published peak instant or uncertainty range instead of inventing its midpoint', () => {
+    const item = { id: 'meteor', kind: 'meteor-shower' as const, title: 'Geminids', summary: 'Active meteor shower.',
+      windows: [], bestTime: null, maxAltitudeDegrees: null, sources: [source], activity: { start, end },
+      peak: { start, end: start }, peakPrecision: 'hour' as const, peakStatus: 'unknown' as const, visibility: 'unavailable' as const }
+    const { rerender } = render(<NightHighlights timeZone="America/Chicago" highlights={{ ...base, items: [item] }} />)
+    expect(screen.getByText('Peak Around Dec 3, 8 PM')).toBeTruthy()
+    rerender(<NightHighlights timeZone="America/Chicago" highlights={{ ...base, items: [{ ...item, peak: { start, end } }] }} />)
+    expect(screen.getByText('Peak Around Dec 3, 8 PM – Dec 4, 2 AM')).toBeTruthy()
+    expect(screen.queryByText(/11 PM/)).toBeNull()
+    rerender(<NightHighlights timeZone="America/Chicago" highlights={{ ...base, items: [{ ...item, peakPrecision: 'range', peak: { start, end: start + 2 * 60 * 60_000 } }] }} />)
+    expect(screen.getByText('Peak Around Dec 3, 8 PM – 10 PM')).toBeTruthy()
+  })
+
+  it('warns on the first visible coverage gap and caches skies across weather-only night updates', () => {
+    const location: Location = { id: 'test', name: 'Madison', latitude: 43, longitude: -89, timeZone: 'America/Chicago' }
+    const makeNight = (date: string, noDark = false): Night => {
+      const bounds = nightBounds(date, location.timeZone)
+      return { ...bounds, date, darkness: noDark ? 'none' : 'normal', darkIntervals: noDark ? [] : [bounds], astronomicalDarkIntervals: noDark ? [] : [bounds],
+        rows: [], windows: [], darkerWindows: [], bestWindow: null, alternatives: [], coverage: 'missing', moonIllumination: null, moonEvents: [], moonHorizonIntervals: [] }
+    }
+    const calculate = vi.spyOn(sky, 'buildNightHighlights').mockImplementation((_location, night) => ({ ...base, nightDate: night.date,
+      status: night.darkness === 'none' ? 'no-darkness' : 'ready', meteorCoverage: night.date < '2028' ? 'covered' : 'unavailable' }))
+    const nights = [makeNight('2027-12-31'), makeNight('2028-01-01', true), makeNight('2028-01-02'), makeNight('2028-01-03')]
+    const { rerender } = render(<ForecastTable nights={nights} location={location} />)
+    expect(screen.getAllByText(/Meteor shower information is unavailable/)).toHaveLength(1)
+    expect(within(screen.getByRole('region', { name: 'Sky Highlights for 2028-01-02' })).getByText(/Meteor shower information is unavailable/)).toBeTruthy()
+    expect(calculate).toHaveBeenCalledTimes(4)
+    rerender(<ForecastTable nights={nights.map(night => ({ ...night, rows: [], darkIntervals: [] }))} location={{ ...location }} />)
+    expect(calculate).toHaveBeenCalledTimes(4)
+    rerender(<ForecastTable nights={nights} location={{ ...location, latitude: 44 }} />)
+    expect(calculate).toHaveBeenCalledTimes(8)
+  })
+})

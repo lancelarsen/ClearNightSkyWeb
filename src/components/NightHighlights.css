@@ -1,0 +1,17 @@
+.night-highlights { min-width: 0; padding: 10px 0 14px 10px; border-top: 1px solid var(--border-soft); color: var(--muted); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.night-highlights ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 80ch; }
+.night-highlights li { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.night-highlight-star { flex: 0 0 13px; margin-top: 3px; color: var(--accent); }
+.night-highlight-copy { min-width: 0; }
+.night-highlights p { margin: 0; }
+.night-highlight-copy strong { color: var(--text); font-weight: 650; }
+.night-highlight-title { color: inherit; text-decoration-color: var(--subtle); text-underline-offset: 3px; }
+.night-highlight-title:hover { text-decoration-color: currentColor; }
+.night-highlight-copy .night-highlight-window { margin-top: 3px; color: var(--text); font-size: 12px; }
+.night-highlight-copy .night-highlight-note { margin-top: 3px; font-size: 12px; }
+.night-highlight-sources { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 2px; }
+.night-highlight-sources a { color: var(--accent); font-size: 12px; text-underline-offset: 3px; padding-block: 3px; }
+.night-highlights a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+.night-highlights .night-highlights-status { max-width: 80ch; font-size: 12px; margin-top: 7px; }
+.night-highlights .night-highlights-status:first-child { margin-top: 0; }
+@media (max-width: 600px) { .night-highlights { padding-left: 8px; } }

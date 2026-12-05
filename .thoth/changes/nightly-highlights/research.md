@@ -1,0 +1,68 @@
+# Nightly Astronomy Highlights Research
+
+Researcher: `/root/research`. Checked December 4, 2026. This is a research handoff, not a claim that the app or a telescope integration has been tested.
+
+## Recommendation
+
+I recommend calculating local observing windows with the existing `astronomy-engine` 2.1.19 dependency, adding a small dated meteor catalogue, and linking original explanations to NASA, IMO, and Vaonis. This can ship without accounts, paid services, new server infrastructure, or telescope credentials. The source catalogue and the local calculation must remain distinguishable.
+
+Use the selected location, astronomical darkness, and object altitude to decide which opportunities belong to a forecast night. Keep weather recommendations separate. A geometrically available target can still be clouded out, obscured by buildings, or difficult in moonlight. Do not manufacture an event to fill every night. Calculate planet-pair separations and call the result a Close Pair; a formal conjunction has a different definition and need not occur during local darkness.
+
+## Source Comparison
+
+| Source | What It Provides | Access and Rights | Fit and Limits |
+| --- | --- | --- | --- |
+| [Astronomy Engine](https://github.com/cosinekitty/astronomy) | Observer geometry, Sun/Moon/planet positions, phases and searches | Existing local dependency; no key or location transmission. [MIT license](https://raw.githubusercontent.com/cosinekitty/astronomy/master/LICENSE). | Select for calculations. Its author reports approximately one arcminute accuracy and validation against NOVAS/JPL. It does not supply meteor activity or deep-sky catalogues. |
+| [IMO 2026 Calendar](https://www.imo.net/files/meteor-shower/cal2026.pdf) and [2027 Calendar](https://www.imo.net/files/meteor-shower/cal2027.pdf) | Dated shower activity, maxima, approximate radiants and qualifications | Public PDFs, no key. Retain attribution and links; use selected numeric facts and original copy, not copied tables, prose or artwork. | Select for the curated meteor data. Predictions belong to the named year and may change. Local radiant visibility still needs calculation. |
+| [AMS Calendar](https://www.amsmeteors.org/calendar/) | Accessible explanations, activity periods and peak-night guidance | Public pages; no stable structured API or redistribution license verified. | Useful reading and cross-check. Current activity windows differ from IMO, and some displayed Current Activity labels were stale for the host date. Do not combine conflicting definitions silently. |
+| [NASA Skywatching](https://science.nasa.gov/skywatching/) | Educational object pages and monthly observing stories | Public editorial pages. Link out and write our own concise text; review individual image credits before reuse. | Select for explanations. A monthly story can include space missions or seasonal milestones that are not visible observing events. No general nightly event API was verified. |
+| [JPL Horizons API](https://ssd-api.jpl.nasa.gov/doc/horizons.html) | Precise ephemerides, including minor bodies | No account needed. [Fair-use policy](https://ssd-api.jpl.nasa.gov/doc/) requires serialized requests and prohibits embedding these APIs in websites under NASA CORS policy. Service is best effort. | Useful independent validation and possible future server-side cached queries. Do not call it directly from the website or treat it as an editorial events feed. Documentation identifies API version 1.3, June 2025. |
+| [USNO API](https://aa.usno.navy.mil/data/api) | Sun/Moon rise, set and transit; phases and calendar services | Public JSON endpoints; no mandatory key. An optional application ID is encouraged. | Good independent fixtures. It is not a meteor or conjunction catalogue. Respect the documented UTC and requested timezone conventions for each endpoint. |
+| [In-The-Sky](https://in-the-sky.org/newscal.php) | Astronomy calendar and location-oriented explanations | The calendar and About page returned an Anubis access denial during this review. API/export permissions and current terms remain unverified. | Do not make it a runtime dependency on this evidence. I did not bypass the access restriction. |
+| [AstronomyAPI](https://docs.astronomyapi.com/) | Hosted positions, imagery and selected event endpoints | Application ID and secret required. No account created; current pricing and service limits were not verified. | The [Bodies Events endpoint](https://docs.astronomyapi.com/endpoints/bodies/events) currently covers Sun/Moon events, primarily eclipses, with observer parameters. It does not solve meteor scheduling or remove our visibility logic. Avoid adding a secret-bearing dependency for this release. |
+| [Astronomy MCP Server](https://github.com/cyanheads/astronomy-mcp-server) | Agent tools wrapping local astronomy calculations, meteor data and optional remote features | Owning repository is Apache-2.0. Core calculations need no key; optional remote services add their own flows. | Useful agent research candidate, not selected for website runtime. It wraps the same engine already installed. Discovered and inspected, not installed, connected or exercised. |
+| [Vaonis](https://vaonis.com/products/vespera-2) | Equipment guidance, target catalogue and observing plans through Singularity | Public guides plus vendor application. [Official API answer](https://support.vaonis.com/portal/en/kb/articles/are-you-planning-to-open-an-api-for-vespera-passengers) says an open API is not currently planned. | Select official guide links and equipment-aware advice. No supported direct telescope-control or plan-import integration was verified. |
+
+## Meteor Data and Precision
+
+[meteor-data.json](meteor-data.json) contains 25 records: twelve selected showers for each of 2026 and 2027, plus early Quadrantid activity at the end of 2027 without an invented 2028 peak. This is a curated selection, not an exhaustive list. Coverage is explicitly `[2026-01-01T00:00:00Z, 2028-01-01T00:00:00Z)`. Do not repeat these predictions into later years. Update the catalogue before that expiry or show that meteor information is unavailable.
+
+The source editions are IMO INFO (3-25) for 2026 and IMO INFO (3-26) for 2027. Each record links to the relevant PDF page. Dates at the end of activity periods are inclusive in the source and become exclusive midnight bounds in the data. Those bounds are seasonal estimates, not measured starts and stops. Exact nominal UT predictions retain an instant (`start === end`), day-only predictions retain day precision, and supplied ranges retain range precision.
+
+The Geminids are active December 4 to 20 in the selected 2026 source, with a nominal December 14, 14:00 UT maximum. They are active, not at peak, in the current December 4 to 10 forecast. Minor December Monocerotids and Sigma Hydrids have day-level December 9 maxima. Do not imply that they rival the Geminids or promise a particular meteor count. [IMO 2026](https://www.imo.net/files/meteor-shower/cal2026.pdf#page=19)
+
+The catalogue adopts J2000 for its rounded near-peak radiant directions as an approximation. The calendar legend explicitly specifies J2000 for solar longitude, but does not explicitly state the equinox of its radiant RA/Dec in the inspected text. Radiant drift across a shower's season is not modeled. Report the resulting altitude windows as approximate and use them for broad availability, not precise meteor classification. IMO documents J2000 meteor coordinates in its [software guidance](https://www.imo.net/resources/software/); that corroborates the convention, not a more precise claim about this table.
+
+Do not pass IMO J2000 solar longitudes directly into an apparent equinox-of-date Sun-longitude search to generate precise annual peaks. The selected data uses published annual UT predictions instead. The 2026 Draconid detailed description supplies a different rounded radiant than its summary table; the data follows the detailed entry, which agrees with the 2027 source. Special dust-trail outbursts are outside this baseline.
+
+Match a peak to a local night by overlap with that night's actual darkness, preserving the source's precision. A peak during local daylight is not a peak during that night's viewing window. Activity status, radiant altitude, moonlight and cloud cover are separate facts. ZHR describes an idealized observing rate, not the number a user should expect.
+
+## Vespera II Opportunities
+
+Vespera II is chiefly useful for deep-sky imaging. Vaonis says planets can be observed but appear small in its wide field. Meteors belong in a naked-eye category, not a Vespera capture plan. [Planet guidance](https://support.vaonis.com/portal/en/kb/articles/can-we-observe-the-planets-with-vespera)
+
+The published native field is 2.5 by 1.4 degrees, with a maximum CovalENS field of 4.33 by 2.43 degrees. These dimensions support useful framing hints for large galaxies and clusters, but orientation, framing and exposure still matter. A target's angular diameter alone cannot guarantee the final composition. [Vespera II specifications](https://vaonis.com/pages/product/vespera-ii)
+
+For this release, show a locally visible deep-sky suggestion with its common name and catalogue identifier, then link to an official object explanation and the [Plan My Night guide](https://vaonis.com/blogs/travel-journal/a-comprehensive-guide-to-using-plan-my-night). The user can find that target in Singularity and schedule it there. The newer [Vaonis feature page](https://vaonis.com/pages/next-level-astrophotography) describes personalized targets and mosaic planning; an older 2023 support tutorial's catalogue-only limitation is stale. Do not invent app deep links or claim automatic transfer.
+
+The [December 2026 Smart Telescope Observing Guide](https://vaonis.com/blogs/travel-journal/december-2026-smart-telescope-observing-guide), published November 30, is appropriate only for December 2026 nights. It gives useful seasonal context for Orion, Andromeda, Triangulum and the Pleiades, plus later-night M81/M82 in northern locations. Use computed altitude to choose what is actually available. For another month, use the evergreen guide until that month's editorial URL has been verified. Do not construct guessed monthly URLs or reuse December-specific claims year-round.
+
+The Coordinator owns the final all-season deep-sky catalogue. I supplied twelve candidate numeric records from the [NASA HEASARC Messier catalogue](https://heasarc.gsfc.nasa.gov/W3Browse/all/messier.html), which documents positions, object types and angular dimensions. The [TAP service](https://heasarc.gsfc.nasa.gov/docs/archive/vo/instructions.html) returned those records in a VOTable. These observations support a small curated catalogue; they do not test the Vespera hardware. OpenNGC was also inspected, but its data is [CC BY-SA 4.0](https://github.com/mattiaverga/OpenNGC), so do not mistake its catalogue for MIT-licensed data.
+
+## Skill and Tool Review
+
+I inspected the installed Researcher charter, source-backed research procedure, relevant project contracts, the available tools, and the [Astronomy MCP skill](https://raw.githubusercontent.com/cyanheads/astronomy-mcp-server/main/skills/astronomy-guide/SKILL.md). The candidate describes local-noon anchoring, darkness, horizon checks and Moon context, and explicitly excludes deep-sky catalogues and weather. These are useful checks to reuse in our own design. Its hosted MCP endpoint was not called. The AstronomyAPI documentation MCP is a documentation-search endpoint, not evidence of an available astronomical data tool.
+
+A focused skills.sh search did not yield a verified additional provider. I did not perform an exhaustive marketplace survey. Existing Thoth research tools and the installed calculation library cover the work; no installation is recommended. I used lance-writing and thoth-humanize for this record's prose and capitalization.
+
+## Verification and Remaining Limits
+
+Performed: inspected primary documentation and both annual IMO PDFs, compared conflicting AMS definitions, inspected the owning MCP README and skill, verified the engine license, and queried the HEASARC TAP service for twelve named targets. The service's CSV request returned an error payload; its VOTable request succeeded and was decoded. SIMBAD endpoints were unavailable during these probes. No account, subscription, telescope command or service installation was used.
+
+The finished JSON parsed successfully. Checks passed for all 25 unique IDs, activity intervals, peak bounds and precision, radiant coordinate ranges, source URLs, and the exact coverage interval. I checked the companion file link and authored punctuation. The files remain untracked for the Coordinator to review and integrate.
+
+A supplemental [PAGASA December 2026 diary](https://pagasa.dost.gov.ph/astronomy/astronomical-diary) confirms the late-December Moon/Jupiter pairing and explicitly uses Philippine Standard Time. It distinguishes appulse from conjunction. This is contextual corroboration, not a validation of a particular Madison observing window. The Architect owns independent local-geometry checks.
+
+Before release, the owning agents should verify local timezone boundaries, no-darkness nights, catalogue expiry, active-versus-peak labels, missing metadata, and source links. Use real browser checks for the desktop and narrow forecast layout. These research files do not establish application test results, accessibility, live provider availability, or physical telescope performance.
+
+Reopen this research when the meteor coverage expires, Vaonis publishes a supported API, the calculation library changes materially, or a source contradicts a shipped fact.

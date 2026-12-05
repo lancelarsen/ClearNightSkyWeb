@@ -44,6 +44,16 @@ Rank maximal runs by duration-weighted mean cloud cover, then longer duration, t
 
 "No Excellent Viewing Windows This Week" applies when nighttime coverage exists but nothing qualifies. Separate messages cover unavailable nighttime data and a week without astronomical darkness.
 
+## Nightly Sky Highlights
+
+`src/domain/night-highlights.ts` calculates highlights independently of weather and green-window ranking. It uses full astronomical darkness, absolute UTC instants, and the selected observing location. The presentation keeps after-midnight times under the evening date. No network request, account, or telescope connection is added.
+
+The selected [IMO calendars](.thoth/changes/nightly-highlights/research.md#meteor-data-and-precision) supply dated shower activity and predicted peaks through 2027. Activity does not imply a peak. Approximate near-peak radiants must be above 20 degrees for at least 30 minutes to get a viewing window. Outside the verified catalog interval, meteor information is unavailable. Other independent calculations remain usable.
+
+Close pairs include the Moon and five bright planets, require topocentric separation at most 5 degrees with both above 10 degrees, and report all qualifying pairs. They are calculated close pairings, not claims of a rare alignment or the exact global conjunction. Deep-sky targets use precessed J2000 coordinates; the two with the highest sampled altitude and at least 30 minutes above 30 degrees are suggested. These thresholds are planning defaults, not guarantees of visibility or imaging quality. Weather, moonlight, light pollution, framing, and local obstructions still matter.
+
+Calculations sample every 2.5 minutes, refine threshold crossings to within 30 seconds, and never bridge separate darkness intervals. Very brief events between samples can be missed. Memoization follows stable full-night astronomy inputs rather than weather or the minute clock. The [architecture handoff](.thoth/changes/nightly-highlights/architecture.md) records the independent JPL reference and measured desktop calculation time.
+
 ## Calculation Evidence
 
 The domain tests cover 119/120/121-minute boundaries, gaps and nulls, interval overlaps, fractional cloud thresholds, deterministic ranking, comfort-independent scores, seven-night selection, elapsed-time clipping, incomplete coverage, DST, polar darkness, and explicit unknown astronomy. A USNO astronomical-twilight table independently supplies Madison's December 1, 2026 dusk at 18:05 CST and December 2 dawn at 05:29 CST; calculated boundaries agree within the table's minute precision. NASA's published lunar and solar eclipse cases independently verify near-full and near-new Moon fractions. These checks verify calculation behavior, not the UI or live forecast accuracy.
