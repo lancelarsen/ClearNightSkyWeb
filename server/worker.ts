@@ -1,13 +1,16 @@
 import { createNwsHandler } from './nws'
+import { createAstronomyHandler } from './astronomy'
 
 export interface Asset { body: string; contentType: string; encoding?: 'base64' }
 
 /** Build-time assets are embedded by the Sites build; no runtime filesystem or bindings. */
 export function createWorker(assets: Readonly<Record<string, Asset>>) {
   const nws = createNwsHandler()
+  const astronomy = createAstronomyHandler()
   return {
     async fetch(request: Request): Promise<Response> {
       const path = new URL(request.url).pathname
+      if (path.startsWith('/api/astronomy/')) return astronomy(request)
       if (path.startsWith('/api/')) return nws(request)
       const headers = new Headers({
         'X-Content-Type-Options': 'nosniff',

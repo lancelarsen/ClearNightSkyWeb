@@ -72,6 +72,19 @@ describe('Night Highlights', () => {
     expect(screen.getByText('Peak Around Dec 3, 8 PM – 10 PM')).toBeTruthy()
   })
 
+  it('retains sourced peak-night dates without inventing local clock times', () => {
+    const item: sky.NightHighlight = { id: 'date-only', kind: 'meteor-shower', title: 'Quadrantids', summary: 'An active shower.',
+      sources: [source], windows: [], bestTime: null, maxAltitudeDegrees: null, activity: { start, end },
+      peak: { start: Date.parse('2027-01-03T00:00:00Z'), end: Date.parse('2027-01-05T00:00:00Z') },
+      peakPrecision: 'date-range', peakStatus: 'outside-darkness', visibility: 'unavailable' }
+    const { rerender } = render(<NightHighlights timeZone="America/Chicago" highlights={{ ...base, items: [item] }} />)
+    expect(screen.getByText('Peak Night: Jan 3 – Jan 4 (Source Dates)')).toBeTruthy()
+    expect(screen.queryByText(/Jan 2|6 PM/)).toBeNull()
+    rerender(<NightHighlights timeZone="Pacific/Honolulu" highlights={{ ...base, items: [item] }} />)
+    expect(screen.getByText('Peak Night: Jan 3 – Jan 4 (Source Dates)')).toBeTruthy()
+    expect(screen.queryByText(/Jan 2|2 PM/)).toBeNull()
+  })
+
   it('warns on the first visible coverage gap and caches skies across weather-only night updates', () => {
     function ForecastWithHighlights({ nights, location }: { nights: Night[]; location: Location }) {
       const results = useNightHighlights(nights, location)

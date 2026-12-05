@@ -1,4 +1,5 @@
 import { AngleBetween, AstroTime, Body, Equator, EquatorFromVector, Horizon, Observer, RotateVector, Rotation_EQJ_EQD, Vector } from 'astronomy-engine'
+import { shortlistTargets, viewingScore, type HighlightConditions } from './target-selection'
 import type { Location, Night, TimeInterval } from './types'
 import { MINUTE } from './time'
 
@@ -10,6 +11,8 @@ export interface FixedTarget {
   raHours: number
   decDegrees: number
   kind: 'galaxy' | 'nebula' | 'cluster'
+  /** Visual (V-band) magnitude; absent values remain unknown. */
+  magnitude?: number | null
   angularSizeArcmin?: [number, number]
   equipmentNote?: string
   description?: string
@@ -20,13 +23,14 @@ export interface MeteorShower {
   name: string
   active: TimeInterval
   peak?: TimeInterval
-  peakPrecision: 'hour' | 'day' | 'range' | 'unknown'
-  radiant: { raHours: number; decDegrees: number; epoch: 'J2000' }
+  peakPrecision: 'hour' | 'day' | 'range' | 'date-range' | 'unknown'
+  radiant?: { raHours: number; decDegrees: number; epoch: 'J2000' }
   sources: SourceLink[]
 }
 export interface SkyCatalog {
   version: string
   meteorCoverage: TimeInterval
+  meteorCoverageIntervals?: TimeInterval[]
   meteors: MeteorShower[]
   deepSky: FixedTarget[]
 }
@@ -138,27 +142,33 @@ export function buildNightHighlights(
   location: Pick<Location, 'latitude' | 'longitude'>,
   night: Pick<Night, 'date' | 'darkness' | 'darkIntervals' | 'astronomicalDarkIntervals'>,
   catalog: SkyCatalog,
+  conditions?: HighlightConditions,
 ): NightHighlights {
   const result: NightHighlights = { nightDate: night.date, status: 'ready', items: [], meteorCoverage: 'unavailable', warnings: [] }
   const dark = (night.astronomicalDarkIntervals ?? night.darkIntervals).filter(validInterval)
   if (night.darkness === 'unavailable' || !Number.isFinite(location.latitude) || Math.abs(location.latitude) > 90
     || !Number.isFinite(location.longitude) || Math.abs(location.longitude) > 180) return { ...result, status: 'unavailable' }
   if (!dark.length) return { ...result, status: night.darkness === 'none' ? 'no-darkness' : 'unavailable' }
-  if (validInterval(catalog.meteorCoverage)) {
-    result.meteorCoverage = dark.every(interval => interval.start >= catalog.meteorCoverage.start && interval.end <= catalog.meteorCoverage.end) ? 'covered'
-      : dark.some(interval => overlap(interval, catalog.meteorCoverage)) ? 'partial' : 'unavailable'
+  const coverage: TimeInterval[] = []
+  for (const span of (catalog.meteorCoverageIntervals ?? [catalog.meteorCoverage]).filter(validInterval).sort((a, b) => a.start - b.start)) {
+    const last = coverage.at(-1)
+    if (last && span.start <= last.end) last.end = Math.max(last.end, span.end)
+    else coverage.push({ ...span })
+  }
+  if (coverage.length) {
+    result.meteorCoverage = dark.every(interval => coverage.some(span => interval.start >= span.start && interval.end <= span.end)) ? 'covered'
+      : dark.some(interval => coverage.some(span => overlap(interval, span))) ? 'partial' : 'unavailable'
   }
   for (const shower of catalog.meteors) {
-    if (!validInterval(shower.active) || !validInterval(catalog.meteorCoverage)) continue
-    const coveredActivity = overlap(shower.active, catalog.meteorCoverage)
-    if (!coveredActivity) continue
-    const bounds = dark.flatMap(interval => { const clipped = overlap(interval, coveredActivity); return clipped ? [clipped] : [] })
+    if (!validInterval(shower.active) || !coverage.length) continue
+    const bounds = dark.flatMap(interval => { const clipped = overlap(interval, shower.active); return clipped ? [clipped] : [] })
+      .flatMap(interval => coverage.flatMap(span => { const clipped = overlap(interval, span); return clipped ? [clipped] : [] }))
     if (!bounds.length) continue
     const sources = safeHighlightSources(shower.sources)
     if (!sources.length) { result.warnings.push(`Source unavailable for ${shower.name}.`); continue }
     const peak = shower.peak && Number.isFinite(shower.peak.start) && Number.isFinite(shower.peak.end) && shower.peak.end >= shower.peak.start
-      && shower.peak.start >= catalog.meteorCoverage.start && shower.peak.start < catalog.meteorCoverage.end
-      && shower.peak.end <= catalog.meteorCoverage.end ? shower.peak : undefined
+      && coverage.some(span => shower.peak!.start >= span.start && shower.peak!.start < span.end
+        && shower.peak!.end <= span.end) ? shower.peak : undefined
     const item: MeteorHighlight = { id: `meteor-${shower.id}`, kind: 'meteor-shower', title: shower.name,
       summary: 'Active meteor shower.', sources,
       activity: { ...shower.active }, peak: peak && { ...peak }, peakPrecision: shower.peakPrecision,
@@ -166,9 +176,11 @@ export function buildNightHighlights(
         ? peak.start >= interval.start && peak.start < interval.end : overlap(interval, peak)) ? 'during-darkness' : 'outside-darkness' : 'unknown',
       visibility: 'unavailable', windows: [], bestTime: null, maxAltitudeDegrees: null }
     try {
-      if (shower.radiant.epoch !== 'J2000') throw new Error('Unsupported radiant epoch.')
+      const radiant = shower.radiant
+      if (!radiant) { result.items.push(item); continue }
+      if (radiant.epoch !== 'J2000') throw new Error('Unsupported radiant epoch.')
       const scanned = scan(bounds, instant => {
-        const altitude = fixedTargetAltitude(location, instant, shower.radiant.raHours, shower.radiant.decDegrees)
+        const altitude = fixedTargetAltitude(location, instant, radiant.raHours, radiant.decDegrees)
         return { margin: altitude - 20, altitude }
       })
       item.windows = usefulWindows(scanned.windows)
@@ -181,6 +193,13 @@ export function buildNightHighlights(
   }
   const deepSky: DeepSkyHighlight[] = []
   for (const target of catalog.deepSky) {
+    if (!Number.isFinite(target.raHours) || target.raHours < 0 || target.raHours >= 24 || !Number.isFinite(target.decDegrees) || Math.abs(target.decDegrees) > 90) {
+      result.warnings.push(`Position unavailable for ${target.name}.`)
+    }
+  }
+  const candidates = shortlistTargets(catalog.deepSky, location, dark, conditions)
+  const scores = new Map<string, number>()
+  for (const target of candidates) {
     const sources = safeHighlightSources(target.sources)
     if (!sources.length) { result.warnings.push(`Source unavailable for ${target.name}.`); continue }
     try {
@@ -191,6 +210,7 @@ export function buildNightHighlights(
       const windows = usefulWindows(scanned.windows)
       const best = scanned.samples.filter(sample => inside(sample.time, windows)).sort((a, b) => b.altitude - a.altitude)[0]
       if (!best) continue
+      scores.set(`deep-sky-${target.id}`, viewingScore(windows, conditions) + best.altitude + (12 - (target.magnitude ?? 12)) * 2)
       deepSky.push({ id: `deep-sky-${target.id}`, kind: 'deep-sky', title: target.name, targetKind: target.kind,
         summary: target.description ?? 'Deep-sky imaging candidate.',
         sources, windows, bestTime: best.time, maxAltitudeDegrees: best.altitude,
@@ -226,7 +246,7 @@ export function buildNightHighlights(
     } catch { result.warnings.push(`Pair calculation unavailable for ${a} and ${b}.`) }
   }
   pairs.sort((a, b) => a.separationDegrees - b.separationDegrees || a.id.localeCompare(b.id))
-  deepSky.sort((a, b) => b.maxAltitudeDegrees! - a.maxAltitudeDegrees! || a.id.localeCompare(b.id))
+  deepSky.sort((a, b) => (scores.get(b.id)! - scores.get(a.id)!) || a.id.localeCompare(b.id))
   result.items.push(...pairs, ...deepSky.slice(0, 2))
   return result
 }

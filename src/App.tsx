@@ -66,7 +66,7 @@ export default function App() {
   }, [location, refresh]);
 
   const outlook = useMemo(() => forecast ? buildForecast(forecast, clock) : null, [forecast, clock]);
-  const highlights = useNightHighlights(outlook?.nights ?? [], forecast?.location ?? null);
+  const highlights = useNightHighlights(outlook?.nights ?? [], forecast?.location ?? null, forecast?.fetchedAt);
   const zone = forecast?.location.timeZone ?? location?.timeZone ?? 'UTC';
   const recommendations = outlook?.goodNights.flatMap(night => night.bestWindow ? [{ night, window: night.bestWindow }] : []) ?? [];
   const noDarkness = outlook?.nights.every(night => night.darkness === 'none');
@@ -282,6 +282,8 @@ export default function App() {
       onClose={closeSettings}
       forecast={forecast}
       location={activeLocation}
+      skySources={highlights.sources}
+      skySourceFailed={highlights.sourceFailed}
       version={document.querySelector<HTMLMetaElement>('meta[name="app-version"]')?.content ?? null}
       installAction={installAction}
     />

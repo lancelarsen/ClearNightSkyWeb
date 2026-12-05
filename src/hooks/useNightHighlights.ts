@@ -1,18 +1,51 @@
-import { useMemo } from 'react'
-import { skyCatalog } from '../data/sky-catalog'
-import { buildNightHighlights } from '../domain/night-highlights'
+import { useEffect, useMemo, useState } from 'react'
+import { buildNightHighlights, type SkyCatalog } from '../domain/night-highlights'
+import type { CatalogResponse } from '../domain/catalog-sources'
 import { groupNightHighlights } from '../domain/shared-highlights'
-import type { Location, Night } from '../domain/types'
+import type { Location, Night, TimeInterval } from '../domain/types'
+import type { HighlightConditions } from '../domain/target-selection'
+import { fetchSkyCatalog } from '../services/astronomy-catalog'
 
-export function useNightHighlights(nights: Night[], location: Location | null) {
-  // Weather refreshes and the minute clock replace Night objects without changing the sky.
+const emptyCatalog: SkyCatalog = { version: 'unavailable', deepSky: [], meteors: [], meteorCoverage: { start: 0, end: 0 } }
+function coalesce(spans: TimeInterval[]): TimeInterval[] {
+  const result: TimeInterval[] = []
+  for (const span of [...spans].sort((a, b) => a.start - b.start)) {
+    const last = result.at(-1)
+    if (last && span.start <= last.end) last.end = Math.max(last.end, span.end)
+    else result.push({ start: span.start, end: span.end })
+  }
+  return result
+}
+
+export function useNightHighlights(nights: Night[], location: Location | null, refreshKey?: number) {
+  const [data, setData] = useState<CatalogResponse | null>(null)
+  const [failed, setFailed] = useState(false)
+  const enabled = !!location
+  useEffect(() => {
+    if (!enabled) return
+    let active = true
+    const refresh = () => {
+      if (document.visibilityState === 'hidden') return
+      void fetchSkyCatalog().then(value => { if (active) { setData(value); setFailed(false) } })
+        .catch(() => { if (active) setFailed(true) })
+    }
+    refresh()
+    const timer = window.setInterval(refresh, 60 * 60_000)
+    document.addEventListener('visibilitychange', refresh)
+    return () => { active = false; window.clearInterval(timer); document.removeEventListener('visibilitychange', refresh) }
+  }, [enabled, refreshKey])
+  // Coalescing avoids recalculation merely because the clock splits an unchanged weather interval.
   const skyRequest = location ? JSON.stringify({ latitude: location.latitude, longitude: location.longitude, timeZone: location.timeZone,
-    nights: nights.map(night => ({ date: night.date, darkness: night.darkness, darkIntervals: night.astronomicalDarkIntervals ?? night.darkIntervals })) }) : null
-  return useMemo(() => {
+    nights: nights.map(night => ({ date: night.date, darkness: night.darkness, darkIntervals: night.astronomicalDarkIntervals ?? night.darkIntervals,
+      conditions: { green: coalesce(night.rows.filter(row => row.isDark && row.cloudCover !== null && Number.isFinite(row.cloudCover) && row.cloudCover >= 0 && row.cloudCover <= 10)),
+        moonless: coalesce(night.moonHorizonIntervals.filter(span => span.aboveHorizon === false)) } })) }) : null
+  const catalog = data?.catalog ?? emptyCatalog
+  const grouped = useMemo(() => {
     if (!skyRequest) return { shared: [], nights: [] }
     const request = JSON.parse(skyRequest) as Pick<Location, 'latitude' | 'longitude' | 'timeZone'> & {
-      nights: Pick<Night, 'date' | 'darkness' | 'darkIntervals'>[]
+      nights: (Pick<Night, 'date' | 'darkness' | 'darkIntervals'> & { conditions: HighlightConditions })[]
     }
-    return groupNightHighlights(request.nights.map(night => buildNightHighlights(request, night, skyCatalog)))
-  }, [skyRequest])
+    return groupNightHighlights(request.nights.map(night => buildNightHighlights(request, night, catalog, night.conditions)))
+  }, [skyRequest, catalog])
+  return { ...grouped, sources: data?.sources ?? [], sourceFailed: failed, loading: enabled && !data && !failed }
 }

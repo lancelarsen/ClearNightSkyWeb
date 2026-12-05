@@ -19,7 +19,7 @@ function NightTiming({ item, timeZone, showLabel = true }: { item: NightHighligh
 export function HighlightList({ entries, timeZone }: { entries: { item: NightHighlight; nights?: SharedHighlight['nights'] }[]; timeZone: string }) {
   const peakRange = (start: number, end: number) => `${date(start, timeZone)}, ${time(start, timeZone)}${end > start ? ` – ${date(end, timeZone) !== date(start, timeZone) ? `${date(end, timeZone)}, ` : ''}${time(end, timeZone)}` : ''}`
   return <ul>{entries.map(({ item, nights }) => {
-    const sources = item.sources.filter(source => !source.url.startsWith('https://github.com/'))
+    const sources = item.sources
     const primary = sources[0]
     return <li key={`${item.kind}:${item.id}`}>
       <Star size={13} className="night-highlight-star" aria-hidden="true" />
@@ -27,7 +27,8 @@ export function HighlightList({ entries, timeZone }: { entries: { item: NightHig
         aria-label={`Learn more about ${item.title} on ${primary.label} (opens in a new tab)`}>{item.title}</a> : item.title}.</strong>{' '}{item.kind === 'meteor-shower' ? 'Active. Watch with the unaided eye.' : item.summary}
         {item.kind === 'meteor-shower' && item.peak && <>{' '}<span className="night-highlight-note">{item.peakPrecision === 'hour' || item.peakPrecision === 'range'
           ? `Peak Around ${peakRange(item.peak.start, item.peak.end)}`
-          : item.peakPrecision === 'day' ? `Peak Around ${date(item.peak.start)} (UTC Date)` : 'Peak Timing Uncertain'}</span></>}
+          : item.peakPrecision === 'date-range' ? `Peak Night: ${date(item.peak.start)} – ${date(item.peak.end - 1)} (Source Dates)`
+            : item.peakPrecision === 'day' ? `Peak Around ${date(item.peak.start)} (UTC Date)` : 'Peak Timing Uncertain'}</span></>}
         {nights && <>{' · '}<span className="night-highlight-note">{windowLabel(item)}</span></>}
         </p>
         {nights ? <>

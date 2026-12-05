@@ -97,8 +97,8 @@ describe('Location and Forecast Interactions', () => {
     expect(within(panel).getByText('Observing Time Zone').nextElementSibling?.textContent).toContain('America/Chicago');
     expect(within(panel).getAllByRole('link').map(link => link.getAttribute('href'))).toEqual([
       'https://www.weather.gov/', 'https://open-meteo.com/', 'https://www.geonames.org/',
-      'https://www.imo.net/files/meteor-shower/cal2026.pdf', 'https://www.imo.net/files/meteor-shower/cal2027.pdf',
-      'https://heasarc.gsfc.nasa.gov/W3Browse/all/messier.html', 'https://github.com/cosinekitty/astronomy',
+      'https://www.imo.net/calendar/', 'https://github.com/mattiaverga/OpenNGC',
+      'https://creativecommons.org/licenses/by-sa/4.0/', '/OpenNGC-license.txt', 'https://github.com/cosinekitty/astronomy',
       'https://vaonis.com/blogs/travel-journal/a-comprehensive-guide-to-using-plan-my-night',
       'https://vaonis.com/blogs/travel-journal/december-2026-smart-telescope-observing-guide',
       'https://github.com/lancelarsen/ClearNightSkyWeb',

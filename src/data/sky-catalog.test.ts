@@ -32,7 +32,7 @@ describe('published sky catalog', () => {
         expect(url.username + url.password).toBe('')
         expect(['science.nasa.gov', 'www.imo.net']).toContain(url.hostname)
       }
-      const coordinates = 'radiant' in entry ? entry.radiant : entry
+      const coordinates = 'raHours' in entry ? entry : entry.radiant!
       expect(Number.isFinite(coordinates.raHours)).toBe(true)
       expect(coordinates.raHours).toBeGreaterThanOrEqual(0)
       expect(coordinates.raHours).toBeLessThan(24)
