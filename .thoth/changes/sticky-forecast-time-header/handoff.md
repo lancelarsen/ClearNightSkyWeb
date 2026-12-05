@@ -33,3 +33,5 @@ Sites version 26 published source 3bcda21b7d224193b28752f369340ffb4eacbd99. Save
 Lance asked to remove Day / Date from the time bar and shift the bar right. The rounded time bar now starts above the first data column with no header block above the date or metric icons. As the icons scroll away, the time bar moves with the tracks and clips at the pinned date edge.
 
 QA /root/qa reviewed the width and scroll math. Lint, all 185 tests, and the production build passed. Coordinator compared version 26 and the updated Middleton forecast in Chrome at 1440, 820, 390, and 320 pixels. The time bar stayed pinned vertically, and both edges of its time axis matched the forecast tracks at the start and end of horizontal scrolling.
+
+Sites version 27 published source 995eaf8e8a87370bc65fd2c194c05e817f40b02f. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_858bf5e8faf88191bae0b2ad2f18f6f5. Deployment appgdep_6b1376ac10788191aa8e1bf2bfdf4cc8 succeeded. Chrome verified the narrower time bar and matching track positions on the live Middleton forecast at 1440, 820, 390, and 320 pixels.
