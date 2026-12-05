@@ -69,7 +69,7 @@ export function HighlightList({ entries, timeZone }: { entries: { item: NightHig
           : item.kind === 'deep-sky' && item.suitability ? item.suitability.reasons.join(' · ') : item.summary}
         {item.kind === 'meteor-shower' && item.peak && <>{' '}<span className="night-highlight-note">{item.peakPrecision === 'hour' || item.peakPrecision === 'range'
           ? `Peak Around ${peakRange(item.peak.start, item.peak.end)}`
-          : item.peakPrecision === 'date-range' ? `Peak Night: ${date(item.peak.start)} – ${date(item.peak.end - 1)} (Source Dates)`
+          : item.peakPrecision === 'date-range' ? `Peak Night: ${date(item.peak.start)} – ${date(item.peak.end - 1)}`
             : item.peakPrecision === 'day' ? `Peak Around ${date(item.peak.start)} (UTC Date)` : 'Peak Timing Uncertain'}</span></>}
         {!!timedNights?.length && !(item.kind === 'deep-sky' && item.suitability) && <>{' · '}<span className="night-highlight-note">{windowLabel(item)}</span></>}
         </p>
