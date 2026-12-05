@@ -47,3 +47,5 @@ Sites version 28 published source 3e9079fe8c22119dd67554f848cb8cd3e59022a4. Save
 ## Forecast Value Weight
 
 Lance showed the forecast values with the 650 font-weight override disabled. Removing that declaration lets the hourly values inherit the regular 400 weight while retaining their size and tabular numerals. QA /root/qa reviewed the scoped CSS change. Chrome comparison with version 29 confirmed the inherited 400 weight on the Middleton forecast at 1440 and 390 pixels. Lint, all 190 tests, and the production build passed.
+
+Sites version 30 published source bfa99bfd1259e060289bfb178cedca413d60315f. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_48381b54430c8191ace962b850c0d892. Deployment appgdep_6b137b42c43c8191bcd3314e836f8d71 succeeded. Chrome confirmed that all hourly values use weight 400 on the live Middleton forecast at 1440 and 390 pixels.
