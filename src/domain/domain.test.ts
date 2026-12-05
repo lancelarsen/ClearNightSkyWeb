@@ -141,50 +141,56 @@ describe('viewing-window selection', () => {
     expect(selectWindows([row(t, 60), row(t + 61 * MINUTE, 60)], '2026-12-01')).toEqual([])
     expect(selectWindows([row(t, 60), row(t + HOUR, 60, null), row(t + 2 * HOUR, 60)], '2026-12-01')).toEqual([])
   })
-  it('keeps clear bright-moon nights eligible and excludes missing astronomy', () => {
+  it('keeps green nights eligible with bright or missing Moon context', () => {
     expect(selectWindows([row(t, 120, 10, { moonAltitude: 70, moonIllumination: 1, isDarker: false })], '2026-12-01')).toHaveLength(1)
-    expect(selectWindows([row(t, 120, 10, { moonIllumination: null })], '2026-12-01')).toEqual([])
+    expect(selectWindows([row(t, 120, 10, { moonIllumination: null, moonAltitude: null })], '2026-12-01')).toHaveLength(1)
   })
   it('uses fractional cloud threshold, never rounding a poor value down', () => {
-    expect(selectWindows([row(t, 120, 25)], '2026-12-01')).toHaveLength(1)
-    expect(selectWindows([row(t, 120, 25.01)], '2026-12-01')).toHaveLength(0)
+    expect(selectWindows([row(t, 120, 10)], '2026-12-01')).toHaveLength(1)
+    expect(selectWindows([row(t, 120, 10.01)], '2026-12-01')).toHaveLength(0)
+    for (const invalid of [-1, NaN, Infinity]) expect(selectWindows([row(t, 120, invalid)], '2026-12-01')).toEqual([])
   })
-  it('ranks with clarity and Moon darkness but not temperature or wind', () => {
+  it('ranks only by clouds, independently of Moon, temperature and wind', () => {
     const dark = selectWindows([row(t, 120, 10)], '2026-12-01')[0]
     const moonlit = selectWindows([row(t, 120, 10, { moonAltitude: 90, moonIllumination: 1 })], '2026-12-01')[0]
     const cold = selectWindows([row(t, 120, 10, { temperatureC: -30, windSpeedKmh: 90 })], '2026-12-01')[0]
     expect(dark.score).toBe(10)
-    expect(moonlit.score).toBe(20)
+    expect(moonlit.score).toBe(10)
     expect(cold.score).toBe(dark.score)
-    expect(compareWindows(dark, moonlit)).toBeLessThan(0)
+    expect(compareWindows(dark, moonlit)).toBe(0)
   })
   it('weights cloud values by duration and breaks ties by duration then earlier time', () => {
-    const mixed = selectWindows([row(t, 30, 0), row(t + 30 * MINUTE, 90, 20)], '2026-12-01')[0]
-    expect(mixed.meanCloudCover).toBe(15)
-    const longer = selectWindows([row(t, 180, 15)], '2026-12-01')[0]
+    const mixed = selectWindows([row(t, 30, 0), row(t + 30 * MINUTE, 90, 8)], '2026-12-01')[0]
+    expect(mixed.meanCloudCover).toBe(6)
+    const longer = selectWindows([row(t, 180, 6)], '2026-12-01')[0]
     expect(compareWindows(longer, mixed)).toBeLessThan(0)
     expect(compareWindows(mixed, { ...mixed, start: t + HOUR })).toBeLessThan(0)
   })
-  it('labels short and less-clear alternatives without promoting them to good', () => {
-    expect(selectWindows([row(t, 119)], '2026-12-01', 'alternative')[0].kind).toBe('shorter')
-    expect(selectWindows([row(t, 180, 40)], '2026-12-01', 'alternative')[0].kind).toBe('less-clear')
+  it('does not return short or non-green alternatives', () => {
+    expect(selectWindows([row(t, 119)], '2026-12-01', 'alternative')).toEqual([])
+    expect(selectWindows([row(t, 180, 40)], '2026-12-01', 'alternative')).toEqual([])
     expect(selectWindows([row(t, 180, 70)], '2026-12-01', 'alternative')).toEqual([])
     expect(selectWindows([row(t, 180, null)], '2026-12-01', 'alternative')).toEqual([])
+  })
+  it('breaks green runs at yellow even when the combined mean would be green', () => {
+    expect(selectWindows([row(t, 60, 0), row(t + HOUR, 1, 11), row(t + 61 * MINUTE, 60, 0)], '2026-12-01')).toEqual([])
+    const windows = selectWindows([row(t, 120, 4), row(t + 2 * HOUR, 120, 11), row(t + 4 * HOUR, 120, 8)], '2026-12-01')
+    expect(windows.map(window => [window.start, window.end])).toEqual([[t, t + 2 * HOUR], [t + 4 * HOUR, t + 6 * HOUR]])
   })
 })
 
 describe('seven-night outlook', () => {
-  it('does not recommend windows spanning unknown Moon transitions', () => {
+  it('retains green recommendations when Moon transitions are unavailable', () => {
     const sky: AstronomyProvider = { ...fullDark, moonTransitions: () => { throw new Error('Unavailable') } }
     const result = buildForecast(forecast([row(t, 180)]), t, sky)
-    expect(result.bestWindow).toBeNull()
+    expect(result.bestWindow?.durationMinutes).toBe(180)
     expect(result.alternatives).toEqual([])
     expect(result.nights[0].darkerWindows).toEqual([])
     expect(result.nights[0].rows.every(item => item.moonAltitude === null)).toBe(true)
   })
   it('selects across all seven nights and highlights every qualifying night', () => {
     const start = localNoon('2026-12-01', site.timeZone)
-    const intervals = Array.from({ length: 7 }, (_, i) => row(start + i * DAY, 24 * 60, 20 - i))
+    const intervals = Array.from({ length: 7 }, (_, i) => row(start + i * DAY, 24 * 60, 10 - i))
     const result = buildForecast(forecast(intervals), start, fullDark)
     expect(result.nights).toHaveLength(7)
     expect(result.goodNights).toHaveLength(7)
@@ -208,10 +214,21 @@ describe('seven-night outlook', () => {
     expect(absent.bestWindow).toBeNull()
     expect(absent.nights[0].darkness).toBe('none')
   })
-  it('provides honestly labeled alternatives only when there are no good nights', () => {
+  it('returns no alternatives when no green two-hour window qualifies', () => {
     const result = buildForecast(forecast([row(t, 90)]), t, fullDark)
     expect(result.bestWindow).toBeNull()
-    expect(result.alternatives[0]?.kind).toBe('shorter')
+    expect(result.alternatives).toEqual([])
+    expect(result.goodNights).toEqual([])
+    expect(result.nights.every(night => night.alternatives.length === 0)).toBe(true)
+  })
+  it('orders Middleton-style green nights by 4%, 8%, then 9% and skips non-green nights', () => {
+    const start = localNoon('2026-12-01', site.timeZone)
+    const intervals = [9, 11, 4, 8, 100].map((cloud, index) => row(start + index * DAY, 180, cloud))
+    const result = buildForecast(forecast(intervals), start, fullDark)
+    expect(result.goodNights.map(night => night.bestWindow?.meanCloudCover)).toEqual([4, 8, 9])
+    expect(result.goodNights.map(night => night.date)).toEqual(['2026-12-03', '2026-12-04', '2026-12-01'])
+    expect(result.bestWindow).toBe(result.goodNights[0].bestWindow)
+    expect(result.nights.map(night => night.date)).toEqual(Array.from({ length: 7 }, (_, i) => `2026-12-0${i + 1}`))
   })
 })
 

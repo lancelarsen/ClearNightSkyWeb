@@ -18,6 +18,7 @@
   --accent: #acd7ef;
   --accent-bg: #152d3d;
   --good: #b1e9c4;
+  --cloud-clear-fill: green;
   --good-bg: #142d28;
   --good-border: #537c68;
   --best-bg: #a9e7bc;
@@ -220,16 +221,8 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
 .how-it-works[open] summary svg { transform: rotate(180deg); }
 .how-it-works p { max-width: 760px; padding: 0 0 14px; color: var(--subtle); font-size: 12px; line-height: 1.8; }
 
-.app-footer { padding: 12px 0 32px; color: var(--subtle); font-size: 11px; line-height: 1.8; }
-.app-footer a { color: var(--muted); }
-.footer-bottom { display: flex; align-items: flex-start; justify-content: flex-end; gap: 12px; }
-.footer-bottom button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 5px 0; background: transparent; color: var(--muted); font-size: 11px; }
-.footer-bottom button:hover { color: var(--text); }
-.forecast-info { position: relative; flex: 0 0 auto; }
-.footer-bottom .forecast-info-button { justify-content: center; width: 44px; border-radius: 10px; }
-.forecast-info-button[aria-expanded='true'] { background: var(--surface-hover); color: var(--text); }
-.forecast-info-panel { position: absolute; z-index: 5; right: 0; bottom: calc(100% + 4px); width: max-content; max-width: min(350px, calc(100vw - 32px)); padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 13px; line-height: 1.6; }
-.forecast-info-panel p { margin: 6px 0 0; }
+.app-footer { padding: 12px 0 32px; color: var(--muted); font-size: 12px; line-height: 1.8; text-align: center; }
+.app-footer a { color: var(--text); text-underline-offset: 3px; }
 .spin { animation: spin 1.2s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -301,7 +294,6 @@ button { transition: background-color 140ms ease, border-color 140ms ease, color
   .hour .cloud-value { font-size: 17px; }
   .forecast-legend { font-size: 10px; gap: 10px; }
   .time-explainer { font-size: 10px; }
-  .app-footer { font-size: 10px; }
   .error-banner { align-items: flex-start; gap: 10px; padding: 14px; }
 }
 

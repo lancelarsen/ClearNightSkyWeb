@@ -42,7 +42,7 @@ On November 30, 2026, Lance chose to lead with a "Best Time to Stargaze" recomme
 
 The December 1 interview confirms the hierarchy: a "Best Time to Stargaze" hero, other good nights, then the seven-night grid. Select across the whole available overnight forecast, including after midnight, and highlight every good night. Expand hourly detail inline. Clear bright-moon nights remain good for general stargazing; distinguish darker windows as best for faint objects.
 
-Use a simple few-clouds default. The reference-derived cloud-cover bands 0-10% Excellent, >10-25% Good, >25-50% Fair, and >50-100% Poor remain unapproved numerical starting points. Pair color with numbers and text, and give unknown data a separate neutral state. Ranking considers clarity and darkness; temperature and wind appear only as comfort information. Do not present a scoring formula as user-approved.
+Use green for 0% through 10% cloud cover and keep the broader cloud bands and percentages visible in the table. The Best Time card lists the best continuous green window per qualifying night in order of average cloud cover. A dark-green dot leads each window in the regular theme. Show the night’s Moon illumination beside the recommendation and in regular-weight text beneath its phase icon.
 
 Recommended windows require at least two continuous hours. Missing required data breaks continuity. The earlier one-hour requirement and clarity-only ranking order are superseded; see [Recommendation Defaults](.thoth/changes/forecast-plan/plan.md#recommendation-defaults) for the remaining technical choices.
 
@@ -52,7 +52,7 @@ Offer a regular dark-sky theme and a red-light night mode. Keep both modes reada
 
 Make moon conditions, darkness boundaries, location, local time zone, available forecast horizon, and update age understandable. Highlight favorable hours without implying guaranteed observing quality.
 
-When no continuous window qualifies, use "No Good Nights Forecast" exactly. Show shorter or less-clear alternatives only with clear labels explaining why they do not qualify. Distinguish that state from incomplete data, provider errors, and no astronomical darkness, and keep the available grid useful.
+When the forecast has nighttime coverage but no green window qualifies, use "No Excellent Viewing Windows This Week." Distinguish that state from unavailable data, provider errors, and no astronomical darkness.
 
 ## Approved Visual Direction
 
@@ -151,9 +151,9 @@ I inspected the production location controls before implementation and checked t
 
 ## Add to Home Screen
 
-The Forecast Information icon in the footer opens the provider links and the forecast's fetched and issued times in the observing location's time zone. The panel opens above the icon. Press Escape to close it and return focus to the icon.
+The header toolbar puts Add to Home Screen and Settings to the left of Red Mode. Settings opens a modal with rounded cards for installation, the time zones, forecast sources and timestamps, and project details. Press Escape to close it and return focus to the toolbar. The centered footer credits Lance Larsen and links to his website.
 
-The footer includes an Add to Home Screen action. It hides in standalone display mode, for the iOS standalone flag, and after an `appinstalled` event. A retained browser installation event is consumed only on an explicit click and is never reused. Without that event, the action toggles a dismissible inline guide. iPhone/iPad guidance uses Share → Add to Home Screen → Add; other browsers receive menu-based guidance when available. No service worker or offline forecast behavior was added.
+The header icon and labeled Settings action share the same installation prompt. Both hide when the app is installed. A retained browser installation event is consumed by one explicit click. When the browser provides no prompt, Settings shows a dismissible platform guide. On iPhone and iPad, use Share, Add to Home Screen, and Add.
 
 The implementation follows the existing production footer action styling inspected at https://clearnightsky.ailabs.com/. I observed the new local footer action at desktop and narrow widths. Chrome automation did not produce a visible inline guide or verifiable native prompt after activation, but the Coordinator independently verified the inline guide opening, dismiss-focus return, and 390-pixel regular/red and 1440-pixel desktop layouts in the in-app browser. Component tests cover prompt lifecycle, fallback guidance, installed-state hiding, and listener cleanup; those tests do not establish physical iPhone installation behavior.
 

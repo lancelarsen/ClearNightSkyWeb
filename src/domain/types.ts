@@ -43,9 +43,9 @@ export interface ViewingWindow extends TimeInterval {
   nightDate: string
   durationMinutes: number
   meanCloudCover: number
-  /** 0..1 mean illuminated Moon altitude contribution. */
+  /** Legacy Moon context contribution; does not affect eligibility or ranking. */
   moonlightPenalty: number
-  /** Lower is better. This is an internal heuristic, not an observing-quality percentage. */
+  /** Duration-weighted mean cloud percentage; lower ranks first. */
   score: number
   kind: 'good' | 'shorter' | 'less-clear'
 }

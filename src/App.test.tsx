@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen, waitFor, within, act } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
 import { StrictMode } from 'react';
@@ -10,6 +10,11 @@ import type { Forecast, ForecastOutlook, Location, Night, ViewingWindow } from '
 
 vi.mock('./services/providers');
 vi.mock('./domain/recommendations');
+// jsdom exposes the dialog element but leaves native modal methods unimplemented.
+Object.defineProperties(HTMLDialogElement.prototype, {
+  showModal: { configurable: true, value(this: HTMLDialogElement) { this.open = true; } },
+  close: { configurable: true, value(this: HTMLDialogElement) { this.open = false; } },
+});
 const milwaukee: Location = { id: 'mke', name: 'Milwaukee, Wisconsin', latitude: 43, longitude: -88, timeZone: 'America/Chicago' };
 const madison: Location = { ...milwaukee, id: 'mad', name: 'Madison, Wisconsin' };
 const now = Date.parse('2026-12-01T18:00:00Z');
@@ -53,25 +58,26 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.resetAllMocks(); });
 
 describe('Location and Forecast Interactions', () => {
-  it('shows forecast sources and timestamps only when the information panel is open', async () => {
+  it('shows forecast sources and timestamps in Settings and restores focus on close', async () => {
     render(<App />); const user = await choose();
     await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
-    const info = screen.getByRole('button', { name: 'Forecast Information' });
+    const settings = screen.getByRole('button', { name: 'Settings' });
     expect(screen.queryByRole('link', { name: 'National Weather Service' })).toBeNull();
-    expect(screen.queryByRole('region', { name: 'Forecast Information' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Forecast Information' })).toBeNull();
 
-    await user.click(info);
-    const panel = screen.getByRole('region', { name: 'Forecast Information' });
-    expect(within(panel).getByText(/^Fetched 12 PM .* Issued Dec 1, 11:00 AM$/)).toBeTruthy();
+    await user.click(settings);
+    const panel = screen.getByRole('dialog', { name: 'Settings' });
+    expect(within(panel).getByText('Fetched').nextElementSibling?.querySelector('time')?.dateTime).toBe(new Date(now).toISOString());
+    expect(within(panel).getByText('Issued').nextElementSibling?.querySelector('time')?.dateTime).toBe(new Date(now - 3600000).toISOString());
+    expect(within(panel).getByText('Observing Time Zone').nextElementSibling?.textContent).toContain('America/Chicago');
     expect(within(panel).getAllByRole('link').map(link => link.getAttribute('href'))).toEqual([
-      'https://www.weather.gov/', 'https://open-meteo.com/', 'https://www.geonames.org/',
+      'https://www.weather.gov/', 'https://open-meteo.com/', 'https://www.geonames.org/', 'https://github.com/lancelarsen/ClearNightSkyWeb',
     ]);
 
-    await user.tab();
-    expect(document.activeElement).toBe(within(panel).getByRole('link', { name: 'National Weather Service' }));
-    await user.keyboard('{Escape}');
-    expect(screen.queryByRole('region', { name: 'Forecast Information' })).toBeNull();
-    expect(document.activeElement).toBe(info);
+    fireEvent(panel, new Event('cancel', { cancelable: true }));
+    expect(screen.queryByRole('dialog', { name: 'Settings' })).toBeNull();
+    await waitFor(() => expect(document.activeElement).toBe(settings));
+    expect(screen.getByRole('link', { name: 'www.LanceLarsen.com' }).getAttribute('href')).toBe('https://www.LanceLarsen.com/');
   });
 
   it.each(['search', 'favorites'])('restores remembered %s location without requesting GPS', async locationMode => {
@@ -200,7 +206,7 @@ describe('Location and Forecast Interactions', () => {
     result.nights[1].coverage = 'missing';
     vi.mocked(buildForecast).mockReturnValue(result);
     render(<App />); await choose();
-    await screen.findByRole('heading', { name: 'No Good Nights Forecast' });
+    await screen.findByRole('heading', { name: 'No Excellent Viewing Windows This Week' });
     const cloudy = screen.getByRole('group', { name: 'Cloud for Tue, Dec 1' });
     expect(cloudy.querySelector('[aria-label^="Cloud: 90%"]')).toBeTruthy();
     expect(cloudy.querySelector('[aria-label^="Cloud: Unavailable"]')).toBeTruthy();
@@ -248,12 +254,11 @@ describe('Location and Forecast Interactions', () => {
       expect(within(row).queryByRole('button')).toBeNull();
     }
     expect(screen.getAllByText('Partial Forecast')).toHaveLength(7);
-    expect(screen.getByText(/^Darker Hours:/)).toBeTruthy();
-    expect(within(rows[0]).queryByText('Darker Hours')).toBeNull();
+    expect(within(rows[0]).getByText('20%')).toBeTruthy();
     expect(within(rows[0]).queryByText('Best')).toBeNull();
   });
 
-  it('keeps the compact recommendation without Best or Good badges in night rows', async () => {
+  it('shows the ranked nights in the recommendation without badges in the forecast rows', async () => {
     const result = outlook();
     const next = { ...result.bestWindow!, nightDate: result.nights[1].date,
       start: result.bestWindow!.start + 86400000, end: result.bestWindow!.end + 86400000 };
@@ -263,6 +268,10 @@ describe('Location and Forecast Interactions', () => {
     vi.mocked(buildForecast).mockReturnValue(result);
     render(<App />); await choose();
     await screen.findByRole('heading', { name: 'Best Time to Stargaze' });
+    const recommendations = within(screen.getByRole('region', { name: 'Best Time to Stargaze' })).getAllByRole('listitem');
+    expect(recommendations).toHaveLength(2);
+    expect(recommendations[0].textContent).toContain('Tuesday, Dec 1 @ ');
+    expect(recommendations[1].textContent).toContain('Wednesday, Dec 2 @ ');
     expect(within(screen.getByRole('article', { name: 'Tue, Dec 1' })).queryByText('Best')).toBeNull();
     const otherGoodNight = screen.getByRole('article', { name: 'Wed, Dec 2' });
     expect(within(otherGoodNight).queryByText('Good')).toBeNull();
@@ -350,13 +359,12 @@ describe('Location and Forecast Interactions', () => {
     expect(screen.queryByText(/out of date/)).toBeNull();
   });
 
-  it.each([['shorter', 'Shorter Clear Window'], ['less-clear', 'Less-Clear Window']] as const)('labels %s alternatives without calling them good', async (kind, label) => {
+  it.each([['shorter', 'Shorter Clear Window'], ['less-clear', 'Less-Clear Window']] as const)('skips %s alternatives when no nights qualify', async (kind, label) => {
     vi.mocked(buildForecast).mockReturnValue(outlook(kind));
     render(<App />); await choose();
-    await screen.findByRole('heading', { name: 'No Good Nights Forecast' });
-    expect(screen.getAllByText(label).length).toBeGreaterThan(0);
-    expect(screen.queryByText('Other Good Nights')).toBeNull();
-    expect(screen.getByText(/Below good-night criteria/)).toBeTruthy();
+    await screen.findByRole('heading', { name: 'No Excellent Viewing Windows This Week' });
+    expect(screen.queryByText(label)).toBeNull();
+    expect(screen.getByText(/10% cloud cover or less/)).toBeTruthy();
     const card = screen.getByRole('article', { name: 'Tue, Dec 1' });
     expect(within(card).queryByText(kind === 'shorter' ? 'Shorter Clear Window' : 'Less-Clear Alternative')).toBeNull();
     expect(within(card).queryByText('Good', { exact: true })).toBeNull();

@@ -2,14 +2,13 @@ import { astronomy, type AstronomyProvider } from './astronomy'
 import { addCalendarDays, HOUR, localDate, MINUTE, nightBounds, observingDate } from './time'
 import type { Forecast, ForecastOutlook, ForecastRow, MoonTimeline, Night, TimeInterval, ViewingWindow, WeatherInterval } from './types'
 
+export const GREEN_CLOUD_COVER_MAX = 10
+
 export const RECOMMENDATION_RULES = {
   minimumMinutes: 120,
-  maximumCloudCover: 25,
-  darkerMaximumCloudCover: 10,
+  maximumCloudCover: GREEN_CLOUD_COVER_MAX,
+  darkerMaximumCloudCover: GREEN_CLOUD_COVER_MAX,
   darkerMaximumIllumination: 0.25,
-  alternativeMaximumCloudCover: 50,
-  alternativeMinimumMinutes: 30,
-  moonlightWeight: 10,
 } as const
 
 function validNumber(value: number | null | undefined, min = -Infinity, max = Infinity): number | null {
@@ -65,16 +64,17 @@ function rowsForNight(forecast: Forecast, bounds: TimeInterval, darkIntervals: T
 }
 
 function eligible(row: ForecastRow, maximumCloudCover: number): boolean {
-  return row.isDark && row.cloudCover !== null && row.cloudCover <= maximumCloudCover
-    && row.moonAltitude !== null && row.moonIllumination !== null
+  return row.isDark && row.cloudCover !== null && Number.isFinite(row.cloudCover)
+    && row.cloudCover >= 0 && row.cloudCover <= maximumCloudCover
 }
 
-/** Maximal continuous intervals; unknown data and failed astronomy break continuity. */
+/** Maximal green-cloud intervals; missing clouds or astronomical darkness break continuity. */
 export function selectWindows(rows: readonly ForecastRow[], nightDate: string, kind: 'good' | 'darker' | 'alternative' = 'good'): ViewingWindow[] {
+  // Retain the legacy call shape without returning non-qualifying suggestions.
+  if (kind === 'alternative') return []
   const groups: ForecastRow[][] = []
   let current: ForecastRow[] = []
-  const allowed = (row: ForecastRow) => kind === 'darker' ? row.isDarker
-    : eligible(row, kind === 'alternative' ? RECOMMENDATION_RULES.alternativeMaximumCloudCover : RECOMMENDATION_RULES.maximumCloudCover)
+  const allowed = (row: ForecastRow) => eligible(row, GREEN_CLOUD_COVER_MAX) && (kind !== 'darker' || row.isDarker)
   for (const row of [...rows].sort((a, b) => a.start - b.start)) {
     const previous = current.at(-1)
     if (!allowed(row) || row.end <= row.start || (previous && row.start !== previous.end)) {
@@ -87,21 +87,17 @@ export function selectWindows(rows: readonly ForecastRow[], nightDate: string, k
   return groups.flatMap(group => {
     const start = group[0].start, end = group[group.length - 1].end, duration = end - start
     const durationMinutes = duration / MINUTE
-    const minimum = kind === 'alternative' ? RECOMMENDATION_RULES.alternativeMinimumMinutes : RECOMMENDATION_RULES.minimumMinutes
-    if (durationMinutes < minimum) return []
+    if (durationMinutes < RECOMMENDATION_RULES.minimumMinutes) return []
     const meanCloudCover = group.reduce((sum, row) => sum + (row.cloudCover ?? 100) * (row.end - row.start), 0) / duration
     const moonlightPenalty = group.reduce((sum, row) => sum
       + (row.moonIllumination ?? 1) * Math.max(0, Math.sin((row.moonAltitude ?? 90) * Math.PI / 180)) * (row.end - row.start), 0) / duration
-    const allClear = group.every(row => row.cloudCover !== null && row.cloudCover <= RECOMMENDATION_RULES.maximumCloudCover)
-    const windowKind = kind !== 'alternative' ? 'good' : allClear && durationMinutes < RECOMMENDATION_RULES.minimumMinutes ? 'shorter' : 'less-clear'
-    if (kind === 'alternative' && allClear && durationMinutes >= RECOMMENDATION_RULES.minimumMinutes) return []
     return [{ start, end, nightDate, durationMinutes, meanCloudCover, moonlightPenalty,
-      score: meanCloudCover + RECOMMENDATION_RULES.moonlightWeight * moonlightPenalty, kind: windowKind as ViewingWindow['kind'] }]
+      score: meanCloudCover, kind: 'good' as const }]
   }).sort(compareWindows)
 }
 
 export function compareWindows(a: ViewingWindow, b: ViewingWindow): number {
-  return a.score - b.score || b.durationMinutes - a.durationMinutes || a.start - b.start
+  return a.meanCloudCover - b.meanCloudCover || b.durationMinutes - a.durationMinutes || a.start - b.start
 }
 
 export function buildForecast(forecast: Forecast, now = Date.now(), sky: AstronomyProvider = astronomy): ForecastOutlook {
@@ -122,7 +118,7 @@ export function buildForecast(forecast: Forecast, now = Date.now(), sky: Astrono
     const remainingRows = rows.filter(row => row.start >= now)
     const windows = selectWindows(remainingRows, date)
     const darkerWindows = selectWindows(remainingRows, date, 'darker')
-    const alternatives = windows.length ? [] : selectWindows(remainingRows, date, 'alternative')
+    const alternatives: ViewingWindow[] = []
     const expected = darkIntervals.reduce((sum, interval) => sum + interval.end - interval.start, 0)
     const available = remainingRows.filter(row => row.isDark && row.cloudCover !== null).reduce((sum, row) => sum + row.end - row.start, 0)
     const coverage = available === 0 ? 'missing' : expected > 0 && available >= expected - 1 ? 'complete' : 'partial'
@@ -134,6 +130,7 @@ export function buildForecast(forecast: Forecast, now = Date.now(), sky: Astrono
       bestWindow: windows[0] ?? null, alternatives, coverage, moonIllumination, ...moonTimeline }
   })
   const allWindows = nights.flatMap(night => night.windows).sort(compareWindows)
-  return { nights, bestWindow: allWindows[0] ?? null, goodNights: nights.filter(night => night.windows.length > 0),
-    alternatives: allWindows.length ? [] : nights.flatMap(night => night.alternatives).sort(compareWindows) }
+  const goodNights = nights.filter(night => night.bestWindow !== null)
+    .sort((a, b) => compareWindows(a.bestWindow!, b.bestWindow!))
+  return { nights, bestWindow: allWindows[0] ?? null, goodNights, alternatives: [] }
 }

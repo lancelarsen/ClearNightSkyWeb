@@ -38,11 +38,11 @@ The Moon display separately uses Astronomy Engine SearchRiseSet for apparent upp
 
 ## Recommendation Rules
 
-These are reversible technical defaults, not user-approved numerical scoring: general candidates require cloud cover at most 25% and at least 120 continuous minutes during astronomical darkness. Missing clouds or astronomical values break continuity. Clear bright-moon nights remain eligible. Separate darker windows require cloud cover at most 10% and either the Moon center below the horizon or illumination below 25%; these also require 120 minutes.
+Candidates require at least 120 continuous minutes of remaining astronomical darkness with known cloud cover from 0% through 10% throughout. The table uses the same cutoff for its green band. Missing cloud cover, gaps, and higher cloud cover break a run. The calculation retains separate lunar context when available.
 
-Rank maximal continuous windows by duration-weighted mean cloud percentage plus ten times the duration-weighted Moon contribution. That contribution is illumination multiplied by the positive sine of Moon altitude, or zero when below the horizon. Lower scores rank first; ties prefer longer windows and then earlier starts. Temperature and wind do not enter the score. This internal heuristic is not an observing-quality percentage or a model of seeing, transparency, or safety.
+Rank maximal runs by duration-weighted mean cloud cover, then longer duration, then earlier start. The header takes one top window per qualifying observing night and displays the list in rank order. The main forecast remains in date order. Moon illumination is context alongside the windows and under each night's phase. Recommendations with after-midnight hours retain the observing date.
 
-When no good window exists, alternatives require at least 30 minutes with cloud cover at most 50%, still during actual astronomical darkness. Clear windows below two hours are labeled shorter; windows exceeding the general cloud threshold are labeled less-clear. Missing or more-obscured data does not create an alternative. The UI retains the exact "No Good Nights Forecast" state and does not promote alternatives to good nights.
+"No Excellent Viewing Windows This Week" applies when nighttime coverage exists but nothing qualifies. Separate messages cover unavailable nighttime data and a week without astronomical darkness.
 
 ## Calculation Evidence
 

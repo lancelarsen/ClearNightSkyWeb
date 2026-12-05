@@ -20,9 +20,17 @@ async function collect(directory) {
 }
 await collect('dist');
 if (!assets['/index.html']) throw new Error('Build the Vite client before the Worker.');
+const releaseTime = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+});
+const releaseParts = Object.fromEntries(releaseTime.formatToParts(new Date()).map(({ type, value }) => [type, value]));
+const version = `${releaseParts.year}.${releaseParts.month}.${releaseParts.day}.${releaseParts.hour}${releaseParts.minute}${releaseParts.second}`;
+const index = assets['/index.html'];
+if (!index.body.includes('</head>')) throw new Error('HTML entry is missing its head element.');
+index.body = index.body.replace('</head>', `<meta name="app-version" content="${version}" /></head>`);
 const buildId = createHash('sha256').update(JSON.stringify(Object.fromEntries(Object.entries(assets).sort(([a], [b]) => a.localeCompare(b))))).digest('hex');
-if (!assets['/index.html'].body.includes('</head>')) throw new Error('HTML entry is missing its head element.');
-assets['/index.html'].body = assets['/index.html'].body.replace('</head>', `<meta name="app-build" content="${buildId}" /></head>`);
+index.body = index.body.replace('</head>', `<meta name="app-build" content="${buildId}" /></head>`);
 await build({
   stdin: { contents: `import { createWorker } from './server/worker.ts'; export default createWorker(${JSON.stringify(assets)});`, resolveDir: process.cwd(), sourcefile: 'worker-entry.ts', loader: 'ts' },
   bundle: true, format: 'esm', platform: 'browser', target: 'es2022', outfile: 'dist/server/index.js', minify: true,

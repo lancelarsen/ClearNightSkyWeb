@@ -1,0 +1,11 @@
+# Settings and Green Viewing Windows
+
+The header has Add to Home Screen, Settings, and Red Mode in that order. The Settings reference is Lance's AI Token Scrooge screenshot with inset cards, icon headings, and a Close control. The modal adapts it to Clear Night Sky's existing colors. It includes the install action, observing and device time zones, provider links, fetched and issued times, date-based version, About text, and the source link. The footer credits Lance Larsen with a centered website link. GitHub confirmed the source repository was already public.
+
+The icon and labeled installation action share the browser's native prompt when available. The Settings guide handles browsers that require manual installation. The release build stamps its Central Time date and time into served HTML. The Settings dialog displays that version.
+
+Best Time ranks one green window per qualifying night. Every interval in a run must be astronomically dark, still ahead of the current time, and have known cloud cover of 10% or less for two continuous hours. Sort by weighted average cloud percentage, then longer duration, then earlier start. The recommended rows use 12px dark-green dots and list Cloud, duration, and Moon illumination. The table shows the same illumination percentage in regular weight below each phase icon. Recommendation labels keep the observing date even when the window starts after midnight.
+
+Architect /root/architect implemented and tested the ranking. Designer /root/designer implemented Settings and reviewed the desktop and narrow captures. QA /root/qa implemented and tested shared install handling. Coordinator integrated the header, modal, footer, release version, and recommendation display.
+
+Lint, 199 tests, and the production build passed. Coordinator compared against Sites version 44 in Chrome at 1440, 390, and 320 pixels. The Middleton forecast showed Monday 4%, Wednesday 8%, and Tuesday 9% in order. The modal preserved provider timestamps, keyboard focus return, and the Red Mode appearance. Both installation entry points showed the same fallback guide. A browser fixture verified yellow-only and missing cloud states and a refresh returned to the live recommendation. The built Worker served a date-based version and the app build identifier. A physical iPhone and native installation prompt were not exercised.

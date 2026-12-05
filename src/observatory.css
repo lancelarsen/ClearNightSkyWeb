@@ -20,6 +20,7 @@
   padding: 20px 0 0;
 }
 .observatory-header .brand { font-size: clamp(23px, 2vw, 29px); justify-self: start; }
+.header-actions { display: flex; align-items: center; gap: 8px; }
 .observatory-header .mode-toggle { width: 44px; height: 44px; padding: 0; border-radius: 50%; }
 .observatory-header .mode-toggle > svg { display: block; }
 .observatory-header .mode-toggle[aria-pressed='true'] { border-color: var(--accent); }
@@ -31,14 +32,15 @@
 .observatory-header .compact-recommendation { min-height: 0; position: relative; padding: 12px 40px 12px 16px; border: 1px solid var(--border); border-radius: 12px; background: color-mix(in srgb, var(--surface-raised) 85%, transparent); }
 .compact-recommendation .recommendation-topline { top: 8px; right: 8px; }
 .compact-recommendation h1 { font-size: 12px; font-weight: 650; letter-spacing: .05em; padding: 0; color: var(--muted); }
-.compact-recommendation .best-summary { display: flex; align-items: center; gap: 7px; margin-top: 5px; font-size: 18px; line-height: 1.4; font-weight: 650; }
-.best-summary .status-dot { display: block; flex: 0 0 8px; height: 8px; margin: 0; }
+.viewing-windows { list-style: none; padding: 0; margin: 5px 0 0; }
+.viewing-windows > li + li { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-soft); }
+.compact-recommendation .best-summary { display: flex; align-items: center; gap: 7px; font-size: 18px; line-height: 1.4; font-weight: 650; }
+.best-summary .status-dot { display: block; flex: 0 0 12px; height: 12px; margin: 0; background: var(--cloud-clear-fill); }
+:root[data-theme='red'] .best-summary .status-dot { background: var(--good); }
 .compact-recommendation .best-date, .compact-recommendation .best-time { margin: 0; font-size: inherit; letter-spacing: -.02em; }
-.compact-recommendation .good-reason { font-size: 11px; margin-top: 4px; color: var(--muted); text-shadow: none; }
-.compact-recommendation .dark-pill { margin-top: 6px; padding: 0; border: 0; border-radius: 0; background: none; font-size: 11px; }
-.compact-recommendation .no-good-message, .compact-recommendation .hero-note { font-size: 12px; margin-top: 7px; }
-.compact-recommendation .hero-alternative { margin-top: 10px; padding: 0; font-size: 12px; }
-.compact-recommendation .hero-alternative strong { font-size: 13px; }
+.compact-recommendation .good-reason { gap: 4px 12px; font-size: 11px; margin: 4px 0 0 19px; color: var(--muted); text-shadow: none; }
+.recommendation-moon { display: inline-flex; align-items: center; gap: 4px; }
+.compact-recommendation .no-good-message { font-size: 12px; margin-top: 7px; }
 @media (max-width: 650px) {
   .app-shell { width: calc(100% - 24px); }
   .observatory-header.app-header { padding-top: 14px; }
@@ -48,8 +50,11 @@
   .compact-recommendation h1 { padding-inline-end: 24px; }
   .compact-recommendation .best-summary { font-size: clamp(12px, 3.8vw, 17px); }
 }
-@media (max-width: 360px) {
-  .observatory-header .brand { font-size: 19px; }
+@media (max-width: 420px) {
+  .observatory-header .brand { font-size: clamp(14px, 4.7vw, 19px); white-space: normal; }
   .observatory-header .brand-icon { width: 28px; height: 28px; }
+  .header-actions { gap: 4px; }
+}
+@media (max-width: 360px) {
   .observatory-header.app-header { gap: 10px; }
 }

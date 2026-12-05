@@ -1,5 +1,6 @@
 import { useRef, type CSSProperties } from 'react'
 import type { Location, Night, TimeInterval } from '../domain/types'
+import { GREEN_CLOUD_COVER_MAX } from '../domain/recommendations'
 import { HOUR, formatTime } from '../domain/time'
 import { MoonPhaseIcon } from './MoonPhaseIcon'
 import { ForecastLaneIcon, type ForecastMetric } from './ForecastLaneIcon'
@@ -15,7 +16,7 @@ const validCloudCover = (cloud: number | null): cloud is number => cloud !== nul
 
 function cloudTone(cloud: number | null): string {
   if (!validCloudCover(cloud)) return 'unknown'
-  if (cloud <= 10) return 'cloud-clear'
+  if (cloud <= GREEN_CLOUD_COVER_MAX) return 'cloud-clear'
   if (cloud <= 25) return 'cloud-low'
   if (cloud <= 50) return 'cloud-mid'
   return 'cloud-high'
@@ -109,6 +110,9 @@ export function ForecastTable({ nights, location }: { nights: Night[]; location:
               <div className="forecast-date">
                 <h3><span>{weekday}</span><span>{monthDay}</span></h3>
                 <MoonPhaseIcon instant={(night.start + night.end) / 2} size={46} />
+                {night.moonIllumination != null && <span className="forecast-moon-brightness" title="Moon Brightness">
+                  <span className="sr-only">Moon Brightness </span>{Math.round(night.moonIllumination * 100)}%
+                </span>}
               </div>
               {fullDark.length === 0 && <p>{night.darkness === 'none' ? 'No Astronomical Night' : 'Dark Hours Unavailable'}</p>}
               {night.coverage !== 'complete' && <small>{night.coverage === 'missing' ? 'Forecast Not Yet Available' : 'Partial Forecast'}</small>}
