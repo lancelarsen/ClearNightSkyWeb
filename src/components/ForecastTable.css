@@ -84,6 +84,8 @@
   border-radius: inherit;
 }
 .forecast-night-cloud { position: absolute; inset-block: 0; inset-inline-end: 0; width: var(--night-cloud-width); }
+.forecast-night-cloud-rail { grid-area: 1 / 2 / -1 / -1; justify-self: start; width: var(--date-width); position: sticky; left: 1px; z-index: 3; pointer-events: none; }
+.forecast-night-cloud-rail .forecast-night-cloud { pointer-events: auto; }
 .forecast-date { display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; }
 .forecast-date svg { flex-shrink: 0; }
 .forecast-date h3 { margin: 0; font-size: 18px; line-height: 1.2; }

@@ -124,8 +124,10 @@ export function ForecastTable({ nights, location, highlights = [], hasSharedHigh
               </div>
               {fullDark.length === 0 && <p>{night.darkness === 'none' ? 'No Astronomical Night' : 'Dark Hours Unavailable'}</p>}
               {night.coverage !== 'complete' && <small>{night.coverage === 'missing' ? 'Forecast Not Yet Available' : 'Partial Forecast'}</small>}
-              <span className={`forecast-night-cloud ${cloudTone(lowestCloud)}`} role="img" aria-label={cloudSummary} title={cloudSummary} />
               {differentClock && <small>Clock Change · See Row Times</small>}
+            </div>
+            <div className="forecast-night-cloud-rail">
+              <span className={`forecast-night-cloud ${cloudTone(lowestCloud)}`} role="img" aria-label={cloudSummary} title={cloudSummary} />
             </div>
             <div className="forecast-lanes">
               {differentClock && <div className="forecast-local-axis"><span>Local Time</span><div className="forecast-axis">{ticks.map(offset => <span key={offset} style={{ left: `${(offset - axisStart) / span * 100}%` }}>{clock(night.start + offset, zone)}</span>)}</div></div>}
