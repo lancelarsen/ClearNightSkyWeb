@@ -11,3 +11,5 @@ Sites version 29 published source b1af759b764cbe549aeb5975c9874e2dabd77eae. Save
 Lance asked to try more vibrant red, orange, yellow, and green. The regular palette now uses saturated versions of all four colors. The hourly bars and nightly strip share the palette, and the brighter bars keep the dark outline around their white values. Red Mode keeps its red-light colors.
 
 Designer /root/designer reviewed the palette and QA /root/qa reviewed the CSS scope. Lint and the production build passed. Coordinator compared version 31 with the updated Middleton forecast in Chrome at 1440 and 390 pixels. All four fills matched their nightly strips, white text remained readable, and the Red Mode palette matched the reference.
+
+Sites version 32 published source 6403c5345a1c292ec659e70bf7bca43df59a8f3e. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_2c39391b6ff8819197cbef3df4833f66. Deployment appgdep_6b137d27d1b88191b79bf2a3e853f0ba succeeded. Chrome confirmed the live palette, white values, nightly strip matches, and Red Mode at 1440 and 390 pixels.
