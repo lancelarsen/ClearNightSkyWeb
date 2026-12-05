@@ -78,7 +78,10 @@ describe('Location and Forecast Interactions', () => {
     await user.click(disclosure.querySelector('summary')!);
     expect(disclosure.open).toBe(true);
     expect(within(disclosure).getByRole('link', { name: /Shared Galaxy/ })).toBeTruthy();
-    expect(disclosure.querySelectorAll('dt')).toHaveLength(7);
+    expect(within(disclosure).getAllByRole('rowheader').map(heading => heading.textContent)).toEqual([
+      'Tue, Dec 1', 'Wed, Dec 2', 'Thu, Dec 3', 'Fri, Dec 4', 'Sat, Dec 5', 'Sun, Dec 6', 'Mon, Dec 7',
+    ]);
+    expect(within(disclosure).getAllByText('6:02 PM – 5:38 AM')).toHaveLength(7);
     await user.click(screen.getByRole('button', { name: 'Search Locations' }));
     expect(container.querySelector('.shared-highlights')).toBeNull();
   });
@@ -94,7 +97,11 @@ describe('Location and Forecast Interactions', () => {
     const panel = screen.getByRole('dialog', { name: 'Settings' });
     expect(within(panel).getByText('Fetched').nextElementSibling?.querySelector('time')?.dateTime).toBe(new Date(now).toISOString());
     expect(within(panel).getByText('Issued').nextElementSibling?.querySelector('time')?.dateTime).toBe(new Date(now - 3600000).toISOString());
-    expect(within(panel).getByText('Observing Time Zone').nextElementSibling?.textContent).toContain('America/Chicago');
+    expect(within(panel).queryByRole('heading', { name: 'Time Zone' })).toBeNull();
+    expect(within(panel).queryByText('Observing Time Zone')).toBeNull();
+    expect(within(panel).queryByText('Device Time Zone')).toBeNull();
+    expect(within(panel).getByText('Fetched').nextElementSibling?.textContent).toContain('12:00 PM CST');
+    expect(within(panel).getByText('Issued').nextElementSibling?.textContent).toContain('11:00 AM CST');
     expect(within(panel).getAllByRole('link').map(link => link.getAttribute('href'))).toEqual([
       'https://www.weather.gov/', 'https://open-meteo.com/', 'https://www.geonames.org/',
       'https://www.imo.net/calendar/', 'https://github.com/mattiaverga/OpenNGC',

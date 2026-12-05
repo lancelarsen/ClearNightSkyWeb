@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
-import { Clock3, Code2, Download, Info, Settings as SettingsIcon, Star, Telescope, X } from 'lucide-react'
+import { Code2, Download, Info, Settings as SettingsIcon, Star, Telescope, X } from 'lucide-react'
 import type { Forecast, Location } from '../domain/types'
 import { localDate } from '../domain/time'
 import { VAONIS_DECEMBER_2026_URL, VAONIS_PLANNING_URL } from '../data/sky-catalog'
@@ -15,12 +15,6 @@ interface SettingsProps {
   installAction: ReactNode
   skySources?: CatalogSource[]
   skySourceFailed?: boolean
-}
-
-function zoneText(zone: string, instant: number) {
-  const offset = new Intl.DateTimeFormat('en-US', { timeZone: zone, timeZoneName: 'longOffset' })
-    .formatToParts(instant).find(part => part.type === 'timeZoneName')?.value ?? ''
-  return `${zone.replaceAll('_', ' ')} (${offset.replace('GMT', 'UTC')})`
 }
 
 export function Settings({ open, onClose, forecast, location, version, installAction, skySources = [], skySourceFailed = false }: SettingsProps) {
@@ -49,12 +43,6 @@ export function Settings({ open, onClose, forecast, location, version, installAc
     </header>
     <div className="settings-content">
       {installAction && <section className="settings-card settings-install"><h3><Download size={19} aria-hidden="true" />Quick Access</h3>{installAction}</section>}
-      <section className="settings-card"><h3><Clock3 size={19} aria-hidden="true" />Time Zone</h3>
-        <dl><div><dt>Observing Location</dt><dd>{observingLocation?.name ?? 'No Location Selected'}</dd></div>
-          <div><dt>Observing Time Zone</dt><dd>{observingLocation ? zoneText(zone, now) : 'Select a Location to See Its Time Zone'}</dd></div>
-          <div><dt>Device Time Zone</dt><dd>{zoneText(deviceZone, now)}</dd></div></dl>
-        <p>Forecast times follow your observing location. The UTC offsets shown here reflect the current date.</p>
-      </section>
       <section className="settings-card"><h3><Info size={19} aria-hidden="true" />Forecast Sources</h3>
         <ul className="settings-links"><li><a href="https://www.weather.gov/" target="_blank" rel="noreferrer">National Weather Service</a><span>Weather Forecast</span></li>
           <li><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a><span>Location Search</span></li>
