@@ -39,3 +39,5 @@ Gatekeeper /root/gatekeeper cleared source 02e2f973b01aa19b6037ed089878feb06297a
 Lance requested a green dot followed by the observing date, an @ separator, and the time window on one line. The dot uses the existing theme color, and the summary scales down to fit a narrow phone. The recommendation logic remains as implemented while Lance considers a green-only ranking.
 
 QA /root/qa confirmed the presentation-only scope. Lint, all 190 tests, and the production build passed. Coordinator compared Site version 43 with the Middleton forecast in Chrome at 1440, 390, and 320 pixels. The date and time fit on one line in both themes, including a long weekday and two-digit times at 320 pixels. The gap before the forecast remains 15px.
+
+Gatekeeper /root/gatekeeper cleared source 0488495f6d91f0797bab67a8ee1575149e17c0ee. Sites version 44 (appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_81428e933b348191b34adce7a77bbf4b) published with deployment appgdep_6b138e11fe388191bce9ee97cbcd0be4. Chrome verified the themed dot and one-line recommendation on the public forecast at 1440, 390, and 320 pixels.
