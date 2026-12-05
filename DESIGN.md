@@ -208,3 +208,9 @@ Designer compared live production with the local implementation at 1440, 390, an
 ## Bold Rim Telescope Refinement Base
 
 Lance selected [reference concept 7, Bold Rim](docs/design/telescope-reference-concepts/07-bold-rim.png), as the base for further refinement. Preserve its compact telescope, close rear viewpoint, broad circular rim, left finder, and silver-blue/navy styling. His follow-up asks for a larger telescope placed lower to improve small-icon readability. Eight [larger and lower refinements](docs/design/telescope-bold-rim-refinements/README.md) include a comparison with the selected base at 32, 48, and 64 pixels. The final production variation remains unselected; existing deployed artwork is unchanged.
+
+## Selected Telescope App Icon
+
+Lance selected [left-offset concept 7, Farther Left](docs/design/telescope-left-offset-concepts/07-farther-left.png), as the production app icon on December 5, 2026. This selection supersedes the earlier Silver Treeline app artwork and the pending selection described above. Preserve the complete selected composition, including telescope proportions, star placement, and framing. Production exports uniformly resize the full square to 32, 96, 180, 192, and 512 pixels without cropping or redrawing. The [export record](docs/design/production-icon-exports.md) documents provenance and the `telescope-7` cache revision.
+
+Designer inspected the existing live forecast page before replacement, then compared the local update in Chromium at 1440, 390, and 320 pixels in normal and Red Mode. The telescope remains recognizable in the established 40-pixel desktop and 28-pixel narrow header treatment. Existing responsive layout and Red Mode filtering are retained. Physical home-screen refresh behavior remains unverified; installed icons may update on the device's own schedule.

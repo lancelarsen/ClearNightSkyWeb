@@ -1,7 +1,7 @@
 # Approved Icon Exports
 
-App source: `docs/design/silver-treeline-refinement/silver-treeline-catalog-corrected.png`.
-ImageMagick crop `1100x1100+76+68`, reset page, uniform resize to each square output, strip metadata. The crop and uniform resize preserve the catalog-based star pattern.
+App source: `docs/design/telescope-left-offset-concepts/07-farther-left.png`, selected by Lance for production on December 5, 2026.
+ImageMagick uniformly resizes the complete 1254-pixel square to 32, 96, 180, 192, and 512 pixels, then strips metadata. No crop, redraw, or star correction is applied to the selected artwork. The exact selected composition replaces the earlier Silver Treeline app icon. App, favicon, touch-icon, manifest, and manifest-icon references use `?v=telescope-7` to request the new revision. Existing installed home-screen icons may refresh on the device's own schedule.
 
 Weather source: `docs/design/icon-concepts/selected-2-and-8-comparison.png`. Coordinates below are source pixels, expressed as width × height + x + y.
 

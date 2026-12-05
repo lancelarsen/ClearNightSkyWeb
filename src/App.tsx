@@ -167,7 +167,7 @@ export default function App() {
 
   return <div className="app-shell">
     <header className="app-header observatory-header">
-      <a href="#" className="brand" aria-label="Clear Night Sky Home"><img className="brand-icon" src="/icons/app-96.png" width="40" height="40" alt="" /><span>Clear Night Sky</span></a>
+      <a href="#" className="brand" aria-label="Clear Night Sky Home"><img className="brand-icon" src="/icons/app-96.png?v=telescope-7" width="40" height="40" alt="" /><span>Clear Night Sky</span></a>
       <div className="header-actions">
         {!installed && <button
           className="mode-toggle"
