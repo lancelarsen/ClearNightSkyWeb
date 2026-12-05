@@ -29,3 +29,9 @@ Lance rejected the darker gold and asked to restore all four colors from before 
 QA /root/qa verified the exact values against the earlier source. Lint and the production build passed. Coordinator compared version 34 with the restored palette in Chrome at 1440 and 390 pixels, verifying all four fills, the matching nightly strips, and both themes.
 
 Sites version 35 published source 07dfb75fa01d672c723d67d40689b8fdecad0c90. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_83166e55ae148191806312fe0062ea11. Deployment appgdep_6b138102cc108191a9cf3c1f5f67b3d3 succeeded. Chrome verified the restored palette and plain white values on the live forecast at 1440 and 390 pixels.
+
+## Restore the Vibrant Cloud Palette
+
+Lance selected the earlier vibrant green #12d65d, yellow #ffda1a, orange #ff7b16, and red #e3263e from 6403c53. The hourly cloud bars and nightly strips share those fills. The values stay plain white, and the fixed forecast frames and Red Mode retain their existing styles.
+
+QA /root/qa verified the values and scope against the earlier commit. Lint and the production build passed. Coordinator compared the Middleton forecast against Sites version 36 in Chrome at 1440 and 390 pixels, verifying the shared fills, plain white labels, and Red Mode.
