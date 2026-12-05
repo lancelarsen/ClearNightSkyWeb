@@ -5,3 +5,9 @@ Lance requested a narrow colored strip beside the date and Moon that reflects th
 Designer /root/designer and Architect /root/architect reviewed the visual and data boundaries. QA /root/qa found no source blockers. Lint, all 190 tests, and the production build passed. Coordinator compared version 28 with the updated Middleton forecast in Chrome at 1440, 390, and 320 pixels. All four cloud colors matched the applicable hourly bars, the strip measured 15 pixels, the date content kept its width, and the time axis and pinned strip stayed aligned during horizontal scrolling. Phone-width Red Mode matched its existing cloud-bar colors.
 
 Sites version 29 published source b1af759b764cbe549aeb5975c9874e2dabd77eae. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_181d0747f4dc8191bbe4be8a194ab475. Deployment appgdep_6b1379b90ad8819190e1893d9d56fb67 succeeded. Chrome verified the color, exact width, and scroll alignment on the live Middleton forecast at 1440, 390, and 320 pixels.
+
+## Brighter Cloud Colors
+
+Lance asked to try more vibrant red, orange, yellow, and green. The regular palette now uses saturated versions of all four colors. The hourly bars and nightly strip share the palette, and the brighter bars keep the dark outline around their white values. Red Mode keeps its red-light colors.
+
+Designer /root/designer reviewed the palette and QA /root/qa reviewed the CSS scope. Lint and the production build passed. Coordinator compared version 31 with the updated Middleton forecast in Chrome at 1440 and 390 pixels. All four fills matched their nightly strips, white text remained readable, and the Red Mode palette matched the reference.
