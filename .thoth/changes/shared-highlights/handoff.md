@@ -28,4 +28,9 @@ Clean main at `cca3b06`. Current live Sites version 46 uses application source `
 
 ## Delivery
 
-Commit, push, existing-Site publication, and hosted smoke verification are pending. Physical iPhone and assistive-technology behavior have not been exercised; desktop Chromium phone-width checks are the available evidence.
+- Application source `4fc6d402f8629b876f87a38c4ac3bba775a121c8` is committed and pushed to origin/main and the existing Sites source repository. The supported helper packaged the verified artifact for that source; archive SHA-256 is `c448bf2d786090735852c59efc5b57cd577e605e36fc745ff2fae2f3d70aa7d6`.
+- Saved Sites version 47: `appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_4c51e953db2c81919ba9e0a008e388d8`. Deployment `appgdep_6b1443bb0e1c8191bb52d0f92e085eef` reached `succeeded` on December 5, 2026 at 17:02:56 UTC. The public [custom domain](https://clearnightsky.ailabs.com/) is unchanged.
+- Hosted Chromium at 1440/390/320 pixels confirmed version `2026.12.05.105942`, initial collapse, placement directly after Best Time, keyboard opening/closing, Red Mode, no repeated shared titles in nightly cards, seven accurate dated rows per shared item, and no page/cell overflow or runtime errors. Date columns remained pinned during horizontal scrolling. An actual NASA source link opened a separate tab and retained the forecast.
+- Coordinator inspected the final hosted 390px collapsed capture. Screenshots are local temporary artifacts prefixed `cns-shared-live`; no private browser state is committed.
+
+Delivery is complete. Physical iPhone and assistive-technology behavior have not been exercised; desktop Chromium phone-width checks are the available evidence. This publication receipt is documentation only and needs no new application deployment.
