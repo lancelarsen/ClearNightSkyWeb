@@ -4,7 +4,7 @@ Owner: Developer.
 
 ## Current State
 
-The repository contains a React/TypeScript/Vite app and a portable NWS API handler. Local development uses a Node wrapper; Codex Sites uses a Cloudflare Worker. The build toolchain requires Node >=24.0.0 and <25; the local implementation session uses Node 24.22.3 through a process-local PATH override. Check `node --version` and `npm --version` in the terminal that will run the commands. A PATH change in another terminal does not select the runtime here. Node is a development/build requirement, not a dependency of the deployed Worker.
+The repository contains a React/TypeScript/Vite app and a portable NWS API handler. Local development uses a Node wrapper; Codex Sites uses a Cloudflare Worker. The build toolchain requires Node >=24.0.0 and <25; the December 1 implementation session used Node 24.22.3 through a process-local PATH override. Check `node --version` and `npm --version` in the terminal that will run the commands. A PATH change in another terminal does not select the runtime here. Node is a development/build requirement, not a dependency of the deployed Worker.
 
 ## Local Commands
 
@@ -22,7 +22,7 @@ Install or select Node 24.22.3, then run these commands from the repository root
 | `npm run build` | Type-check, build the Vite client, and bundle the Sites Worker into dist/server/index.js |
 | `npm run preview` | Serve the built web bundle locally; the API adapter must also be running |
 
-Vite normally starts on port 5173 and chooses another available port when necessary. The current development session uses 5174 because 5173 was occupied; use the URL printed by Vite. Development and preview proxy `/api` to port 3001. The server supports a `PORT` override, but changing it also requires updating the Vite proxy target. The local API listens only on loopback. Vite preview exercises the client and local Node adapter, not the Worker runtime.
+Vite normally starts on port 5173 and chooses another available port when necessary. The December 1 implementation session used 5174 because 5173 was occupied; use the URL printed by Vite for the current session. Development and preview proxy `/api` to port 3001. The server supports a `PORT` override, but changing it also requires updating the Vite proxy target. The local API listens only on loopback. Vite preview exercises the client and local Node adapter, not the Worker runtime.
 
 Open-Meteo lookup runs in the browser. The server exposes fixed NWS point/grid routes, adds application identification, and caches responses in memory. No API key or environment file is required for the current local setup. See [API](API.md) for provider contracts.
 
