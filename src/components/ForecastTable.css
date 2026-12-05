@@ -5,7 +5,7 @@
 .forecast-scroll { overflow-x: auto; padding-bottom: 12px; scrollbar-width: thin; scrollbar-color: var(--border) var(--canvas); border-radius: 22px; }
 .forecast-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 .forecast-sheet { min-width: var(--forecast-min-width); }
-.forecast-header-scroll .forecast-sheet { min-width: calc(var(--forecast-min-width) - var(--date-width)); padding-inline-start: var(--metric-width); }
+.forecast-header-scroll .forecast-sheet { min-width: calc(var(--forecast-min-width) - var(--date-width)); }
 .forecast-time-header {
   display: flex;
   align-items: center;
@@ -13,7 +13,7 @@
   border: 1px solid var(--border);
   border-radius: 24px;
   background: var(--surface-muted);
-  padding-right: 14px;
+  padding-inline: var(--metric-width) 14px;
   font-size: 11px;
   color: var(--text);
 }
