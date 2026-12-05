@@ -32,9 +32,9 @@ function weatherAt(intervals: readonly WeatherInterval[], instant: number): Omit
 }
 
 function rowsForNight(forecast: Forecast, bounds: TimeInterval, darkIntervals: TimeInterval[], now: number, sky: AstronomyProvider): ForecastRow[] {
-  const start = Math.max(bounds.start, now)
-  if (start >= bounds.end) return []
+  const start = bounds.start
   const edges = new Set([start, bounds.end])
+  if (now > start && now < bounds.end) edges.add(now)
   for (const interval of [...forecast.intervals, ...darkIntervals]) {
     for (const edge of [interval.start, interval.end]) if (edge > start && edge < bounds.end) edges.add(edge)
   }
@@ -118,12 +118,13 @@ export function buildForecast(forecast: Forecast, now = Date.now(), sky: Astrono
     const dark = sky.darkness(location, bounds)
     const darkIntervals = dark.intervals.map(interval => ({ start: Math.max(interval.start, now), end: interval.end }))
       .filter(interval => interval.end > interval.start)
-    const rows = rowsForNight(forecast, bounds, darkIntervals, now, sky)
-    const windows = selectWindows(rows, date)
-    const darkerWindows = selectWindows(rows, date, 'darker')
-    const alternatives = windows.length ? [] : selectWindows(rows, date, 'alternative')
+    const rows = rowsForNight(forecast, bounds, dark.intervals, now, sky)
+    const remainingRows = rows.filter(row => row.start >= now)
+    const windows = selectWindows(remainingRows, date)
+    const darkerWindows = selectWindows(remainingRows, date, 'darker')
+    const alternatives = windows.length ? [] : selectWindows(remainingRows, date, 'alternative')
     const expected = darkIntervals.reduce((sum, interval) => sum + interval.end - interval.start, 0)
-    const available = rows.filter(row => row.isDark && row.cloudCover !== null).reduce((sum, row) => sum + row.end - row.start, 0)
+    const available = remainingRows.filter(row => row.isDark && row.cloudCover !== null).reduce((sum, row) => sum + row.end - row.start, 0)
     const coverage = available === 0 ? 'missing' : expected > 0 && available >= expected - 1 ? 'complete' : 'partial'
     let moonIllumination: number | null = null
     try { moonIllumination = validNumber(sky.moon(location, (bounds.start + bounds.end) / 2).illumination, 0, 1) } catch { /* Display unknown. */ }

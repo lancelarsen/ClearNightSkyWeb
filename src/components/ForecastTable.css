@@ -41,10 +41,11 @@
 .forecast-segment.precip { background: #253b53; color: #c5dcef; }
 .forecast-segment.moon-up { background: #97a6b7; color: #101b2a; font-size: 12px; }
 .forecast-segment.moon-down { background: #253142; color: #c4cfdf; font-size: 12px; }
-.forecast-segment.unknown { background: repeating-linear-gradient(135deg, var(--surface-raised), var(--surface-raised) 5px, var(--surface-muted) 5px, var(--surface-muted) 10px); color: var(--muted); }
+.forecast-segment.unknown { background: repeating-linear-gradient(135deg, #34363a 0 5px, #292b2e 5px 10px); color: var(--muted); }
 .forecast-local-axis { display: flex; height: 24px; color: var(--subtle); }
 .forecast-local-axis > span { flex: 0 0 var(--metric-width); padding-left: 8px; font-size: 8px; }
 :root[data-theme='red'] .forecast-segment { background: var(--surface-raised); color: var(--text); border-color: var(--border); }
+:root[data-theme='red'] .forecast-segment.unknown { background: repeating-linear-gradient(135deg, var(--surface-raised) 0 5px, var(--surface-muted) 5px 10px); }
 :root[data-theme='red'] .forecast-segment.moon-up { background: var(--border); }
 :root[data-theme='red'] .forecast-segment.moon-down { background: var(--surface); }
 :root[data-theme='red'] .forecast-segment.cloud-clear { background: var(--good-bg); }

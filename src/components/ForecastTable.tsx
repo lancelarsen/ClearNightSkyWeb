@@ -83,8 +83,6 @@ export function ForecastTable({ nights, location }: { nights: Night[]; location:
           const date = `${weekday}, ${monthDay}`
           const differentClock = ticks.some(offset => clock(night.start + offset, zone) !== clock(base + offset, zone))
           const fullDark = night.astronomicalDarkIntervals ?? night.darkIntervals
-          const remainingStart = night.darkIntervals[0]?.start
-          const hasPassedHours = remainingStart !== undefined && fullDark.some(interval => interval.start < remainingStart)
           return <article className="forecast-night" key={night.date} aria-label={date}>
             <div className="forecast-night-heading">
               <div className="forecast-date">
@@ -92,7 +90,6 @@ export function ForecastTable({ nights, location }: { nights: Night[]; location:
                 <MoonPhaseIcon instant={(night.start + night.end) / 2} size={46} />
               </div>
               {fullDark.length === 0 && <p>{night.darkness === 'none' ? 'No Astronomical Night' : 'Dark Hours Unavailable'}</p>}
-              {hasPassedHours && <small>Remaining From {clock(remainingStart, zone)}</small>}
               {night.coverage !== 'complete' && <small>{night.coverage === 'missing' ? 'Forecast Not Yet Available' : 'Partial Forecast'}</small>}
               {differentClock && <small>Clock Change · See Row Times</small>}
             </div>
@@ -101,11 +98,15 @@ export function ForecastTable({ nights, location }: { nights: Night[]; location:
               {metrics.map(metric => <div className="forecast-lane" key={metric}>
                 <span className="forecast-lane-label"><ForecastLaneIcon metric={metric} /></span>
                 <div className="forecast-track" role="group" aria-label={`${metric} for ${date}`}>
-                  {night.darkIntervals.map(interval => <div className="forecast-dark-strip" key={interval.start} style={position(interval.start, interval.end, night.start)}>
-                    {segments(night, interval, metric, zone).map(segment => <span key={segment.start} className={`forecast-segment ${segment.tone}`}
-                      style={{ left: `${(segment.start - interval.start) / (interval.end - interval.start) * 100}%`, width: `${(segment.end - segment.start) / (interval.end - interval.start) * 100}%` }}
-                      title={`${metric}: ${segment.label}, ${clock(segment.start, zone)} – ${clock(segment.end, zone)}`}
-                      aria-label={`${metric}: ${segment.label}, ${clock(segment.start, zone)} to ${clock(segment.end, zone)}`}><span>{segment.label}</span></span>)}
+                  {fullDark.map(interval => <div className="forecast-dark-strip" key={interval.start} style={position(interval.start, interval.end, night.start)}>
+                    {segments(night, interval, metric, zone).map(segment => {
+                      const value = `${metric}: ${segment.tone === 'unknown' ? 'Unavailable' : segment.label}`
+                      const start = clock(segment.start, zone), end = clock(segment.end, zone)
+                      return <span key={segment.start} className={`forecast-segment ${segment.tone}`}
+                        style={{ left: `${(segment.start - interval.start) / (interval.end - interval.start) * 100}%`, width: `${(segment.end - segment.start) / (interval.end - interval.start) * 100}%` }}
+                        title={`${value}, ${start} – ${end}`}
+                        aria-label={`${value}, ${start} to ${end}`}><span>{segment.label}</span></span>
+                    })}
                   </div>)}
                 </div>
               </div>)}

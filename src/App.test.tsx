@@ -203,7 +203,7 @@ describe('Location and Forecast Interactions', () => {
     await screen.findByRole('heading', { name: 'No Good Nights Forecast' });
     const cloudy = screen.getByRole('group', { name: 'Cloud for Tue, Dec 1' });
     expect(cloudy.querySelector('[aria-label^="Cloud: 90%"]')).toBeTruthy();
-    expect(cloudy.querySelector('[aria-label^="Cloud: —"]')).toBeTruthy();
+    expect(cloudy.querySelector('[aria-label^="Cloud: Unavailable"]')).toBeTruthy();
     const missing = screen.getByRole('article', { name: 'Wed, Dec 2' });
     expect(within(missing).getByText('Forecast Not Yet Available')).toBeTruthy();
     expect(within(missing).getByRole('group', { name: 'Cloud for Wed, Dec 2' }).querySelector('.cloud-clear')).toBeNull();

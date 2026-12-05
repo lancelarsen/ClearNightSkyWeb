@@ -1,0 +1,5 @@
+# Full Night Weather Bars
+
+Lance asked to remove Remaining From, keep the bars at full astronomical night width, and show missing weather in gray. The tracks now include elapsed hours when NWS still supplies values. Missing data keeps its full time span and has a hatched fill and an Unavailable accessible label. Moon position still comes from the independently computed horizon timeline. Only future dark hours count toward coverage and recommendations.
+
+Architect /root/architect reviewed the separation of display rows and suggestions. Designer /root/designer reviewed the missing-data treatment. QA /root/qa found no blockers. Lint, all 185 tests, and the production build passed. In Chrome at 1440 and 390 pixels, Coordinator compared production version 22 with the local Middleton forecast at a fixed 7:38 PM observing time. The prior row started at 7:38 PM. The updated row showed retained data from 6:05 PM. A browser fixture verified an elapsed known value beside missing hours, a full night of missing weather with a valid Moon track, and distinct hatching in Red Mode.

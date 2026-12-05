@@ -62,7 +62,9 @@ export interface Night extends TimeInterval, MoonTimeline {
   darkness: DarknessStatus
   /** Full astronomical darkness before elapsed-time clipping; absent in legacy inputs. */
   astronomicalDarkIntervals?: TimeInterval[]
+  /** Remaining astronomical darkness used for recommendations and coverage. */
   darkIntervals: TimeInterval[]
+  /** Full-night display rows, including any available elapsed weather. */
   rows: ForecastRow[]
   windows: ViewingWindow[]
   darkerWindows: ViewingWindow[]

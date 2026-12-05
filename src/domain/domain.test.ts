@@ -61,15 +61,23 @@ describe('provider intervals', () => {
 })
 
 describe('Moon horizon timeline', () => {
-  it('preserves full astronomical bounds while clipping remaining data and recommendations to now', () => {
+  it('preserves available elapsed data while limiting recommendations to remaining dark hours', () => {
     const bounds = nightBounds('2026-12-01', site.timeZone)
-    const dusk = bounds.start + 6 * HOUR, dawn = bounds.end - 6 * HOUR, now = dusk + 3 * HOUR
+    const dusk = bounds.start + 6 * HOUR, dawn = bounds.end - 6 * HOUR, now = dusk + 3 * HOUR + 17 * MINUTE
     const sky: AstronomyProvider = { ...fullDark, darkness: (_site, interval) => ({ status: 'normal', intervals: [{ start: interval.start + 6 * HOUR, end: interval.end - 6 * HOUR }] }) }
     const night = buildForecast(forecast([{ start: bounds.start, end: bounds.end, cloudCover: 10, temperatureC: 0, windSpeedKmh: 0 }]), now, sky).nights[0]
     expect(night.astronomicalDarkIntervals).toEqual([{ start: dusk, end: dawn }])
     expect(night.darkIntervals).toEqual([{ start: now, end: dawn }])
-    expect(night.rows.every(row => row.start >= now)).toBe(true)
+    expect(night.rows.some(row => row.start === dusk && row.cloudCover === 10)).toBe(true)
+    expect(night.rows.some(row => row.start < now && row.end > now)).toBe(false)
     expect(night.bestWindow?.start).toBe(now)
+    expect(night.darkerWindows.every(window => window.start >= now)).toBe(true)
+
+    const elapsedOnly = buildForecast(forecast([{ start: dusk, end: now, cloudCover: 10, temperatureC: 0, windSpeedKmh: 0 }]), now, sky).nights[0]
+    expect(elapsedOnly.coverage).toBe('missing')
+    expect(elapsedOnly.bestWindow).toBeNull()
+    expect(elapsedOnly.darkerWindows).toEqual([])
+    expect(elapsedOnly.alternatives).toEqual([])
   })
   it('reports both rise and set with continuous states independent of forecast weather', () => {
     const bounds = nightBounds('2026-12-01', site.timeZone)

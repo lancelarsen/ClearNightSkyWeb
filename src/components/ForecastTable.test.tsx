@@ -70,11 +70,11 @@ describe('Five-Track Night Cards', () => {
     ]
     render(<ForecastTable nights={[night({ rows, coverage: 'partial' })]} location={location} />)
     expect(labels(track('Cloud'))).toEqual([
-      'Cloud: 10%, 6 PM to 7 PM', 'Cloud: —, 7 PM to 8 PM', 'Cloud: 10%, 8 PM to 9 PM',
-      'Cloud: —, 9 PM to 10 PM', 'Cloud: 10%, 10 PM to 12 AM',
+      'Cloud: 10%, 6 PM to 7 PM', 'Cloud: Unavailable, 7 PM to 8 PM', 'Cloud: 10%, 8 PM to 9 PM',
+      'Cloud: Unavailable, 9 PM to 10 PM', 'Cloud: 10%, 10 PM to 12 AM',
     ])
-    expect(labels(track('Precip'))).toContain('Precip: —, 7 PM to 8 PM')
-    expect(labels(track('Precip'))).toContain('Precip: —, 9 PM to 10 PM')
+    expect(labels(track('Precip'))).toContain('Precip: Unavailable, 7 PM to 8 PM')
+    expect(labels(track('Precip'))).toContain('Precip: Unavailable, 9 PM to 10 PM')
     expect(screen.getByText('Partial Forecast')).toBeTruthy()
   })
 
@@ -171,20 +171,22 @@ describe('Five-Track Night Cards', () => {
     expect(document.querySelector('.forecast-time-header')?.textContent?.match(/1 AM/g)).toHaveLength(2)
   })
 
-  it('keeps true dusk and dawn while placing only the remaining forecast on the full night axis', () => {
+  it('fills the full night from dusk to dawn, marking only missing hours as unknown', () => {
     render(<ForecastTable nights={[night({
       astronomicalDarkIntervals: [{ start: at(0), end: at(6) }],
-      darkIntervals: [{ start: at(3), end: at(6) }], rows: [row(at(3), at(6))],
-      moonHorizonIntervals: [{ start: at(3), end: at(6), aboveHorizon: true }],
+      darkIntervals: [{ start: at(3), end: at(6) }],
+      rows: [row(at(0), at(1), { cloudCover: 50 }), row(at(3), at(6))],
+      moonHorizonIntervals: [{ start: at(0), end: at(1), aboveHorizon: false }, { start: at(1), end: at(6), aboveHorizon: true }],
       moonEvents: [{ time: at(1), type: 'rise' }],
     })]} location={location} />)
     const card = screen.getByRole('article', { name: 'Wed, Dec 2' })
     expect(within(card).queryByText(/^Dark\s*\d/)).toBeNull()
-    expect(within(card).getByText('Remaining From 9 PM')).toBeTruthy()
-    expect(labels(track('Cloud'))).toEqual(['Cloud: 10%, 9 PM to 12 AM'])
+    expect(within(card).queryByText(/^Remaining From/)).toBeNull()
+    expect(labels(track('Cloud'))).toEqual(['Cloud: 50%, 6 PM to 7 PM', 'Cloud: Unavailable, 7 PM to 9 PM', 'Cloud: 10%, 9 PM to 12 AM'])
+    expect(track('Cloud').querySelectorAll('.forecast-segment.unknown')).toHaveLength(1)
     const strip = track('Cloud').querySelector<HTMLElement>('.forecast-dark-strip')!
-    expect(strip.style.left).toBe('50%')
-    expect(strip.style.width).toBe('50%')
-    expect(screen.queryByText(/Rise 7 PM/)).toBeNull()
+    expect(strip.style.left).toBe('0%')
+    expect(strip.style.width).toBe('100%')
+    expect(screen.getByText('Below Horizon (Rise 7 PM)')).toBeTruthy()
   })
 })
