@@ -32,4 +32,12 @@ Coordinator ran lint, TypeScript, the full suite (267 passing tests across 21 fi
 
 Security independently verified both parser corrections and eleven importer tests. Architect updated the API, data and calculation contracts. Designer checked the existing production reference and local implementation at 1440, 390 and 320 pixels, including credits navigation, Red Mode and pinned dates while hours scroll. Gatekeeper recorded the existing v48 rollback target. See the adjacent specialist records for evidence and limits.
 
-Final lint and all 268 tests across 21 files passed after the hourly/foreground refresh addition. The final built Worker returned HTTP 200 with both sources live, 12,094 targets, and a working license asset. Designer also verified long-name/stale-state and initial HTTP 503 fixtures at 320 pixels. Publication and final hosted checks are pending.
+Final lint and all 268 tests across 21 files passed after the hourly/foreground refresh addition. The final built Worker returned HTTP 200 with both sources live, 12,094 targets, and a working license asset. Designer also verified long-name/stale-state and initial HTTP 503 fixtures at 320 pixels.
+
+
+## Publication Receipt
+
+Source `0b58e996c005a01cb130ff075b3d026ced9820fe` was pushed to origin/main and the existing Sites source repository. Sites accepted the matching archive (`sha256:be33e2cf16c682d7eb65e7bf665a05df47c95f893e4c0ec528590fad262e89d6`, 8888320 bytes) and published version 49, `appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_401425bd8d2881918bf5437ca2df0b44`. Deployment `appgdep_6b144c40403881918ad88eb14679ba61` succeeded at 2026-12-05T17:39:17.683098+00:00.
+
+The public [Clear Night Sky](https://clearnightsky.ailabs.com/) returned HTTP 200 with app version `2026.12.05.113756`. The hosted astronomy route returned 12,094 targets and two current meteor showers (Northern Taurids and Geminids), with both sources live and not stale. The licence asset returned HTTP 200, and NWS point lookup returned America/Chicago. Hosted browser verification is recorded in the adjacent design evidence. No paid source, API key, account, or storage binding was added. IMO imports remain dependent on the published page structure; failures preserve valid fallback data rather than inventing future dates.
+

@@ -27,3 +27,7 @@ I closed the two qualitative gaps in a separate `cns-auto-fixture` Chromium sess
 I then replaced the route with an HTTP 503 response and reloaded the page, resetting the module's in-memory catalogue state. Settings showed its source-refresh failure message, while all seven weather night cards remained available and the page had no overflow. This exercises an initial catalogue failure, not last-good retention; QA owns retention coverage. The console recorded the expected failed 503 network request.
 
 I inspected `cns-auto-fixture-long-320.png`, `cns-auto-fixture-stale-320.png`, and `cns-auto-fixture-failure-320.png` in the same temporary directory. These are explicitly synthetic response fixtures, separate from the successful real-provider observations above.
+
+## Hosted Release Smoke Check
+
+I opened the published site in a fresh `cns-auto-hosted` Chromium session with no interception routes. The loaded script was `index-BjA_Oezw.js` and Settings reported version `2026.12.05.113756`. A real Middleton ZIP search loaded seven forecast nights and 20 highlight entries. At 1440 and 390px the page width matched the viewport. The opened shared Geminids entry retained `Peak Night: Dec 13 – Dec 14 (Source Dates)` and honest unavailable local visibility. Settings showed 12,094 OpenNGC targets and two published IMO showers, both Up to Date, with current Fetched/Checked timestamps. No hosted presentation blocker was found.
