@@ -8,6 +8,7 @@ import { nightBounds } from '../domain/time'
 import { NightHighlights } from './NightHighlights'
 import { ForecastTable } from './ForecastTable'
 import { useNightHighlights } from '../hooks/useNightHighlights'
+import { assessVesperaTarget } from '../domain/vespera-suitability'
 
 afterEach(() => { cleanup(); vi.restoreAllMocks() })
 const start = Date.parse('2026-12-04T02:00:00Z')
@@ -57,6 +58,23 @@ describe('Night Highlights', () => {
     expect(screen.queryByRole('region')).toBeNull()
     rerender(<NightHighlights timeZone="UTC" highlights={{ ...base, status: 'unavailable' }} />)
     expect(screen.getByText('Sky highlights are unavailable for this night.')).toBeTruthy()
+  })
+
+  it('labels an unconfirmed session and missing telescope metadata without inventing fit or brightness', () => {
+    const suitability = assessVesperaTarget({ id: 'unknown', name: 'Unmeasured Nebula', kind: 'nebula',
+      raHours: 5, decDegrees: 20, magnitude: null, description: 'An unmeasured target.', sources: [source] })
+    render(<NightHighlights timeZone="America/Chicago" highlights={{ ...base, items: [
+      { id: 'unknown', kind: 'deep-sky', targetKind: 'nebula', title: 'Unmeasured Nebula', summary: 'An unmeasured target.',
+        windows: [{ start, end }], bestTime: start + 2 * 3600000, maxAltitudeDegrees: 45, sources: [source], suitability,
+        selection: { window: { start: start + 3600000, end: start + 3 * 3600000 }, weather: 'uncertain', durationMinutes: 120,
+          moonlessMinutes: 0, reasons: ['Clear Forecast Unconfirmed'] } },
+    ] }} />)
+    expect(screen.getByText('Size Unknown · Check Framing · Visual Brightness Unknown')).toBeTruthy()
+    expect(screen.getByText('Potential Window: 9 PM – 11 PM · Best Placed Near 10 PM')).toBeTruthy()
+    expect(screen.getByText('Clear Forecast Unconfirmed')).toBeTruthy()
+    expect(screen.queryByText(/Native Frame|Mosaic Framing|Pixels Across|Low Surface Brightness|Suggested Window/)).toBeNull()
+    expect(screen.queryByText(/8 PM – 2 AM/)).toBeNull()
+    expect(screen.getByRole('link', { name: /Learn more about Unmeasured Nebula.*opens in a new tab/ }).getAttribute('href')).toBe(source.url)
   })
 
   it('preserves a published peak instant or uncertainty range instead of inventing its midpoint', () => {

@@ -1,5 +1,6 @@
 import { AngleBetween, AstroTime, Body, Equator, EquatorFromVector, Horizon, Observer, RotateVector, Rotation_EQJ_EQD, Vector } from 'astronomy-engine'
-import { shortlistTargets, viewingScore, type HighlightConditions } from './target-selection'
+import { compareImagingCandidates, selectObservingSession, shortlistTargets, type DeepSkySelection, type HighlightConditions } from './target-selection'
+import { assessVesperaTarget, type VesperaSuitability } from './vespera-suitability'
 import type { Location, Night, TimeInterval } from './types'
 import { MINUTE } from './time'
 
@@ -57,6 +58,8 @@ export interface DeepSkyHighlight extends HighlightBase {
   targetKind: FixedTarget['kind']
   angularSizeArcmin?: [number, number]
   equipmentNote?: string
+  suitability?: VesperaSuitability
+  selection?: DeepSkySelection
 }
 export interface PlanetPairHighlight extends HighlightBase {
   kind: 'planet-pair'
@@ -198,7 +201,6 @@ export function buildNightHighlights(
     }
   }
   const candidates = shortlistTargets(catalog.deepSky, location, dark, conditions)
-  const scores = new Map<string, number>()
   for (const target of candidates) {
     const sources = safeHighlightSources(target.sources)
     if (!sources.length) { result.warnings.push(`Source unavailable for ${target.name}.`); continue }
@@ -208,12 +210,14 @@ export function buildNightHighlights(
         return { margin: altitude - 30, altitude }
       })
       const windows = usefulWindows(scanned.windows)
-      const best = scanned.samples.filter(sample => inside(sample.time, windows)).sort((a, b) => b.altitude - a.altitude)[0]
+      const selection = selectObservingSession(windows, conditions)
+      if (!selection) continue
+      const suitability = assessVesperaTarget(target)
+      const best = scanned.samples.filter(sample => sample.time >= selection.window.start && sample.time < selection.window.end).sort((a, b) => b.altitude - a.altitude)[0]
       if (!best) continue
-      scores.set(`deep-sky-${target.id}`, viewingScore(windows, conditions) + best.altitude + (12 - (target.magnitude ?? 12)) * 2)
       deepSky.push({ id: `deep-sky-${target.id}`, kind: 'deep-sky', title: target.name, targetKind: target.kind,
         summary: target.description ?? 'Deep-sky imaging candidate.',
-        sources, windows, bestTime: best.time, maxAltitudeDegrees: best.altitude,
+        sources, windows, bestTime: best.time, maxAltitudeDegrees: best.altitude, suitability, selection,
         angularSizeArcmin: target.angularSizeArcmin && [...target.angularSizeArcmin], equipmentNote: target.equipmentNote })
     } catch { result.warnings.push(`Position unavailable for ${target.name}.`) }
   }
@@ -246,7 +250,9 @@ export function buildNightHighlights(
     } catch { result.warnings.push(`Pair calculation unavailable for ${a} and ${b}.`) }
   }
   pairs.sort((a, b) => a.separationDegrees - b.separationDegrees || a.id.localeCompare(b.id))
-  deepSky.sort((a, b) => (scores.get(b.id)! - scores.get(a.id)!) || a.id.localeCompare(b.id))
+  deepSky.sort((a, b) => compareImagingCandidates(
+    { id: a.id, suitability: a.suitability!, selection: a.selection!, altitude: a.maxAltitudeDegrees! },
+    { id: b.id, suitability: b.suitability!, selection: b.selection!, altitude: b.maxAltitudeDegrees! }))
   result.items.push(...pairs, ...deepSky.slice(0, 2))
   return result
 }

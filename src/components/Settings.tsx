@@ -68,10 +68,10 @@ export function Settings({ open, onClose, forecast, location, version, installAc
           <li><a href="https://www.imo.net/calendar/" target="_blank" rel="noreferrer">International Meteor Organization (IMO)</a><span>Published Meteor Activity and Peaks</span></li>
           <li><a href="https://github.com/mattiaverga/OpenNGC" target="_blank" rel="noreferrer">OpenNGC by Mattia Verga</a><span>Deep-Sky Catalogue</span></li>
           <li><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a><span>OpenNGC Data License</span></li>
-          <li><a href="/OpenNGC-license.txt" target="_blank" rel="noreferrer">Catalogue Credits</a><span>Source Version and Modifications</span></li>
+          <li><a href="/OpenNGC-license.txt" target="_blank" rel="noreferrer">Catalogue Credits</a><span>Attribution and Modifications</span></li>
           <li><a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noreferrer">Astronomy Engine</a><span>Local Sky Calculations</span></li>
         </ul>
-        <p>Deep-sky picks spend at least 30 minutes above 30° altitude. We favor overlap with green cloud forecasts, then consider altitude, brightness and time with the Moon below the horizon. Close pairs come within 5° while both are above 10°.</p>
+        <p>Deep-sky picks spend at least 30 minutes above 30° altitude. We assess Vespera II framing, apparent size and available brightness data before ranking candidates. Suitable targets with a continuous green forecast window come first. Close pairs remain general sky events within 5° while both are above 10°.</p>
         <p>All sources are free. We check for catalogue and calendar updates automatically when the app is used, retaining the last valid data if an update fails. OpenNGC data is filtered and normalized for this app under CC BY-SA 4.0.</p>
         <p>IMO dates describe published activity and predicted peaks, not a complete list of every shower. A peak night is a date range, not an exact local peak time. Local meteor visibility is unknown when the source does not specify a usable radiant. Watch meteors with the unaided eye.</p>
         <dl>{skySources.map(source => <div key={source.id}><dt>{source.id === 'openngc' ? 'OpenNGC' : 'IMO Calendar'}</dt><dd>
@@ -83,6 +83,9 @@ export function Settings({ open, onClose, forecast, location, version, installAc
         <p>Clouds, moonlight, light pollution and obstructions still affect what you can see. These are planning suggestions, not a guarantee of visibility.</p>
       </section>
       <section className="settings-card"><h3><Telescope size={19} aria-hidden="true" />Your Vespera II</h3>
+        <p>We compare both target dimensions with the native 2.5° × 1.4° field and the maximum 4.33° × 2.43° mosaic field, keeping 10% framing room. Frame candidates still need an orientation check in Singularity. Mosaic targets are labeled separately.</p>
+        <p>Targets smaller than 5 arcminutes receive lower priority because they occupy fewer than about 125 pixels along their longest dimension. Within similar suitability groups, larger image footprints and brighter known magnitudes rank ahead of longer availability. For galaxies with known visual magnitude and dimensions, we also estimate average surface brightness; diffuse, faint galaxies rank lower. Missing measurements remain unknown.</p>
+        <p>The suggested time lies inside the selected continuous clear window. When no clear window qualifies, a potential window is shown with an explicit weather caution. Thirty minutes is a planning minimum, not a recommended exposure. Filters, local light pollution and obstructions are not modeled, and these preferences do not guarantee an image's quality.</p>
         <p>Find the suggested object by its M, NGC or IC number in Singularity, then build a session with Plan My Night. Check availability and framing there, especially for larger objects that need Mosaic Mode.</p>
         <ul className="settings-links">
           <li><a href={VAONIS_PLANNING_URL} target="_blank" rel="noreferrer">Vaonis Plan My Night</a><span>Observation Planning</span></li>

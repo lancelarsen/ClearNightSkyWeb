@@ -74,6 +74,36 @@ describe('Shared Highlights', () => {
     expect(screen.getAllByText(/Watch with the unaided eye/)).toHaveLength(1)
   })
 
+  it('explains telescope fit once while retaining each night selected session and conditions', async () => {
+    const first: DeepSkyHighlight = { ...target,
+      suitability: { tier: 'preferred', framing: 'native', scale: 'comfortable', estimatedMajorPixels: 1506,
+        surfaceBrightness: null, imagingValue: 66, reasons: ['Native Frame Candidate', 'About 1,506 Pixels Across'], cautions: [] },
+      selection: { window: { start: start + 3600000, end: start + 3 * 3600000 }, weather: 'clear', durationMinutes: 120,
+        moonlessMinutes: 120, reasons: ['2h Continuous Clear Sky', 'Moon Below Horizon Throughout'] },
+      bestTime: start + 2 * 3600000 }
+    const second: DeepSkyHighlight = { ...first,
+      windows: [{ start: start + 24 * 3600000, end: start + 30 * 3600000 }],
+      selection: { window: { start: start + 25 * 3600000, end: start + 28 * 3600000 }, weather: 'uncertain', durationMinutes: 180,
+        moonlessMinutes: 0, reasons: ['Clear Forecast Unconfirmed'] },
+      bestTime: start + 27 * 3600000 }
+    const { container } = render(<SharedHighlights highlights={[{ item: first, nights: [
+      { date: '2026-12-05', item: first }, { date: '2026-12-06', item: second },
+    ] }]} timeZone="America/Chicago" />)
+    await open(container)
+    expect(screen.getAllByText(/Native Frame Candidate · About 1,506 Pixels Across/)).toHaveLength(1)
+    expect(screen.getAllByRole('link', { name: /Learn more about Orion Nebula/ })).toHaveLength(1)
+    expect(screen.getAllByText('Frame the bright core.')).toHaveLength(1)
+    const firstDate = within(datedValue('Sat, Dec 5'))
+    const secondDate = within(datedValue('Sun, Dec 6'))
+    expect(firstDate.getByText('Suggested Window: 9 PM – 11 PM · Best Placed Near 10 PM')).toBeTruthy()
+    expect(firstDate.getByText('2h Continuous Clear Sky · Moon Below Horizon Throughout')).toBeTruthy()
+    expect(firstDate.queryByText(/Unconfirmed|Potential Window/)).toBeNull()
+    expect(secondDate.getByText('Potential Window: 9 PM – 12 AM · Best Placed Near 11 PM')).toBeTruthy()
+    expect(secondDate.getByText('Clear Forecast Unconfirmed')).toBeTruthy()
+    expect(secondDate.queryByText(/Moon Below|Suggested Window/)).toBeNull()
+    expect(screen.queryByText(/8 PM – 2 AM|next day/i)).toBeNull()
+  })
+
   it('keeps each pair separation and closest sampled time with its own dated window', async () => {
     const pair: PlanetPairHighlight = { ...target, kind: 'planet-pair', id: 'moon-jupiter', title: 'Moon and Jupiter',
       bodies: ['Moon', 'Jupiter'], separationDegrees: 2.24, altitudesDegrees: [30, 40], bestTime: start + 2 * 3600000 }
