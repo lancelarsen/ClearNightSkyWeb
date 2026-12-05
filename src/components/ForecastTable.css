@@ -1,16 +1,16 @@
 .forecast-table { min-width: 0; margin: 22px 0; }
 .forecast-scroll { overflow-x: auto; padding: 2px 0 12px; scrollbar-width: thin; scrollbar-color: var(--border) var(--canvas); border-radius: 22px; }
 .forecast-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-.forecast-sheet { --date-width: 146px; --metric-width: 58px; min-width: calc(var(--date-width) + var(--metric-width) + var(--timeline-width) + 28px); }
+.forecast-sheet { --date-width: 84px; --metric-width: 58px; min-width: calc(var(--date-width) + var(--metric-width) + var(--timeline-width) + 28px); }
 .forecast-time-header { display: flex; align-items: center; height: 42px; border: 1px solid var(--border); border-radius: 24px; margin-bottom: 10px; background: var(--surface-muted); padding-right: 14px; font-size: 11px; color: var(--muted); }
-.forecast-date-header { position: sticky; left: 0; z-index: 4; flex: 0 0 var(--date-width); height: 40px; display: flex; align-items: center; padding-left: 20px; background: var(--surface-muted); border-radius: 24px 0 0 24px; color: var(--text); font-size: 12px; font-weight: 650; }
+.forecast-date-header { position: sticky; left: 0; z-index: 4; flex: 0 0 var(--date-width); height: 40px; display: flex; align-items: center; justify-content: center; background: var(--surface-muted); border-radius: 24px 0 0 24px; color: var(--text); font-size: 12px; font-weight: 650; }
 .forecast-metric-spacer { position: sticky; left: var(--date-width); z-index: 4; height: 40px; background: var(--surface-muted); flex: 0 0 var(--metric-width); }
 .forecast-axis { flex: 1; position: relative; height: 24px; min-width: 0; }
 .forecast-axis > span { position: absolute; top: 5px; transform: translateX(-50%); white-space: nowrap; font-size: 12px; }
 .forecast-axis > span:first-child { transform: none; }
 .forecast-axis > span:last-child { transform: translateX(-100%); }
 .forecast-night { display: flex; border: 1px solid var(--border-soft); border-radius: 24px; background: var(--surface-muted); margin-bottom: 10px; padding-right: 14px; position: relative; }
-.forecast-night-heading { position: sticky; left: 0; flex: 0 0 var(--date-width); z-index: 3; padding: 20px 13px; background: var(--surface-muted); border-right: 1px solid var(--border-soft); border-radius: 24px 0 0 24px; display: flex; flex-direction: column; justify-content: center; box-shadow: 6px 0 12px rgb(0 0 0 / 12%); }
+.forecast-night-heading { position: sticky; left: 0; flex: 0 0 var(--date-width); z-index: 3; padding: 20px 8px; overflow-wrap: anywhere; background: var(--surface-muted); border-right: 1px solid var(--border-soft); border-radius: 24px 0 0 24px; display: flex; flex-direction: column; justify-content: center; box-shadow: 6px 0 12px rgb(0 0 0 / 12%); }
 .forecast-date { display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; }
 .forecast-date svg { flex-shrink: 0; }
 .forecast-date h3 { margin: 0; font-size: 18px; line-height: 1.2; }
@@ -47,10 +47,10 @@
 :root[data-theme='red'] .forecast-segment.cloud-clear { background: var(--good-bg); }
 :root[data-theme='red'] .forecast-segment.cloud-high { background: var(--error-bg); }
 @media (max-width: 600px) {
-  .forecast-sheet { --date-width: 106px; --metric-width: 60px; }
+  .forecast-sheet { --date-width: 68px; --metric-width: 60px; }
   .forecast-night-heading { padding: 14px 8px; }
   .forecast-date svg { width: 34px; height: 34px; }
   .forecast-date h3 { font-size: 14px; }
   .forecast-night-heading p { font-size: 10px; }
-  .forecast-date-header { padding-left: 13px; font-size: 11px; }
+  .forecast-date-header { font-size: 11px; }
 }

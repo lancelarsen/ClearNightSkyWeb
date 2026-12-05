@@ -63,3 +63,9 @@ Sites version 19 published source 6972cab9fc0f29c24ed462f9436fb62c9d33696c. Save
 Lance requested moving the two-line date above the Moon phase. The date and Moon now share a centered vertical layout. QA /root/qa reviewed the source. Lint, 185 tests, and the production build passed. Coordinator compared public version 19 with the local Middleton forecast in Chrome at 1440, 390, and 320 pixels. The date was centered above the Moon at all three widths, and the pinned columns stayed aligned after scrolling on phones.
 
 Sites version 20 published source d6eb04d3806a59355967a5cbef0ed4963623e321. Saved version appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_99cd11c0f02c81919e53137310a15599. Deployment appgdep_6b1353a70a888191a30f1ce8e9e1305b succeeded. The public Middleton forecast passed the same Chrome checks at 1440, 390, and 320 pixels.
+
+## Tighten the Date Column
+
+Lance requested fitting the date column to the stacked date and Moon while keeping the forecast spacing consistent. The header and all date cells share widths of 84 pixels on desktop and 68 pixels on phones. The header is centered and long status text can wrap.
+
+Designer /root/designer reviewed the proposed widths and status wrapping. Coordinator compared version 20 with the updated Middleton forecast in Chrome at 1440, 390, and 320 pixels. The date column reclaimed 62 pixels on desktop and 38 on phones. Wide dates and a long status fit, and the date, metric, and header columns stayed aligned after horizontal scrolling. The comparison measured the same 160-pixel height for regular cards, 10-pixel gaps, 26-pixel lanes, and metric widths before and after. Lint, 185 tests, and the production build passed.
