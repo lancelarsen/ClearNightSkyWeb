@@ -70,7 +70,8 @@ describe('Shared Highlights', () => {
     expect(screen.getAllByText('Peak Around Dec 14, 8 AM')).toHaveLength(1)
     expect(datedValue('Sat, Dec 5').textContent).toBe('8 PM – 2 AM')
     expect(datedValue('Sun, Dec 6').textContent).toBe('The radiant stays low during dark hours.')
-    expect(datedValue('Mon, Dec 7').textContent).toBe('Local visibility is unavailable.')
+    expect(screen.queryByText('Mon, Dec 7', { selector: 'dt' })).toBeNull()
+    expect(screen.queryByText('Local visibility is unavailable.')).toBeNull()
     expect(screen.getAllByText(/Watch with the unaided eye/)).toHaveLength(1)
   })
 

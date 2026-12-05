@@ -7,6 +7,9 @@ const time = (instant: number, zone: string) => formatTime(instant, zone).replac
 const date = (instant: number, zone = 'UTC') => new Intl.DateTimeFormat('en-US', { timeZone: zone, month: 'short', day: 'numeric' }).format(instant)
 const windowLabel = (item: NightHighlight) => item.kind === 'deep-sky' ? 'Vespera II · Above 30°' : item.kind === 'meteor-shower' ? 'Radiant Window (Approx.)' : 'Both Above 10°'
 const observingDate = (value: string) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' }).format(new Date(`${value}T12:00:00Z`))
+const hasNightTiming = (item: NightHighlight) => item.windows.length > 0
+  || (item.kind === 'deep-sky' && !!item.selection)
+  || (item.kind === 'meteor-shower' && item.visibility === 'below-threshold')
 
 function NightTiming({ item, timeZone, showLabel = true }: { item: NightHighlight; timeZone: string; showLabel?: boolean }) {
   if (item.kind === 'deep-sky' && item.selection) {
@@ -19,7 +22,8 @@ function NightTiming({ item, timeZone, showLabel = true }: { item: NightHighligh
       <p className="night-highlight-note">{selection.reasons.join(' · ')}</p>
     </>
   }
-  if (!item.windows.length) return item.kind === 'meteor-shower' ? <p className="night-highlight-note">{item.visibility === 'below-threshold' ? 'The radiant stays low during dark hours.' : 'Local visibility is unavailable.'}</p> : null
+  if (!item.windows.length) return item.kind === 'meteor-shower' && item.visibility === 'below-threshold'
+    ? <p className="night-highlight-note">The radiant stays low during dark hours.</p> : null
   return <p className="night-highlight-window">{showLabel && `${windowLabel(item)}: `}
     {item.windows.map(window => `${time(window.start, timeZone)} – ${time(window.end, timeZone)}`).join(' · ')}
     {item.kind === 'planet-pair' && <> · About {item.separationDegrees.toFixed(1)}° Apart{item.bestTime !== null && <> Near {time(item.bestTime, timeZone)}</>}</>}
@@ -31,6 +35,7 @@ export function HighlightList({ entries, timeZone }: { entries: { item: NightHig
   return <ul>{entries.map(({ item, nights }) => {
     const sources = item.sources
     const primary = sources[0]
+    const timedNights = nights?.filter(night => hasNightTiming(night.item))
     return <li key={`${item.kind}:${item.id}`}>
       <Star size={13} className="night-highlight-star" aria-hidden="true" />
       <div className="night-highlight-copy"><p><strong>{primary ? <a className="night-highlight-title" href={primary.url} target="_blank" rel="noreferrer"
@@ -40,11 +45,11 @@ export function HighlightList({ entries, timeZone }: { entries: { item: NightHig
           ? `Peak Around ${peakRange(item.peak.start, item.peak.end)}`
           : item.peakPrecision === 'date-range' ? `Peak Night: ${date(item.peak.start)} – ${date(item.peak.end - 1)} (Source Dates)`
             : item.peakPrecision === 'day' ? `Peak Around ${date(item.peak.start)} (UTC Date)` : 'Peak Timing Uncertain'}</span></>}
-        {nights && !(item.kind === 'deep-sky' && item.suitability) && <>{' · '}<span className="night-highlight-note">{windowLabel(item)}</span></>}
+        {!!timedNights?.length && !(item.kind === 'deep-sky' && item.suitability) && <>{' · '}<span className="night-highlight-note">{windowLabel(item)}</span></>}
         </p>
         {item.kind === 'deep-sky' && item.suitability && item.suitability.cautions.length > 0 && <p className="night-highlight-note">{item.suitability.cautions.join(' · ')}</p>}
-        {nights ? <>
-          <dl className="shared-highlight-times">{nights.map(night => <div key={night.date}>
+        {nights ? !!timedNights?.length && <>
+          <dl className="shared-highlight-times">{timedNights.map(night => <div key={night.date}>
             <dt>{observingDate(night.date)}</dt><dd><NightTiming item={night.item} timeZone={timeZone} showLabel={false} /></dd>
           </div>)}</dl>
         </> : <NightTiming item={item} timeZone={timeZone} />}
