@@ -33,3 +33,9 @@ Lance requested removing the divider and the space above it beneath the last for
 QA /root/qa found no source blockers. Lint and the production build passed. Coordinator compared Site version 42 with the Middleton forecast in Chrome at 1440, 390, and 320 pixels. Chrome and WebKit confirmed the divider and trailing gap were gone, both footer actions opened and closed, and the time bar still synchronized on narrow screens.
 
 Gatekeeper /root/gatekeeper cleared source 02e2f973b01aa19b6037ed089878feb06297ab72. Sites version 43 (appgprj_6b0f2ff610ac8191889c30874fe38c56~appgver_3893687d1cb481918bed4bbe7029cf3d) published with deployment appgdep_6b138c44ee28819191f8439e81d07461. Chrome confirmed no divider or trailing gap and exercised both footer controls on the live forecast at 1440, 390, and 320 pixels.
+
+## Best Time on One Line
+
+Lance requested a green dot followed by the observing date, an @ separator, and the time window on one line. The dot uses the existing theme color, and the summary scales down to fit a narrow phone. The recommendation logic remains as implemented while Lance considers a green-only ranking.
+
+QA /root/qa confirmed the presentation-only scope. Lint, all 190 tests, and the production build passed. Coordinator compared Site version 43 with the Middleton forecast in Chrome at 1440, 390, and 320 pixels. The date and time fit on one line in both themes, including a long weekday and two-digit times at 320 pixels. The gap before the forecast remains 15px.

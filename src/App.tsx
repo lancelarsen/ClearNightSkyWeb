@@ -176,7 +176,21 @@ export default function App() {
         <section className={`recommendation compact-recommendation ${!best ? 'no-good' : ''}`} aria-labelledby="recommendation-title">
           <div className="recommendation-topline"><button className="hero-refresh icon-button" aria-label="Refresh forecast" onClick={() => setRefresh(value => value + 1)} disabled={loading}><RefreshCw size={17} className={loading ? 'spin' : ''} /></button></div>
           <h1 id="recommendation-title" ref={headingRef}>{best ? 'Best Time to Stargaze' : 'No Good Nights Forecast'}</h1>
-          {best && bestNight ? <><p className="best-summary"><span className="best-date">{day(bestNight, zone, true)}</span><span aria-hidden="true"> · </span><span className="best-time">{windowText(best, zone)}</span></p><div className="good-reason"><span className="status-dot" />Clear Skies · {duration(best.durationMinutes)}<span className="reason-clouds"> · {Math.round(best.meanCloudCover)}% Clouds</span></div>{darker ? <div className="dark-pill"><Moon size={17} /><span>Darker Hours: {windowText(darker, zone)}</span></div> : null}</> : <><p className="no-good-message">No clear-sky window lasts two continuous hours in the available forecast.</p>{outlook.alternatives.length ? <div className="hero-alternative"><span className="eyebrow">Best Available Alternative</span><strong>{outlook.alternatives[0].kind === 'shorter' ? 'Shorter Clear Window' : 'Less-Clear Window'}</strong><span>{day(outlook.nights.find(n => n.date === outlook.alternatives[0].nightDate)!, zone)} · {windowText(outlook.alternatives[0], zone)}</span><small>{duration(outlook.alternatives[0].durationMinutes)} · {Math.round(outlook.alternatives[0].meanCloudCover)}% clouds · Below good-night criteria</small></div> : <p className="hero-note">Keep an eye on the forecast. Conditions and available coverage can change.</p>}</>}
+          {best && bestNight ? <>
+            <p className="best-summary">
+              <span className="status-dot" aria-hidden="true" />
+              <span>
+                <span className="best-date">{day(bestNight, zone, true)}</span>
+                {' @ '}
+                <span className="best-time">{windowText(best, zone)}</span>
+              </span>
+            </p>
+            <div className="good-reason">
+              Clear Skies · {duration(best.durationMinutes)}
+              <span className="reason-clouds"> · {Math.round(best.meanCloudCover)}% Clouds</span>
+            </div>
+            {darker ? <div className="dark-pill"><Moon size={17} /><span>Darker Hours: {windowText(darker, zone)}</span></div> : null}
+          </> : <><p className="no-good-message">No clear-sky window lasts two continuous hours in the available forecast.</p>{outlook.alternatives.length ? <div className="hero-alternative"><span className="eyebrow">Best Available Alternative</span><strong>{outlook.alternatives[0].kind === 'shorter' ? 'Shorter Clear Window' : 'Less-Clear Window'}</strong><span>{day(outlook.nights.find(n => n.date === outlook.alternatives[0].nightDate)!, zone)} · {windowText(outlook.alternatives[0], zone)}</span><small>{duration(outlook.alternatives[0].durationMinutes)} · {Math.round(outlook.alternatives[0].meanCloudCover)}% clouds · Below good-night criteria</small></div> : <p className="hero-note">Keep an eye on the forecast. Conditions and available coverage can change.</p>}</>}
 
         </section>
       </>}
