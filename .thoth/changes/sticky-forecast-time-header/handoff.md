@@ -1,0 +1,5 @@
+# Sticky Forecast Time Header
+
+Lance requested keeping the time bar visible while scrolling through the forecast. The header sticks at the top of the viewport within the forecast section. Scrolling horizontally from either the time bar or the rows keeps the hour labels aligned with the bars.
+
+Designer /root/designer reviewed the behavior and QA /root/qa reviewed the source. Coordinator compared version 21 with the local Middleton forecast in Chrome at 1440, 390, and 320 pixels. The comparison confirmed the same initial header placement and gap, pinning at the middle and final rows, and release beyond the forecast. At both phone widths, keyboard scrolling in the rows and direct scrolling on the time bar kept both views aligned, including at the last hour. Lint, 185 tests, and the production build passed.

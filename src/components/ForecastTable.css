@@ -1,8 +1,11 @@
-.forecast-table { min-width: 0; margin: 22px 0; }
-.forecast-scroll { overflow-x: auto; padding: 2px 0 12px; scrollbar-width: thin; scrollbar-color: var(--border) var(--canvas); border-radius: 22px; }
+.forecast-table { --date-width: 84px; --metric-width: 58px; min-width: 0; margin: 22px 0; }
+.forecast-sticky-header { position: sticky; top: 0; z-index: 5; padding: 2px 0 10px; background: var(--canvas); }
+.forecast-header-scroll { overflow-x: auto; scrollbar-width: none; border-radius: 24px; }
+.forecast-header-scroll::-webkit-scrollbar { display: none; }
+.forecast-scroll { overflow-x: auto; padding-bottom: 12px; scrollbar-width: thin; scrollbar-color: var(--border) var(--canvas); border-radius: 22px; }
 .forecast-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-.forecast-sheet { --date-width: 84px; --metric-width: 58px; min-width: calc(var(--date-width) + var(--metric-width) + var(--timeline-width) + 28px); }
-.forecast-time-header { display: flex; align-items: center; height: 42px; border: 1px solid var(--border); border-radius: 24px; margin-bottom: 10px; background: var(--surface-muted); padding-right: 14px; font-size: 11px; color: var(--muted); }
+.forecast-sheet { min-width: calc(var(--date-width) + var(--metric-width) + var(--timeline-width) + 28px); }
+.forecast-time-header { display: flex; align-items: center; height: 42px; border: 1px solid var(--border); border-radius: 24px; background: var(--surface-muted); padding-right: 14px; font-size: 11px; color: var(--muted); }
 .forecast-date-header { position: sticky; left: 0; z-index: 4; flex: 0 0 var(--date-width); height: 40px; display: flex; align-items: center; justify-content: center; background: var(--surface-muted); border-radius: 24px 0 0 24px; color: var(--text); font-size: 12px; font-weight: 650; }
 .forecast-metric-spacer { position: sticky; left: var(--date-width); z-index: 4; height: 40px; background: var(--surface-muted); flex: 0 0 var(--metric-width); }
 .forecast-axis { flex: 1; position: relative; height: 24px; min-width: 0; }
@@ -47,7 +50,7 @@
 :root[data-theme='red'] .forecast-segment.cloud-clear { background: var(--good-bg); }
 :root[data-theme='red'] .forecast-segment.cloud-high { background: var(--error-bg); }
 @media (max-width: 600px) {
-  .forecast-sheet { --date-width: 68px; --metric-width: 60px; }
+  .forecast-table { --date-width: 68px; --metric-width: 60px; }
   .forecast-night-heading { padding: 14px 8px; }
   .forecast-date svg { width: 34px; height: 34px; }
   .forecast-date h3 { font-size: 14px; }

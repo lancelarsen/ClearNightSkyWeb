@@ -18,7 +18,7 @@ Lance authorized implementation on December 3. The compact header and five-track
 
 Lance subsequently requested a continuous five-bar stack with no vertical gaps. Only Cloud's top corners and Moon's bottom corners curve; all interior corners are square. This supersedes the earlier separate pill rounding for each lane. Moon rise/set labels sit inline with the corresponding horizon state, such as Below Horizon (Rise 5:10 AM), without a separate marker row. Chrome verification at 1440 and 390 pixels confirmed this layout in Sites version 16.
 
-The pinned date column centers the weekday, month and day, and Moon phase on three lines, with the Moon below the date. The header and all date cells share a width of 84 pixels on desktop and 68 pixels at phone widths.
+The pinned date column centers the weekday, month and day, and Moon phase on three lines, with the Moon below the date. The header and all date cells share a width of 84 pixels on desktop and 68 pixels at phone widths. The time header stays at the top of the viewport while the forecast rows scroll. It moves sideways with the rows and scrolls away at the end of the forecast.
 
 ## Five-Track Implementation Verification
 

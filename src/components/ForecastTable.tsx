@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import type { Location, Night, TimeInterval } from '../domain/types'
 import { HOUR, formatTime } from '../domain/time'
 import { MoonPhaseIcon } from './MoonPhaseIcon'
@@ -44,6 +44,8 @@ function segments(night: Night, interval: TimeInterval, metric: Metric, zone: st
 
 /** Shared elapsed-time axis preserves actual interval lengths, including DST nights. */
 export function ForecastTable({ nights, location }: { nights: Night[]; location: Location }) {
+  const headerScroll = useRef<HTMLDivElement>(null)
+  const rowScroll = useRef<HTMLDivElement>(null)
   const offsets = nights.flatMap(night => (night.astronomicalDarkIntervals ?? night.darkIntervals).map(interval => ({ start: interval.start - night.start, end: interval.end - night.start })))
   const axisStart = offsets.length ? Math.min(...offsets.map(item => item.start)) : 6 * HOUR
   const axisEnd = offsets.length ? Math.max(...offsets.map(item => item.end)) : 18 * HOUR
@@ -59,13 +61,22 @@ export function ForecastTable({ nights, location }: { nights: Night[]; location:
   const zone = location.timeZone
   const weekdayFormat = new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: 'short' })
   const monthDayFormat = new Intl.DateTimeFormat('en-US', { timeZone: zone, month: 'short', day: 'numeric' })
-  return <section className="forecast-table" aria-label="Nightly Forecast">
-    <div className="forecast-scroll" role="region" aria-label="Hourly forecast. Scroll horizontally for later hours." tabIndex={0}>
-      <div className="forecast-sheet" style={{ '--timeline-width': `${Math.max(720, span / HOUR * 70)}px` } as CSSProperties}>
-        <div className="forecast-time-header">
-          <div className="forecast-date-header">Day / Date</div><div className="forecast-metric-spacer" />
-          <div className="forecast-axis">{ticks.map(offset => <span key={offset} style={{ left: `${(offset - axisStart) / span * 100}%` }}>{clock(base + offset, zone)}</span>)}</div>
+  function syncScroll(source: HTMLDivElement, target: HTMLDivElement | null) {
+    if (target && target.scrollLeft !== source.scrollLeft) target.scrollLeft = source.scrollLeft
+  }
+  return <section className="forecast-table" aria-label="Nightly Forecast" style={{ '--timeline-width': `${Math.max(720, span / HOUR * 70)}px` } as CSSProperties}>
+    <div className="forecast-sticky-header">
+      <div className="forecast-header-scroll" ref={headerScroll} tabIndex={-1} onScroll={event => syncScroll(event.currentTarget, rowScroll.current)}>
+        <div className="forecast-sheet">
+          <div className="forecast-time-header">
+            <div className="forecast-date-header">Day / Date</div><div className="forecast-metric-spacer" />
+            <div className="forecast-axis">{ticks.map(offset => <span key={offset} style={{ left: `${(offset - axisStart) / span * 100}%` }}>{clock(base + offset, zone)}</span>)}</div>
+          </div>
         </div>
+      </div>
+    </div>
+    <div className="forecast-scroll" ref={rowScroll} role="region" aria-label="Hourly forecast. Scroll horizontally for later hours." tabIndex={0} onScroll={event => syncScroll(event.currentTarget, headerScroll.current)}>
+      <div className="forecast-sheet">
         {nights.map(night => {
           const weekday = weekdayFormat.format(night.start)
           const monthDay = monthDayFormat.format(night.start)
