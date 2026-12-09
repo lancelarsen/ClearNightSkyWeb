@@ -100,7 +100,7 @@ export function compareWindows(a: ViewingWindow, b: ViewingWindow): number {
   return a.meanCloudCover - b.meanCloudCover || b.durationMinutes - a.durationMinutes || a.start - b.start
 }
 
-export function buildForecast(forecast: Forecast, now = Date.now(), sky: AstronomyProvider = astronomy): ForecastOutlook {
+export function buildForecast(forecast: Forecast, now = Date.now(), sky: AstronomyProvider = astronomy, nightCount = 7): ForecastOutlook {
   if (!Number.isFinite(now)) throw new RangeError('Invalid forecast reference time.')
   const location = forecast.location
   let firstDate = observingDate(now, location.timeZone)
@@ -109,7 +109,7 @@ export function buildForecast(forecast: Forecast, now = Date.now(), sky: Astrono
   if (firstDate !== localDate(now, location.timeZone) && !firstDark.intervals.some(interval => interval.end > now)) {
     firstDate = localDate(now, location.timeZone)
   }
-  const nights: Night[] = Array.from({ length: 7 }, (_, index) => {
+  const nights: Night[] = Array.from({ length: nightCount }, (_, index) => {
     const date = addCalendarDays(firstDate, index), bounds = nightBounds(date, location.timeZone)
     const dark = sky.darkness(location, bounds)
     const darkIntervals = dark.intervals.map(interval => ({ start: Math.max(interval.start, now), end: interval.end }))

@@ -55,8 +55,18 @@ Source pages open through reviewed HTTPS links. No new secret, account, paid API
 
 Vaonis support currently documents no public API. The app offers Vespera II target suggestions and official Singularity/Plan My Night links. It does not control the telescope or claim to import an observation plan. Revisit this boundary if Vaonis publishes a supported integration.
 
+## Stargazing Forecast MCP
+
+The Node adapter and Sites Worker expose a stateless Streamable HTTP endpoint at `POST /mcp`. The local endpoint is `http://127.0.0.1:3001/mcp`. On Codex Sites, connect through the private plugin provisioned for the site owner. Sites handles authorization for hosted MCP requests. The tool reads public forecast data and does not use the caller's identity or browser favorites. [Blinky Setup](README.md#daily-forecast-with-blinky)
+
+`get_stargazing_forecast` accepts `location`, a required US city and state or five-digit ZIP code, and `nights`, an optional integer from 1 through 7 that defaults to 2. Open-Meteo and GeoNames resolve the place. An ambiguous result asks the caller for a more specific location. The tool uses the same NWS adapter, forecast normalization, and viewing-window rules as the app. [Recommendation Rules](ARCHITECTURE.md#recommendation-rules)
+
+The result includes the resolved place, its IANA time zone, the NWS issue time, and the time the tool checked the forecast. Each `observingDate` identifies a local observing night that can continue past midnight. Darkness intervals and viewing-window timestamps use ISO 8601 UTC. Use `timeZone` to display the times locally, preserving the date change when a window crosses midnight.
+
+Each night reports the coverage of its remaining dark hours, plus available cloud cover, temperature in Fahrenheit, wind in miles per hour, precipitation chance, and Moon illumination. An unknown range or Moon value is `null`. A `null` best window means there was no qualifying window in the available data. Check `cloudCoverage` and `darkness` before using that result to describe the night. The overall `bestWindow` is drawn from the returned nights. Location and forecast failures return an MCP tool error.
+
 ## Error and Compatibility Rules
 
 Validate coordinates and provider shapes. Use bounded retry/backoff for transient failures, cancellation for superseded searches, and explicit errors for unsupported coverage. Preserve missing values and forecast horizon. Do not invent data after the provider's last interval.
 
-These routes are internal application adapters, not a supported public API for external consumers. Define versioning and compatibility before adding external consumers.
+The `/api/nws/*` and `/api/astronomy/catalog` routes are internal application adapters. The MCP tool is the forecast interface for connected clients. Define versioning and compatibility before opening an internal route to external consumers.

@@ -1,5 +1,6 @@
 import { createNwsHandler } from './nws'
 import { createAstronomyHandler } from './astronomy'
+import { createForecastMcpHandler } from './mcp'
 
 export interface Asset { body: string; contentType: string; encoding?: 'base64' }
 
@@ -7,9 +8,11 @@ export interface Asset { body: string; contentType: string; encoding?: 'base64' 
 export function createWorker(assets: Readonly<Record<string, Asset>>) {
   const nws = createNwsHandler()
   const astronomy = createAstronomyHandler()
+  const mcp = createForecastMcpHandler(nws)
   return {
     async fetch(request: Request): Promise<Response> {
       const path = new URL(request.url).pathname
+      if (path === '/mcp') return mcp(request)
       if (path.startsWith('/api/astronomy/')) return astronomy(request)
       if (path.startsWith('/api/')) return nws(request)
       const headers = new Headers({

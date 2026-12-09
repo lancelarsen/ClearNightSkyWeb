@@ -7,6 +7,7 @@ function record(value: unknown): RecordValue {
   return value as RecordValue
 }
 const geocodingCache = new Map<string, { locations: Location[]; expires: number }>()
+type ReadJson = (url: string, signal?: AbortSignal) => Promise<unknown>
 async function json(url: string, signal?: AbortSignal): Promise<unknown> {
   const timeout = AbortSignal.timeout(30_000)
   const response = await fetch(url, { signal: signal ? AbortSignal.any([signal, timeout]) : timeout, headers: { Accept: 'application/json' } })
@@ -24,13 +25,13 @@ function validZone(value: unknown): value is string {
 function coordinates(lat: number, lon: number) {
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) throw new Error('Invalid location coordinates.')
 }
-export async function searchLocations(query: string, signal?: AbortSignal): Promise<Location[]> {
+export async function searchLocations(query: string, signal?: AbortSignal, readJson: ReadJson = json): Promise<Location[]> {
   const name = query.trim()
   if (name.length < 2 || name.length > 100) throw new Error('Enter a US city and state or ZIP code.')
   signal?.throwIfAborted()
   const key = name.toLowerCase(), cached = geocodingCache.get(key)
   if (cached && cached.expires > Date.now()) return cached.locations
-  const data = record(await json(`https://geocoding-api.open-meteo.com/v1/search?${new URLSearchParams({ name, countryCode: 'US', count: '10', language: 'en' })}`, signal))
+  const data = record(await readJson(`https://geocoding-api.open-meteo.com/v1/search?${new URLSearchParams({ name, countryCode: 'US', count: '10', language: 'en' })}`, signal))
   if (data.results !== undefined && !Array.isArray(data.results)) throw new Error('Location search returned an invalid response.')
   const locations: Location[] = (Array.isArray(data.results) ? data.results : []).flatMap(item => {
     const result = record(item)
@@ -42,9 +43,9 @@ export async function searchLocations(query: string, signal?: AbortSignal): Prom
   geocodingCache.set(key, { locations, expires: Date.now() + 86_400_000 })
   return locations
 }
-async function point(lat: number, lon: number, signal?: AbortSignal): Promise<RecordValue> {
+async function point(lat: number, lon: number, signal?: AbortSignal, readJson: ReadJson = json): Promise<RecordValue> {
   coordinates(lat, lon)
-  return record(record(await json(`/api/nws/points?lat=${lat}&lon=${lon}`, signal)).properties)
+  return record(record(await readJson(`/api/nws/points?lat=${lat}&lon=${lon}`, signal)).properties)
 }
 export async function resolveCoordinates(latitude: number, longitude: number, signal?: AbortSignal): Promise<Location> {
   const p = await point(latitude, longitude, signal)
@@ -86,9 +87,9 @@ export function normalizeForecast(input: unknown, location: Location, fetchedAt 
   if (!intervals.length) throw new Error('NWS has no cloud-cover forecast for this location yet. Please try again later.')
   return { location, intervals, issuedAt, fetchedAt, source: 'NWS' }
 }
-export async function fetchForecast(location: Location, signal?: AbortSignal): Promise<Forecast> {
-  const p = await point(location.latitude, location.longitude, signal)
+export async function fetchForecast(location: Location, signal?: AbortSignal, readJson: ReadJson = json): Promise<Forecast> {
+  const p = await point(location.latitude, location.longitude, signal, readJson)
   if (typeof p.gridId !== 'string' || !/^[A-Z]{3}$/.test(p.gridId) || !Number.isInteger(p.gridX) || !Number.isInteger(p.gridY) || !validZone(p.timeZone)) throw new Error('NWS forecast coverage is unavailable for this location.')
-  const body = await json(`/api/nws/grid?office=${p.gridId}&x=${p.gridX}&y=${p.gridY}`, signal)
+  const body = await readJson(`/api/nws/grid?office=${p.gridId}&x=${p.gridX}&y=${p.gridY}`, signal)
   return normalizeForecast(body, { ...location, timeZone: p.timeZone })
 }
