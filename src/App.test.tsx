@@ -59,6 +59,29 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.resetAllMocks(); });
 
 describe('Location and Forecast Interactions', () => {
+  it('shows sky targets and showers only on nights with green cloud cover during darkness', async () => {
+    const mixed = outlook();
+    mixed.nights[1].rows[0].cloudCover = 11;
+    mixed.nights[2].rows[0].cloudCover = null;
+    mixed.nights[3].rows[0].isDark = false;
+    vi.mocked(buildForecast).mockReturnValue(mixed);
+    vi.spyOn(sky, 'buildNightHighlights').mockImplementation((_location, night) => {
+      const common = { summary: 'Visible tonight.', sources: [{ label: 'NASA', url: 'https://science.nasa.gov/' }],
+        windows: night.darkIntervals, bestTime: null, maxAltitudeDegrees: 50 };
+      return { nightDate: night.date, status: 'ready', meteorCoverage: 'covered', warnings: [], items: [
+        { ...common, id: 'target-' + night.date, kind: 'deep-sky', targetKind: 'galaxy', title: 'Galaxy' },
+        { ...common, id: 'shower-' + night.date, kind: 'meteor-shower', title: 'Shower', activity: night.darkIntervals[0],
+          peak: night.darkIntervals[0], peakPrecision: 'day', peakStatus: 'outside-darkness', visibility: 'usable' },
+      ] };
+    });
+    const { container } = render(<App />);
+    await choose();
+    await screen.findByRole('region', { name: 'Sky Highlights for 2026-12-01' });
+    const cards = container.querySelectorAll('.forecast-night');
+    expect(Array.from(cards, card => card.querySelectorAll('.night-highlight-title').length)).toEqual([2, 0, 0, 0, 2, 2, 2]);
+    for (const index of [1, 2, 3]) expect(cards[index].querySelector('.forecast-night-highlights')).toBeNull();
+  });
+
   it('moves shared highlights below Best Time while keeping a one-day event in its own card', async () => {
     vi.spyOn(sky, 'buildNightHighlights').mockImplementation((_location, night) => {
       const item: sky.NightHighlight = { id: 'shared-target', kind: 'deep-sky', targetKind: 'galaxy', title: 'Shared Galaxy',

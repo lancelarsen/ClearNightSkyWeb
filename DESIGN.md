@@ -203,6 +203,8 @@ The comparison image is retained as selection provenance. These compact vectors 
 
 ## Nightly Astronomy Highlights
 
+Show highlights only when the forecast includes some time in astronomical darkness with 0–10% cloud cover. Even a short green stretch counts. The two-hour minimum applies to weekly recommendations. If any night lacks green time, keep highlights on the eligible cards and omit Highlights Across All Days.
+
 The pinned 15px cloud-color strip spans the complete card interior, including evening highlights, while the date and Moon remain aligned with the weather lanes; see the [full-height strip review](.thoth/changes/full-height-color-strip/design.md).
 
 Date-specific highlights appear as a star-bulleted list beneath the night's Moon bar, inside its existing rounded card. The list stays in the visible right-hand section after the pinned date column while the hourly timeline moves sideways. Its text wraps without horizontal swiping. The existing card frame surrounds both the bar area and highlights; date, Moon, illumination, and cloud-summary strip remain beside the bars. Existing colors, bar spacing, and plain value text are preserved. Highlights shared by every forecast night follow the disclosure arrangement below.

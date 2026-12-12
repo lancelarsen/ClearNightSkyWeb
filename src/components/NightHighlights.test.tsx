@@ -112,7 +112,8 @@ describe('Night Highlights', () => {
     const makeNight = (date: string, noDark = false): Night => {
       const bounds = nightBounds(date, location.timeZone)
       return { ...bounds, date, darkness: noDark ? 'none' : 'normal', darkIntervals: noDark ? [] : [bounds], astronomicalDarkIntervals: noDark ? [] : [bounds],
-        rows: [], windows: [], darkerWindows: [], bestWindow: null, alternatives: [], coverage: 'missing', moonIllumination: null, moonEvents: [], moonHorizonIntervals: [] }
+        rows: noDark ? [] : [{ ...bounds, cloudCover: 10, temperatureC: null, windSpeedKmh: null, isDark: true, moonAltitude: null, moonIllumination: null, isDarker: false }],
+        windows: [], darkerWindows: [], bestWindow: null, alternatives: [], coverage: 'complete', moonIllumination: null, moonEvents: [], moonHorizonIntervals: [] }
     }
     const calculate = vi.spyOn(sky, 'buildNightHighlights').mockImplementation((_location, night) => ({ ...base, nightDate: night.date,
       status: night.darkness === 'none' ? 'no-darkness' : 'ready', meteorCoverage: night.date < '2028' ? 'covered' : 'unavailable' }))
@@ -120,10 +121,10 @@ describe('Night Highlights', () => {
     const { rerender } = render(<ForecastWithHighlights nights={nights} location={location} />)
     expect(screen.getAllByText(/Meteor shower information is unavailable/)).toHaveLength(1)
     expect(within(screen.getByRole('region', { name: 'Sky Highlights for 2028-01-02' })).getByText(/Meteor shower information is unavailable/)).toBeTruthy()
-    expect(calculate).toHaveBeenCalledTimes(4)
-    rerender(<ForecastWithHighlights nights={nights.map(night => ({ ...night, rows: [], darkIntervals: [] }))} location={{ ...location }} />)
-    expect(calculate).toHaveBeenCalledTimes(4)
+    expect(calculate).toHaveBeenCalledTimes(3)
+    rerender(<ForecastWithHighlights nights={nights.map(night => ({ ...night, rows: night.rows.map(row => ({ ...row, temperatureC: 5 })) }))} location={{ ...location }} />)
+    expect(calculate).toHaveBeenCalledTimes(3)
     rerender(<ForecastWithHighlights nights={nights} location={{ ...location, latitude: 44 }} />)
-    expect(calculate).toHaveBeenCalledTimes(8)
+    expect(calculate).toHaveBeenCalledTimes(6)
   })
 })

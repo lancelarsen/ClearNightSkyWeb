@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { buildNightHighlights, type SkyCatalog } from '../domain/night-highlights'
 import type { CatalogResponse } from '../domain/catalog-sources'
 import { groupNightHighlights } from '../domain/shared-highlights'
+import { GREEN_CLOUD_COVER_MAX } from '../domain/recommendations'
 import type { Location, Night, TimeInterval } from '../domain/types'
 import type { HighlightConditions } from '../domain/target-selection'
 import { fetchSkyCatalog } from '../services/astronomy-catalog'
@@ -37,7 +38,7 @@ export function useNightHighlights(nights: Night[], location: Location | null, r
   // Coalescing avoids recalculation merely because the clock splits an unchanged weather interval.
   const skyRequest = location ? JSON.stringify({ latitude: location.latitude, longitude: location.longitude, timeZone: location.timeZone,
     nights: nights.map(night => ({ date: night.date, darkness: night.darkness, darkIntervals: night.astronomicalDarkIntervals ?? night.darkIntervals,
-      conditions: { green: coalesce(night.rows.filter(row => row.isDark && row.cloudCover !== null && Number.isFinite(row.cloudCover) && row.cloudCover >= 0 && row.cloudCover <= 10)),
+      conditions: { green: coalesce(night.rows.filter(row => row.isDark && row.end > row.start && row.cloudCover !== null && Number.isFinite(row.cloudCover) && row.cloudCover >= 0 && row.cloudCover <= GREEN_CLOUD_COVER_MAX)),
         moonless: coalesce(night.moonHorizonIntervals.filter(span => span.aboveHorizon === false)) } })) }) : null
   const catalog = data?.catalog ?? emptyCatalog
   const grouped = useMemo(() => {
@@ -45,7 +46,11 @@ export function useNightHighlights(nights: Night[], location: Location | null, r
     const request = JSON.parse(skyRequest) as Pick<Location, 'latitude' | 'longitude' | 'timeZone'> & {
       nights: (Pick<Night, 'date' | 'darkness' | 'darkIntervals'> & { conditions: HighlightConditions })[]
     }
-    return groupNightHighlights(request.nights.map(night => buildNightHighlights(request, night, catalog, night.conditions)))
+    const visible = request.nights
+      .filter(night => night.conditions.green.length > 0)
+      .map(night => buildNightHighlights(request, night, catalog, night.conditions))
+    // "Across All Days" only applies when every forecast night has clear sky.
+    return visible.length === request.nights.length ? groupNightHighlights(visible) : { shared: [], nights: visible }
   }, [skyRequest, catalog])
   return { ...grouped, sources: data?.sources ?? [], sourceFailed: failed, loading: enabled && !data && !failed }
 }

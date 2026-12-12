@@ -99,9 +99,15 @@ describe('automatic highlights hook', () => {
     const original = night()
     original.rows = [null, -1, -Infinity, Infinity, NaN, 10.01].map((value, index) => row(start + index * 1000, start + (index + 1) * 1000, value))
     original.rows.push({ ...row(start + 6000, end), isDark: false })
-    renderHook(() => useNightHighlights([original], location))
-    await waitFor(() => expect(vi.mocked(sky.buildNightHighlights).mock.lastCall?.[2].version).toBe('v1'))
-    expect(vi.mocked(sky.buildNightHighlights).mock.lastCall?.[3]?.green).toEqual([])
+    original.rows.push(row(end, end))
+    const { result, rerender } = renderHook(({ input }) => useNightHighlights([input], location), { initialProps: { input: original } })
+    await waitFor(() => expect(result.current.sources).toHaveLength(1))
+    expect(sky.buildNightHighlights).not.toHaveBeenCalled()
+    expect(result.current.nights).toEqual([])
+    rerender({ input: night() })
+    expect(result.current.nights).toHaveLength(1)
+    rerender({ input: original })
+    expect(result.current.nights).toEqual([])
   })
 
   it('retains last accepted data after refresh failure and ignores an obsolete response', async () => {
