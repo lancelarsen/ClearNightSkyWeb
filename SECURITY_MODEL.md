@@ -1,6 +1,6 @@
 # Security Model
 
-Owner: Security.
+Owner: Watchman.
 
 ## Current Boundary
 

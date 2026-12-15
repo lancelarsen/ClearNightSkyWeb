@@ -1,6 +1,6 @@
 # Testing
 
-Owner: QA.
+Owner: Inquisitor.
 
 ## Required Evidence
 

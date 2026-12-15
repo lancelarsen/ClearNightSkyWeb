@@ -1,6 +1,6 @@
 # ClearNightSky
 
-Owner: Coordinator. Read for product scope and priorities. Update when approved product decisions change.
+Owner: Vizier. Read for product scope and priorities. Update when approved product decisions change.
 
 ClearNightSky helps casual stargazers and telescope users find the best nights and hours to view the sky using their location, weather, and cloud cover. Users should be able to scan upcoming nights and choose a viewing window.
 

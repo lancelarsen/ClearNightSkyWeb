@@ -1,6 +1,6 @@
 # Workflow
 
-Owner: Coordinator.
+Owner: Vizier.
 
 ## Commit and Push
 
@@ -14,7 +14,7 @@ Use the installed Sites skill and its supported source/package helper. Keep sour
 
 ## Work and Review
 
-Use Thoth planning for substantial changes, implementation for authorized work, and review against the final state. Keep the host's native plan and goal lifecycle. Relevant specialists work through actual delegation with installed charters and bounded assignments. Coordinator owns integration and the active handoff.
+Use Thoth planning for substantial changes, implementation for authorized work, and review against the final state. Keep the host's native plan and goal lifecycle. Relevant specialists work through actual delegation with installed charters and bounded assignments. Vizier owns integration and the active handoff.
 
 Perform routine reversible choices independently. Ask Lance only for consequential unresolved scope, tradeoffs, or missing authorization. For requested hands-on instructions, provide one step at a time.
 
